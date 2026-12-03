@@ -11,8 +11,13 @@ export async function onRequest(context) {
     return context.next();
   }
 
-  // 2. 管理后台路由直接由 Cloudflare Pages 提供，子路径刷新回退到后台入口
-  if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) {
+  // 2. /admin 308 规范化跳转到 /admin/
+  if (url.pathname === "/admin") {
+    return Response.redirect(new URL("/admin/", url.origin).toString(), 308);
+  }
+
+  // 3. 管理后台 SPA：静态文件优先，子路径刷新回退到 /admin/index.html
+  if (url.pathname.startsWith("/admin/")) {
     const adminRes = await context.next();
     if (adminRes.status !== 404) {
       return adminRes;
@@ -20,27 +25,19 @@ export async function onRequest(context) {
     return context.env.ASSETS.fetch(new URL("/admin/index.html", url.origin));
   }
 
-  // 3. 其余非接口路径先尝试匹配 public 静态文件（如 favicon 等）
-  const isBackendRoute =
-    url.pathname === "/" ||
-    url.pathname.startsWith("/api/") ||
-    url.pathname === "/healthz" ||
-    url.pathname === "/readyz" ||
-    url.pathname === "/rss.xml" ||
-    url.pathname === "/sitemap.xml";
+  // 4. Connect RPC：剥离 /rpc 前缀后转发至 Go 后端，其余路径原样转发
+  const targetPath = url.pathname.startsWith("/rpc/")
+    ? url.pathname.slice(4)
+    : url.pathname;
+  const targetUrl = new URL(targetPath + url.search, backendOrigin);
 
-  if (!isBackendRoute) {
-    const assetRes = await context.next();
-    if (assetRes.status !== 404) {
-      return assetRes;
-    }
-  }
-
-  // 4. 页面壳与后端接口反向代理到 Render Go 后端
-  const targetUrl = new URL(url.pathname + url.search, backendOrigin);
   const headers = new Headers(context.request.headers);
   headers.set("X-Forwarded-Host", url.host);
   headers.set("X-Forwarded-Proto", url.protocol.replace(":", ""));
+  const clientIp = context.request.headers.get("CF-Connecting-IP");
+  if (clientIp && !headers.has("X-Forwarded-For")) {
+    headers.set("X-Forwarded-For", clientIp);
+  }
   headers.delete("host");
 
   const init = {

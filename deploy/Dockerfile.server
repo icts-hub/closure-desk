@@ -1,45 +1,54 @@
-# 后端服务与同次构建前端页面壳多阶段镜像
+export async function onRequest(context) {
+  const url = new URL(context.request.url);
+  const backendOrigin = context.env.BACKEND_ORIGIN;
 
-FROM --platform=$BUILDPLATFORM node:22.23.3-alpine AS web-build
+  if (!backendOrigin) {
+    return new Response("Missing BACKEND_ORIGIN environment variable", { status: 500 });
+  }
 
-WORKDIR /src/web
-COPY web/package.json web/pnpm-lock.yaml ./
-RUN npm install --global pnpm@12.16.1 && pnpm install --frozen-lockfile
+  // 1. 静态资源由 Cloudflare Pages 直接提供
+  if (url.pathname.startsWith("/assets/")) {
+    return context.next();
+  }
 
-COPY web/index.html web/vite.config.js web/tsconfig.json ./
-COPY web/admin/ ./admin/
-COPY web/content/ ./content/
-COPY web/public/ ./public/
-COPY web/src/ ./src/
-RUN pnpm build
+  // 2. /admin 308 规范化跳转到 /admin/
+  if (url.pathname === "/admin") {
+    return Response.redirect(new URL("/admin/", url.origin).toString(), 308);
+  }
 
-FROM --platform=$BUILDPLATFORM golang:1.26.9-alpine AS go-build
+  // 3. 管理后台 SPA：静态文件优先，子路径刷新回退到 /admin/index.html
+  if (url.pathname.startsWith("/admin/")) {
+    const adminRes = await context.next();
+    if (adminRes.status !== 404) {
+      return adminRes;
+    }
+    return context.env.ASSETS.fetch(new URL("/admin/index.html", url.origin));
+  }
 
-WORKDIR /src/server
-COPY server/go.mod server/go.sum ./
-RUN go mod download
+  // 4. Connect RPC：剥离 /rpc 前缀后转发至 Go 后端，其余路径原样转发
+  const targetPath = url.pathname.startsWith("/rpc/")
+    ? url.pathname.slice(4)
+    : url.pathname;
+  const targetUrl = new URL(targetPath + url.search, backendOrigin);
 
-COPY server/ ./
-ARG TARGETOS=linux
-ARG TARGETARCH=amd64
-RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
-    go build -trimpath -ldflags="-s -w" -o /out/desk ./cmd/desk
+  const headers = new Headers(context.request.headers);
+  headers.set("X-Forwarded-Host", url.host);
+  headers.set("X-Forwarded-Proto", url.protocol.replace(":", ""));
+  const clientIp = context.request.headers.get("CF-Connecting-IP");
+  if (clientIp && !headers.has("X-Forwarded-For")) {
+    headers.set("X-Forwarded-For", clientIp);
+  }
+  headers.delete("host");
 
-# Go 后端运行镜像：内含单二进制与本次构建的前端 index.html 页面壳
-FROM alpine:3.21 AS server
+  const init = {
+    method: context.request.method,
+    headers,
+    redirect: "manual",
+  };
 
-RUN apk add --no-cache ca-certificates tzdata && \
-    adduser -D -u 10001 desk
+  if (context.request.method !== "GET" && context.request.method !== "HEAD") {
+    init.body = context.request.body;
+  }
 
-WORKDIR /srv/desk
-COPY --from=go-build /out/desk /usr/local/bin/desk
-COPY --from=web-build /src/web/dist/shell.html /srv/desk/shell/shell.html
-
-ENV LISTEN_ADDR=0.0.0.0:8081 \
-    DESK_SHELL_HTML=/srv/desk/shell/shell.html \
-    TZ=Asia/Shanghai
-
-USER desk
-EXPOSE 8081 9090
-ENTRYPOINT ["/bin/sh", "-c"]
-CMD ["/usr/local/bin/desk migrate && exec /usr/local/bin/desk serve"]
+  return fetch(targetUrl.toString(), init);
+}

@@ -1,7 +1,4 @@
 # 后端服务与同次构建前端页面壳多阶段镜像
-# 在仓库根目录构建：
-#   docker build -f deploy/Dockerfile.server --target server -t closure-desk-server .
-#   docker build -f deploy/Dockerfile.server --target proxy  -t closure-desk-proxy .
 
 FROM --platform=$BUILDPLATFORM node:22.23.3-alpine AS web-build
 
@@ -44,13 +41,5 @@ ENV LISTEN_ADDR=0.0.0.0:8081 \
 
 USER desk
 EXPOSE 8081 9090
-ENTRYPOINT ["/usr/local/bin/desk"]
-CMD ["serve"]
-
-# 反向代理镜像：承载与页面壳同次构建的哈希静态产物，不暴露管理指标端口
-FROM nginx/nginx-unprivileged:1.30.6-alpine AS proxy
-
-COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=web-build /src/web/dist/assets/ /srv/closure-desk/assets/
-COPY --from=web-build /src/web/dist/admin/ /srv/closure-desk/admin/
-EXPOSE 8080
+ENTRYPOINT ["/bin/sh", "-c"]
+CMD ["/usr/local/bin/desk migrate && exec /usr/local/bin/desk serve"]

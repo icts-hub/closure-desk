@@ -2398,14 +2398,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: center;
   justify-content: center;
   padding: 5px 10px;
+  border: 0;
   border-radius: 7px;
   background: var(--accent);
   color: var(--on-accent);
   font: 650 11px/1.1 inherit;
   text-decoration: none;
+  cursor: pointer;
   transition: filter 140ms var(--ease), transform 160ms var(--spring);
 }
 .smtc-dl-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.cd-case-smtc.is-drop-over {
+  border-color: var(--closure-cyan);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--closure-cyan) 26%, transparent), var(--shadow-lift);
+}
+.cd-switch-pill.is-add-local { margin-left: 4px; }
 
 /* 首次点击「连接本地」弹出的极简引导模态框 */
 .smtc-guide-modal {

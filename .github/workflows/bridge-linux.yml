@@ -1,0 +1,36 @@
+name: Build Linux MPRIS Bridge
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "bridge-linux/**"
+      - ".github/workflows/bridge-linux.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install libdbus dev headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake pkg-config libdbus-1-dev
+
+      - name: Build bridge-linux (Release)
+        run: |
+          cmake -S bridge-linux -B bridge-linux/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build bridge-linux/build --parallel
+          ls -lh bridge-linux/build/bridge-linux
+          sha256sum bridge-linux/build/bridge-linux
+
+      - name: Upload bridge-linux to Release v1.0.0-smtc
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.0-smtc bridge-linux/build/bridge-linux --clobber

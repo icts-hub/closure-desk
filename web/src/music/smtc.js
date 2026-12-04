@@ -10,6 +10,57 @@ export const SMTC_SCHEME_URL = "blog-smtc://start";
 export const SMTC_ENABLED_KEY = "smtc_enabled";
 export const DEFAULT_BRIDGE_DOWNLOAD_URL =
   "https://github.com/icts-hub/closure-desk/releases/latest/download/bridge.exe";
+export const LINUX_BRIDGE_DOWNLOAD_URL =
+  "https://github.com/icts-hub/closure-desk/releases/latest/download/bridge-linux";
+
+/**
+ * 识别访客操作系统并分流第二张 CD 卡策略：
+ * - Windows 桌面：SMTC 桥接（bridge.exe）
+ * - Linux 桌面：MPRIS2 桥接（bridge-linux）
+ * - macOS / 移动端：零安装「本地碟片」纯浏览器本地音频模式（不展示无效 .exe 下载）
+ */
+export function detectBridgePlatform() {
+  if (typeof navigator === "undefined") {
+    return { os: "other", supportsBridge: false, mode: "local-disc" };
+  }
+  const ua = navigator.userAgent || "";
+  const plat = navigator.userAgentData?.platform || navigator.platform || "";
+  const isMobile = Boolean(navigator.userAgentData?.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  if (isMobile) {
+    return { os: "mobile", supportsBridge: false, mode: "local-disc" };
+  }
+  if (/Win/i.test(plat) || /Windows/i.test(ua)) {
+    return {
+      os: "windows",
+      supportsBridge: true,
+      mode: "bridge",
+      protocolLabel: "SMTC",
+      fileName: "bridge.exe",
+      downloadUrl: DEFAULT_BRIDGE_DOWNLOAD_URL,
+      guideDesc: "下载后点击右上角文件即可自动接管（免安装、无黑框、仅监听本机 <code>127.0.0.1:28990</code>）。",
+      inlineHint: "下载运行极简桥接端后自动接管本机播放器",
+      downloadLabel: "下载 bridge.exe",
+    };
+  }
+  if (/Linux|X11/i.test(plat) || /Linux/i.test(ua)) {
+    return {
+      os: "linux",
+      supportsBridge: true,
+      mode: "bridge",
+      protocolLabel: "MPRIS",
+      fileName: "bridge-linux",
+      downloadUrl: LINUX_BRIDGE_DOWNLOAD_URL,
+      guideDesc: "下载后执行 <code>chmod +x bridge-linux &amp;&amp; ./bridge-linux</code> 即可通过 D-Bus MPRIS2 自动接管。",
+      inlineHint: "chmod +x bridge-linux && ./bridge-linux 后自动接管",
+      downloadLabel: "下载 bridge-linux",
+    };
+  }
+  return {
+    os: /Mac/i.test(plat) || /Macintosh|Mac OS X/i.test(ua) ? "macos" : "other",
+    supportsBridge: false,
+    mode: "local-disc",
+  };
+}
 
 const DIRECT_TIMEOUT_MS = 300;
 const LAUNCH_POLL_INTERVAL_MS = 300;

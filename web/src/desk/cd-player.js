@@ -5,7 +5,8 @@ import { icon } from "../shared/icons.js";
 import { readSetting, writeSetting } from "../shared/settings.js";
 import { lyricAt, parseLyrics } from "../music/lyrics.js";
 import { createPlaylist, playbackModes } from "../music/playlist.js";
-import { createSmtcClient, DEFAULT_BRIDGE_DOWNLOAD_URL } from "../music/smtc.js";
+import { createSmtcClient, detectBridgePlatform } from "../music/smtc.js";
+import { createLocalDiscPlayer } from "../music/local-disc.js";
 
 const modeLabel = { sequence: "顺序播放", "repeat-one": "单曲循环", shuffle: "随机播放" };
 const modeShort = { sequence: "顺序", "repeat-one": "单曲", shuffle: "随机" };
@@ -36,7 +37,7 @@ export function mountCdPlayer({
   tracks: initialTracks = [],
   resolveTrack,
   ensureLibrary = null,
-  smtcDownloadUrl = DEFAULT_BRIDGE_DOWNLOAD_URL,
+  smtcDownloadUrl = "",
 }) {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const emptyPlaylist = { id: "", name: "暂无歌单", subtitle: "暂未收录曲目", badge: "EMPTY", tracks: [] };
@@ -45,7 +46,11 @@ export function mountCdPlayer({
   let activePlaylistDef = emptyPlaylist;
   let playlist = createPlaylist([], readSetting("music-mode-v2", "shuffle"));
 
-  const smtc = createSmtcClient({ downloadUrl: smtcDownloadUrl });
+  const platform = detectBridgePlatform();
+  const useBridge = platform.supportsBridge;
+  const resolvedDownloadUrl = smtcDownloadUrl || platform.downloadUrl || "";
+  const smtc = useBridge ? createSmtcClient({ downloadUrl: resolvedDownloadUrl }) : null;
+  const localDisc = useBridge ? null : createLocalDiscPlayer();
   let activeDeck = "msr"; // "msr" | "smtc"
   let slideDebounceTimer = null;
   let savedMsrTime = 0;
@@ -101,9 +106,9 @@ export function mountCdPlayer({
             <span class="cd-pl-arrow" aria-hidden="true">↗</span>
           </button>
           <div class="cd-deck-actions">
-            <button class="cd-switch-pill" id="cd-smtc-entry" type="button" title="左滑或点击切换到本地 SMTC 播放器">
+            <button class="cd-switch-pill" id="cd-smtc-entry" type="button" title="${useBridge ? `左滑或点击切换到本地 ${platform.protocolLabel} 播放器` : "左滑或点击切换到本地音频碟片"}">
               <i class="cd-smtc-dot" id="cd-smtc-dot" aria-hidden="true"></i>
-              <span id="cd-smtc-entry-label">连接本地</span>
+              <span id="cd-smtc-entry-label">${useBridge ? "连接本地" : "⇄ 本地碟片"}</span>
             </button>
             <span class="cd-mode-tag" id="cd-mode-tag">随机</span>
           </div>
@@ -125,23 +130,24 @@ export function mountCdPlayer({
           <div class="cd-sleeve-fallback is-smtc" aria-hidden="true">
             <div class="cd-fallback-ring"></div>
             <svg class="icon"><use href="#i-music"/></svg>
-            <span>SMTC</span>
+            <span>${useBridge ? escapeHtml(platform.protocolLabel) : "DISC"}</span>
           </div>
         </div>
       </div>
 
       <div class="cd-meta">
+        ${useBridge ? `
         <div class="smtc-panel" id="smtc-panel-player" hidden>
           <div class="cd-head">
             <strong class="cd-title" id="smtc-title">等待本地播放器</strong>
             <span class="cd-time" id="smtc-time">0:00 / 0:00</span>
           </div>
-          <p class="cd-lyric-line" id="smtc-sub">本地 SMTC 已连接 · 等待播放曲目</p>
+          <p class="cd-lyric-line" id="smtc-sub">本地 ${escapeHtml(platform.protocolLabel)} 已连接 · 等待播放曲目</p>
           <div class="cd-controls">
             <button class="cd-btn" type="button" data-smtc-cmd="prev" aria-label="本地上一首" title="上一首">${icon("prev")}</button>
             <button class="cd-btn is-play" type="button" data-smtc-cmd="toggle" id="smtc-play-btn" aria-label="本地播放/暂停" title="播放/暂停">${icon("play")}</button>
             <button class="cd-btn" type="button" data-smtc-cmd="next" aria-label="本地下一首" title="下一首">${icon("next")}</button>
-            <span class="smtc-live-tag" id="smtc-live-tag">LIVE · SMTC</span>
+            <span class="smtc-live-tag" id="smtc-live-tag">LIVE · ${escapeHtml(platform.protocolLabel)}</span>
           </div>
           <div class="cd-deck-bar">
             <span class="smtc-conn-pill"><i></i>本机直连</span>
@@ -166,35 +172,68 @@ export function mountCdPlayer({
             <strong class="cd-title">未检测到本地桥接</strong>
             <span class="smtc-poll-tag" id="smtc-poll-tag">监听中</span>
           </div>
-          <p class="cd-lyric-line">下载运行极简桥接端后自动接管本机播放器</p>
+          <p class="cd-lyric-line">${escapeHtml(platform.inlineHint)}</p>
           <div class="smtc-guide-actions">
-            <a class="smtc-dl-btn" id="smtc-inline-dl" href="${escapeHtml(smtcDownloadUrl)}" download="bridge.exe">
-              下载 bridge.exe
+            <a class="smtc-dl-btn" id="smtc-inline-dl" href="${escapeHtml(resolvedDownloadUrl)}" download="${escapeHtml(platform.fileName)}">
+              ${escapeHtml(platform.downloadLabel)}
             </a>
             <button class="cd-switch-pill" type="button" data-deck-switch="msr">⇄ 塞壬唱片</button>
           </div>
         </div>
+        ` : `
+        <div class="smtc-panel" id="smtc-panel-player" hidden>
+          <div class="cd-head">
+            <strong class="cd-title" id="smtc-title">本地碟片</strong>
+            <span class="cd-time" id="smtc-time">0:00 / 0:00</span>
+          </div>
+          <p class="cd-lyric-line" id="smtc-sub">纯浏览器本地解码 · 零上传</p>
+          <div class="cd-controls">
+            <button class="cd-btn" type="button" data-local-cmd="prev" aria-label="上一首" title="上一首">${icon("prev")}</button>
+            <button class="cd-btn is-play" type="button" data-local-cmd="toggle" id="smtc-play-btn" aria-label="播放/暂停" title="播放/暂停">${icon("play")}</button>
+            <button class="cd-btn" type="button" data-local-cmd="next" aria-label="下一首" title="下一首">${icon("next")}</button>
+            <button class="cd-switch-pill is-add-local" type="button" data-local-pick title="追加本地音频文件">+ 选歌</button>
+            <span class="smtc-live-tag" id="smtc-live-tag">DISC</span>
+          </div>
+          <div class="cd-deck-bar">
+            <span class="smtc-conn-pill" id="local-disc-count"><i></i>0 首本地音频</span>
+            <button class="cd-switch-pill" type="button" data-deck-switch="msr" title="划回塞壬唱片">⇄ 塞壬唱片</button>
+          </div>
+        </div>
+
+        <div class="smtc-panel smtc-panel-state" id="smtc-panel-guide">
+          <div class="cd-head">
+            <strong class="cd-title">本地音频碟片</strong>
+            <span class="smtc-poll-tag">零安装</span>
+          </div>
+          <p class="cd-lyric-line">拖入或选择 MP3 / FLAC / WAV，纯本地解码并联动系统媒体键</p>
+          <div class="smtc-guide-actions">
+            <button class="smtc-dl-btn" type="button" data-local-pick>选择本地音频</button>
+            <button class="cd-switch-pill" type="button" data-deck-switch="msr">⇄ 塞壬唱片</button>
+          </div>
+        </div>
+        <input id="local-disc-input" type="file" accept="audio/*,.mp3,.flac,.wav,.ogg,.m4a,.aac,.opus" multiple hidden>
+        `}
       </div>
     </div>
   </div>`;
 
-  // 首次点击「连接本地」入口时弹出的极简引导模态框（滑动切卡不弹遮罩）
-  let guideDialog = document.getElementById("smtc-guide-modal");
-  if (!guideDialog) {
+  // 首次点击「连接本地」入口时弹出的极简引导模态框（仅 Windows / Linux 桌面桥接模式创建）
+  let guideDialog = useBridge ? document.getElementById("smtc-guide-modal") : null;
+  if (useBridge && !guideDialog) {
     guideDialog = document.createElement("dialog");
     guideDialog.id = "smtc-guide-modal";
     guideDialog.className = "smtc-guide-modal";
     guideDialog.setAttribute("aria-label", "连接本地播放器引导");
     guideDialog.innerHTML = `<div class="smtc-modal-shell">
       <header class="smtc-modal-head">
-        <span class="smtc-modal-kicker">LOCAL SMTC // BRIDGE</span>
+        <span class="smtc-modal-kicker">LOCAL ${escapeHtml(platform.protocolLabel)} // BRIDGE</span>
         <button class="mm-close-btn" type="button" data-smtc-modal-close aria-label="关闭引导">${icon("close")}</button>
       </header>
       <div class="smtc-modal-body">
         <h3>连接本机音乐播放器</h3>
-        <p class="smtc-modal-desc">下载后点击右上角文件即可自动接管（免安装、无黑框、仅监听本机 <code>127.0.0.1:28990</code>）。</p>
+        <p class="smtc-modal-desc">${platform.guideDesc}</p>
         <div class="smtc-modal-actions">
-          <a class="smtc-dl-btn is-primary" id="smtc-modal-dl" href="${escapeHtml(smtcDownloadUrl)}" download="bridge.exe">下载 bridge.exe</a>
+          <a class="smtc-dl-btn is-primary" id="smtc-modal-dl" href="${escapeHtml(resolvedDownloadUrl)}" download="${escapeHtml(platform.fileName)}">${escapeHtml(platform.downloadLabel)}</a>
           <button class="cd-switch-pill" type="button" data-smtc-modal-close>暂不连接</button>
         </div>
         <p class="smtc-modal-status" id="smtc-modal-status"><i></i>正在后台每秒静默探测本地连接，运行后自动关闭…</p>
@@ -299,6 +338,8 @@ export function mountCdPlayer({
   const smtcPanelPlayer = cdRoot.querySelector("#smtc-panel-player");
   const smtcPanelLoading = cdRoot.querySelector("#smtc-panel-loading");
   const smtcPanelGuide = cdRoot.querySelector("#smtc-panel-guide");
+  const localDiscInput = cdRoot.querySelector("#local-disc-input");
+  const localDiscCount = cdRoot.querySelector("#local-disc-count");
 
   const barTitle = barRoot.querySelector("#bar-music-title");
   const barLyric = barRoot.querySelector("#bar-music-lyric");
@@ -462,10 +503,10 @@ export function mountCdPlayer({
     }
   }
 
-  /** 同步顶部导航条播放控件（根据当前激活的卡片在塞壬唱片与 SMTC 之间切换数据源）。 */
+  /** 同步顶部导航条播放控件（根据当前激活的卡片在塞壬唱片、SMTC/MPRIS 与本地碟片间切换数据源）。 */
   function syncTopBar() {
-    const s = smtc.state;
-    if (activeDeck === "smtc" && s.phase === "connected") {
+    if (activeDeck === "smtc" && useBridge && smtc?.state.phase === "connected") {
+      const s = smtc.state;
       const playing = s.status === "playing";
       barRoot.classList.toggle("is-playing", playing);
       barTitle.textContent = s.title || "本地播放器";
@@ -485,6 +526,29 @@ export function mountCdPlayer({
         btn.title = btn.getAttribute("aria-label");
       }
       for (const btn of barStepBtns) btn.disabled = false;
+      return;
+    }
+
+    if (activeDeck === "smtc" && !useBridge && localDisc && localDisc.state.count > 0) {
+      const l = localDisc.state;
+      barRoot.classList.toggle("is-playing", l.playing);
+      barTitle.textContent = l.title || "本地碟片";
+      const sub = [l.artist, l.album].filter(Boolean).join(" · ");
+      if (sub) {
+        barLyric.textContent = sub;
+        barLyric.hidden = false;
+      } else {
+        barLyric.hidden = true;
+      }
+      const pct = l.duration > 0 ? Math.min(100, (l.position / l.duration) * 100) : 0;
+      if (progressBar) progressBar.style.setProperty("--music-progress", `${pct.toFixed(2)}%`);
+      for (const btn of barPlayBtns) {
+        btn.disabled = false;
+        btn.querySelector("use")?.setAttribute("href", l.playing ? "#i-pause" : "#i-play");
+        btn.setAttribute("aria-label", l.playing ? "暂停本地碟片" : "播放本地碟片");
+        btn.title = btn.getAttribute("aria-label");
+      }
+      for (const btn of barStepBtns) btn.disabled = l.count <= 1;
       return;
     }
 
@@ -593,7 +657,6 @@ export function mountCdPlayer({
     const launching = s.phase === "launching";
     const playing = connected && s.status === "playing";
 
-    // 塞壬卡底栏的入口按钮状态联动
     if (smtcDot) smtcDot.classList.toggle("is-online", connected);
     if (smtcEntryLabel) {
       smtcEntryLabel.textContent = connected ? "⇄ 本地" : (s.enabled ? "⇄ 本地" : "连接本地");
@@ -602,15 +665,15 @@ export function mountCdPlayer({
     smtcCase.classList.toggle("is-playing", playing);
     smtcCase.classList.toggle("is-connected", connected);
 
-    smtcPanelPlayer.hidden = !connected;
-    smtcPanelLoading.hidden = connected || !launching;
-    smtcPanelGuide.hidden = connected || launching;
+    if (smtcPanelPlayer) smtcPanelPlayer.hidden = !connected;
+    if (smtcPanelLoading) smtcPanelLoading.hidden = connected || !launching;
+    if (smtcPanelGuide) smtcPanelGuide.hidden = connected || launching;
 
     if (connected) {
       smtcTitle.textContent = s.title || "等待本地播放器播音";
       smtcTime.textContent = `${formatTime(s.position)} / ${formatTime(s.duration)}`;
       const subParts = [s.artist, s.album].filter(Boolean);
-      smtcSub.textContent = subParts.length ? subParts.join(" · ") : "已接管系统 SMTC 媒体会话";
+      smtcSub.textContent = subParts.length ? subParts.join(" · ") : `已接管系统 ${platform.protocolLabel} 媒体会话`;
       if (smtcPlayBtn) {
         smtcPlayBtn.querySelector("use")?.setAttribute("href", playing ? "#i-pause" : "#i-play");
         smtcPlayBtn.setAttribute("aria-label", playing ? "暂停本地播放" : "继续本地播放");
@@ -629,10 +692,48 @@ export function mountCdPlayer({
         smtcCover.removeAttribute("src");
       }
 
-      // 首次引导弹窗若处于打开态，一旦连上立刻自动关闭并切到 SMTC 卡片
       if (guideDialog?.open) {
         guideDialog.close();
         if (activeDeck !== "smtc") switchDeck("smtc", { dir: -1, skipDebounce: true });
+      }
+    } else {
+      smtcCover.hidden = true;
+      smtcCover.removeAttribute("src");
+    }
+
+    syncTopBar();
+  }
+
+  function renderLocalDiscUI(l) {
+    const hasTracks = l.count > 0;
+    if (smtcDot) smtcDot.classList.toggle("is-online", l.playing);
+    smtcCase.classList.toggle("is-playing", l.playing);
+    smtcCase.classList.toggle("is-connected", hasTracks);
+
+    if (smtcPanelPlayer) smtcPanelPlayer.hidden = !hasTracks;
+    if (smtcPanelGuide) smtcPanelGuide.hidden = hasTracks;
+
+    if (hasTracks) {
+      smtcTitle.textContent = l.title || "本地音频";
+      smtcTime.textContent = `${formatTime(l.position)} / ${formatTime(l.duration)}`;
+      const subParts = [l.artist, l.album].filter(Boolean);
+      smtcSub.textContent = subParts.length ? subParts.join(" · ") : "纯浏览器本地解码 · 零上传";
+      if (localDiscCount) localDiscCount.innerHTML = `<i></i>${l.index + 1} / ${l.count} 首本地音频`;
+      if (smtcPlayBtn) {
+        smtcPlayBtn.querySelector("use")?.setAttribute("href", l.playing ? "#i-pause" : "#i-play");
+        smtcPlayBtn.setAttribute("aria-label", l.playing ? "暂停本地碟片" : "播放本地碟片");
+        smtcPlayBtn.title = smtcPlayBtn.getAttribute("aria-label");
+      }
+      if (smtcLiveTag) {
+        smtcLiveTag.textContent = l.playing ? "PLAYING" : "DISC";
+        smtcLiveTag.classList.toggle("is-on", l.playing);
+      }
+      if (l.cover) {
+        if (smtcCover.getAttribute("src") !== l.cover) smtcCover.src = l.cover;
+        smtcCover.hidden = false;
+      } else {
+        smtcCover.hidden = true;
+        smtcCover.removeAttribute("src");
       }
     } else {
       smtcCover.hidden = true;
@@ -646,7 +747,7 @@ export function mountCdPlayer({
   function switchDeck(nextDeck, { dir = -1, skipDebounce = false } = {}) {
     if (nextDeck !== "msr" && nextDeck !== "smtc") return;
     if (nextDeck === activeDeck) {
-      if (nextDeck === "smtc") void smtc.activateFromSlide();
+      if (nextDeck === "smtc" && useBridge && smtc) void smtc.activateFromSlide();
       return;
     }
 
@@ -677,7 +778,7 @@ export function mountCdPlayer({
 
     clearTimeout(slideDebounceTimer);
     if (activeDeck === "smtc") {
-      // 关键防音频冲突：从塞壬唱片划向本地播放器时立即暂停网页音频并记住进度
+      // 关键防音频冲突：从塞壬唱片划向本地卡时立即暂停网页音频并记住进度
       if (!audio.paused) {
         savedMsrTime = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
         savedMsrTrackId = loadedId || "";
@@ -686,31 +787,34 @@ export function mountCdPlayer({
         audio.pause();
         syncPlayState();
       }
-      if (skipDebounce) {
-        void smtc.activateFromSlide();
-      } else {
-        slideDebounceTimer = setTimeout(() => {
-          if (activeDeck === "smtc") void smtc.activateFromSlide();
-        }, SLIDE_DEBOUNCE_MS);
+      if (useBridge && smtc) {
+        if (skipDebounce) {
+          void smtc.activateFromSlide();
+        } else {
+          slideDebounceTimer = setTimeout(() => {
+            if (activeDeck === "smtc") void smtc.activateFromSlide();
+          }, SLIDE_DEBOUNCE_MS);
+        }
       }
     } else {
-      // 划回塞壬唱片：不断开 WebSocket（避免触发桥接端 3 秒断连退出），仅停止未连接时的引导轮询
-      smtc.pauseGuidePolling();
+      // 划回塞壬唱片：桥接模式不断开 WebSocket；本地碟片模式暂停本地音频避免两头出声
+      if (useBridge && smtc) smtc.pauseGuidePolling();
+      else localDisc?.pause();
     }
 
     syncTopBar();
   }
 
   function openGuideModal() {
-    if (!guideDialog || guideDialog.open) return;
+    if (!useBridge || !guideDialog || guideDialog.open) return;
     guideDialog.showModal();
-    smtc.startInstallPoll();
+    smtc?.startInstallPoll();
   }
 
   function closeGuideModal() {
     if (!guideDialog?.open) return;
     guideDialog.close();
-    if (activeDeck !== "smtc" || smtc.state.phase !== "guide") {
+    if (smtc && (activeDeck !== "smtc" || smtc.state.phase !== "guide")) {
       smtc.stopInstallPoll();
     }
   }
@@ -1040,29 +1144,69 @@ export function mountCdPlayer({
   for (const btn of msrPlayButtons) btn.addEventListener("click", togglePlay);
   for (const btn of msrStepButtons) btn.addEventListener("click", () => step(Number(btn.dataset.musicStep)));
 
-  // 顶栏播放控制：按当前激活卡片自动路由至塞壬唱片或本地 SMTC
+  // 顶栏播放控制：按当前激活卡片自动路由至塞壬唱片、本地桥接或本地碟片
   for (const btn of barPlayBtns) {
     btn.addEventListener("click", () => {
-      if (activeDeck === "smtc" && smtc.isConnected) smtc.sendCommand("toggle");
+      if (activeDeck === "smtc" && useBridge && smtc?.isConnected) smtc.sendCommand("toggle");
+      else if (activeDeck === "smtc" && !useBridge && localDisc && localDisc.state.count > 0) localDisc.toggle();
       else void togglePlay();
     });
   }
   for (const btn of barStepBtns) {
     btn.addEventListener("click", () => {
       const dir = Number(btn.dataset.musicStep);
-      if (activeDeck === "smtc" && smtc.isConnected) smtc.sendCommand(dir < 0 ? "prev" : "next");
+      if (activeDeck === "smtc" && useBridge && smtc?.isConnected) smtc.sendCommand(dir < 0 ? "prev" : "next");
+      else if (activeDeck === "smtc" && !useBridge && localDisc && localDisc.state.count > 0) localDisc.step(dir);
       else void step(dir);
     });
   }
 
-  // SMTC 卡片控制与切换事件
+  // SMTC / MPRIS / 本地碟片 卡片控制与切换事件
   for (const btn of smtcCase.querySelectorAll("[data-smtc-cmd]")) {
-    btn.addEventListener("click", () => smtc.sendCommand(btn.dataset.smtcCmd));
+    btn.addEventListener("click", () => smtc?.sendCommand(btn.dataset.smtcCmd));
   }
+  for (const btn of smtcCase.querySelectorAll("[data-local-cmd]")) {
+    btn.addEventListener("click", () => {
+      const c = btn.dataset.localCmd;
+      if (c === "toggle") localDisc?.toggle();
+      else if (c === "prev") localDisc?.step(-1);
+      else if (c === "next") localDisc?.step(1);
+    });
+  }
+  for (const btn of smtcCase.querySelectorAll("[data-local-pick]")) {
+    btn.addEventListener("click", () => localDiscInput?.click());
+  }
+  localDiscInput?.addEventListener("change", () => {
+    if (localDiscInput.files?.length) {
+      if (!audio.paused) audio.pause();
+      void localDisc?.addFiles(localDiscInput.files, { autoplay: true });
+      localDiscInput.value = "";
+    }
+  });
+  if (!useBridge && localDisc) {
+    smtcCase.addEventListener("dragover", (ev) => {
+      ev.preventDefault();
+      smtcCase.classList.add("is-drop-over");
+    });
+    smtcCase.addEventListener("dragleave", () => smtcCase.classList.remove("is-drop-over"));
+    smtcCase.addEventListener("drop", (ev) => {
+      ev.preventDefault();
+      smtcCase.classList.remove("is-drop-over");
+      if (ev.dataTransfer?.files?.length) {
+        if (!audio.paused) audio.pause();
+        void localDisc.addFiles(ev.dataTransfer.files, { autoplay: true });
+      }
+    });
+  }
+
   for (const btn of cdRoot.querySelectorAll("[data-deck-switch]")) {
     btn.addEventListener("click", () => switchDeck(btn.dataset.deckSwitch, { dir: 1 }));
   }
   smtcEntryBtn?.addEventListener("click", () => {
+    if (!useBridge) {
+      switchDeck("smtc", { dir: -1 });
+      return;
+    }
     if (smtc.isConnected || smtc.state.enabled) {
       switchDeck("smtc", { dir: -1 });
     } else {
@@ -1075,7 +1219,7 @@ export function mountCdPlayer({
     }
   });
   guideDialog?.addEventListener("cancel", () => {
-    if (activeDeck !== "smtc" || smtc.state.phase !== "guide") smtc.stopInstallPoll();
+    if (smtc && (activeDeck !== "smtc" || smtc.state.phase !== "guide")) smtc.stopInstallPoll();
   });
 
   cdMode.addEventListener("click", cycleMode);
@@ -1086,7 +1230,7 @@ export function mountCdPlayer({
   cdRoot.querySelector("#cd-playlist-chip")?.addEventListener("click", () => openModal(cdCase));
   barRoot.querySelector("[data-music-open]")?.addEventListener("click", () => {
     if (activeDeck === "smtc") {
-      if (!smtc.isConnected) openGuideModal();
+      if (useBridge && !smtc?.isConnected) openGuideModal();
       else cdRoot.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
     } else {
       openModal(barRoot);
@@ -1153,9 +1297,13 @@ export function mountCdPlayer({
     smtcCover.hidden = true;
   });
 
-  smtc.subscribe(renderSmtcUI);
-  // 老访客页面加载无感自动拉起（仅当 localStorage.smtc_enabled === "1" 时触发）
-  void smtc.autoConnectOnLoad();
+  if (useBridge && smtc) {
+    smtc.subscribe(renderSmtcUI);
+    // 老访客页面加载无感自动拉起（仅当 localStorage.smtc_enabled === "1" 时触发）
+    void smtc.autoConnectOnLoad();
+  } else if (localDisc) {
+    localDisc.subscribe(renderLocalDiscUI);
+  }
 
   syncMode();
   syncVolumeUI();

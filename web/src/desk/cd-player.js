@@ -7,6 +7,7 @@ import { lyricAt, parseLyrics } from "../music/lyrics.js";
 import { createPlaylist, playbackModes } from "../music/playlist.js";
 import { createSmtcClient, detectBridgePlatform } from "../music/smtc.js";
 import { createLocalDiscPlayer } from "../music/local-disc.js";
+import { createSpotifyClient } from "../music/spotify.js";
 
 const modeLabel = { sequence: "顺序播放", "repeat-one": "单曲循环", shuffle: "随机播放" };
 const modeShort = { sequence: "顺序", "repeat-one": "单曲", shuffle: "随机" };
@@ -38,6 +39,7 @@ export function mountCdPlayer({
   resolveTrack,
   ensureLibrary = null,
   smtcDownloadUrl = "",
+  spotifyClientId = "",
 }) {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const emptyPlaylist = { id: "", name: "暂无歌单", subtitle: "暂未收录曲目", badge: "EMPTY", tracks: [] };
@@ -51,12 +53,24 @@ export function mountCdPlayer({
   const resolvedDownloadUrl = smtcDownloadUrl || platform.downloadUrl || "";
   const smtc = useBridge ? createSmtcClient({ downloadUrl: resolvedDownloadUrl }) : null;
   const localDisc = useBridge ? null : createLocalDiscPlayer();
-  let activeDeck = "msr"; // "msr" | "smtc"
+  const spotify = createSpotifyClient({ clientId: spotifyClientId });
+  let activeDeck = "msr"; // "msr" | "smtc" | "spotify"
   let slideDebounceTimer = null;
   let savedMsrTime = 0;
   let savedMsrTrackId = "";
   let deckFlyAnim = null;
   let failedSmtcCover = "";
+  let failedSpCover = "";
+
+  function getDeckOrder() {
+    return spotify.isConfigured ? ["msr", "smtc", "spotify"] : ["msr", "smtc"];
+  }
+
+  function nextDeckOf(current, stepDir = 1) {
+    const list = getDeckOrder();
+    const idx = Math.max(0, list.indexOf(current));
+    return list[(idx + stepDir + list.length) % list.length];
+  }
 
   function normalizeCoverDataUri(raw) {
     if (!raw) return "";
@@ -174,10 +188,15 @@ export function mountCdPlayer({
           </div>
           <p class="cd-lyric-line">${escapeHtml(platform.inlineHint)}</p>
           <div class="smtc-guide-actions">
+            ${platform.installCmd ? `
+            <button class="smtc-dl-btn" type="button" data-copy-linux-cmd>一键复制命令</button>
+            <a class="cd-switch-pill" id="smtc-inline-dl" href="${escapeHtml(resolvedDownloadUrl)}" download="${escapeHtml(platform.fileName)}" title="直接下载二进制文件">直下</a>
+            ` : `
             <a class="smtc-dl-btn" id="smtc-inline-dl" href="${escapeHtml(resolvedDownloadUrl)}" download="${escapeHtml(platform.fileName)}">
               ${escapeHtml(platform.downloadLabel)}
             </a>
-            <button class="cd-switch-pill" type="button" data-deck-switch="msr">⇄ 塞壬唱片</button>
+            `}
+            <button class="cd-switch-pill" type="button" data-deck-next>⇄ 切卡</button>
           </div>
         </div>
         ` : `
@@ -196,7 +215,7 @@ export function mountCdPlayer({
           </div>
           <div class="cd-deck-bar">
             <span class="smtc-conn-pill" id="local-disc-count"><i></i>0 首本地音频</span>
-            <button class="cd-switch-pill" type="button" data-deck-switch="msr" title="划回塞壬唱片">⇄ 塞壬唱片</button>
+            <button class="cd-switch-pill" type="button" data-deck-next title="切换音乐卡片">⇄ 切卡</button>
           </div>
         </div>
 
@@ -208,11 +227,66 @@ export function mountCdPlayer({
           <p class="cd-lyric-line">拖入或选择 MP3 / FLAC / WAV，纯本地解码并联动系统媒体键</p>
           <div class="smtc-guide-actions">
             <button class="smtc-dl-btn" type="button" data-local-pick>选择本地音频</button>
-            <button class="cd-switch-pill" type="button" data-deck-switch="msr">⇄ 塞壬唱片</button>
+            <button class="cd-switch-pill" type="button" data-deck-next>⇄ 切卡</button>
           </div>
         </div>
         <input id="local-disc-input" type="file" accept="audio/*,.mp3,.flac,.wav,.ogg,.m4a,.aac,.opus" multiple hidden>
         `}
+      </div>
+    </div>
+
+    <div class="cd-case cd-case-spotify is-deck-deep" id="cd-case-spotify" data-deck-card="spotify" hidden>
+      <div class="cd-disc-stage is-smtc-stage" aria-hidden="true">
+        <div class="cd-disc-slider">
+          <div class="cd-disc-rotor">
+            <div class="cd-disc-grooves"></div>
+            <div class="cd-disc-label"></div>
+            <div class="cd-disc-hole"></div>
+          </div>
+        </div>
+        <div class="cd-sleeve">
+          <img id="sp-cover" alt="" referrerpolicy="no-referrer" hidden>
+          <div class="cd-sleeve-fallback is-spotify" aria-hidden="true">
+            <div class="cd-fallback-ring"></div>
+            <svg class="icon"><use href="#i-music"/></svg>
+            <span>SPOTIFY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cd-meta">
+        <div class="smtc-panel" id="sp-panel-player" hidden>
+          <div class="cd-head">
+            <strong class="cd-title" id="sp-title">Spotify 待机中</strong>
+            <span class="cd-time" id="sp-time">0:00 / 0:00</span>
+          </div>
+          <p class="cd-lyric-line" id="sp-sub">Spotify OAuth 已连接</p>
+          <div class="cd-controls">
+            <button class="cd-btn" type="button" data-sp-cmd="prev" aria-label="Spotify 上一首" title="上一首">${icon("prev")}</button>
+            <button class="cd-btn is-play" type="button" data-sp-cmd="toggle" id="sp-play-btn" aria-label="Spotify 播放/暂停" title="播放/暂停">${icon("play")}</button>
+            <button class="cd-btn" type="button" data-sp-cmd="next" aria-label="Spotify 下一首" title="下一首">${icon("next")}</button>
+            <span class="smtc-live-tag" id="sp-live-tag">SPOTIFY</span>
+          </div>
+          <div class="cd-deck-bar">
+            <span class="smtc-conn-pill" id="sp-device-pill"><i></i>Spotify</span>
+            <div class="cd-deck-actions">
+              <button class="cd-switch-pill" type="button" id="sp-logout-btn" title="断开 Spotify 授权">断开</button>
+              <button class="cd-switch-pill" type="button" data-deck-next title="切换音乐卡片">⇄ 切卡</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="smtc-panel smtc-panel-state" id="sp-panel-auth">
+          <div class="cd-head">
+            <strong class="cd-title" id="sp-auth-title">连接 Spotify</strong>
+            <span class="smtc-poll-tag">PKCE</span>
+          </div>
+          <p class="cd-lyric-line" id="sp-auth-desc">OAuth 授权读取当前播放，Premium 支持网页遥控切歌</p>
+          <div class="smtc-guide-actions">
+            <button class="smtc-dl-btn is-spotify-btn" type="button" id="sp-login-btn">授权登录 Spotify</button>
+            <button class="cd-switch-pill" type="button" data-deck-next>⇄ 切卡</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>`;
@@ -232,8 +306,16 @@ export function mountCdPlayer({
       <div class="smtc-modal-body">
         <h3>连接本机音乐播放器</h3>
         <p class="smtc-modal-desc">${platform.guideDesc}</p>
+        ${platform.installCmd ? `
+        <pre class="smtc-cmd-box"><code>${escapeHtml(platform.installCmd)}</code></pre>
+        ` : ""}
         <div class="smtc-modal-actions">
+          ${platform.installCmd ? `
+          <button class="smtc-dl-btn is-primary" type="button" data-copy-linux-cmd>一键复制命令</button>
+          <a class="cd-switch-pill" id="smtc-modal-dl" href="${escapeHtml(resolvedDownloadUrl)}" download="${escapeHtml(platform.fileName)}">${escapeHtml(platform.downloadLabel)}</a>
+          ` : `
           <a class="smtc-dl-btn is-primary" id="smtc-modal-dl" href="${escapeHtml(resolvedDownloadUrl)}" download="${escapeHtml(platform.fileName)}">${escapeHtml(platform.downloadLabel)}</a>
+          `}
           <button class="cd-switch-pill" type="button" data-smtc-modal-close>暂不连接</button>
         </div>
         <p class="smtc-modal-status" id="smtc-modal-status"><i></i>正在后台每秒静默探测本地连接，运行后自动关闭…</p>
@@ -316,6 +398,8 @@ export function mountCdPlayer({
   const deckStack = cdRoot.querySelector("#cd-deck-stack");
   const cdCase = cdRoot.querySelector("#cd-case");
   const smtcCase = cdRoot.querySelector("#cd-case-smtc");
+  const spCase = cdRoot.querySelector("#cd-case-spotify");
+  const deckCards = { msr: cdCase, smtc: smtcCase, spotify: spCase };
   const coverImg = cdRoot.querySelector("#cd-cover");
   const cdTitle = cdRoot.querySelector("#cd-title");
   const cdTime = cdRoot.querySelector("#cd-time");
@@ -340,6 +424,20 @@ export function mountCdPlayer({
   const smtcPanelGuide = cdRoot.querySelector("#smtc-panel-guide");
   const localDiscInput = cdRoot.querySelector("#local-disc-input");
   const localDiscCount = cdRoot.querySelector("#local-disc-count");
+
+  const spCover = cdRoot.querySelector("#sp-cover");
+  const spTitle = cdRoot.querySelector("#sp-title");
+  const spTime = cdRoot.querySelector("#sp-time");
+  const spSub = cdRoot.querySelector("#sp-sub");
+  const spPlayBtn = cdRoot.querySelector("#sp-play-btn");
+  const spLiveTag = cdRoot.querySelector("#sp-live-tag");
+  const spDevicePill = cdRoot.querySelector("#sp-device-pill");
+  const spPanelPlayer = cdRoot.querySelector("#sp-panel-player");
+  const spPanelAuth = cdRoot.querySelector("#sp-panel-auth");
+  const spAuthTitle = cdRoot.querySelector("#sp-auth-title");
+  const spAuthDesc = cdRoot.querySelector("#sp-auth-desc");
+  const spLoginBtn = cdRoot.querySelector("#sp-login-btn");
+  const spLogoutBtn = cdRoot.querySelector("#sp-logout-btn");
 
   const barTitle = barRoot.querySelector("#bar-music-title");
   const barLyric = barRoot.querySelector("#bar-music-lyric");
@@ -552,6 +650,30 @@ export function mountCdPlayer({
       return;
     }
 
+    if (activeDeck === "spotify" && spotify.isConnected) {
+      const sp = spotify.state;
+      const playing = sp.status === "playing";
+      barRoot.classList.toggle("is-playing", playing);
+      barTitle.textContent = sp.title || "Spotify 待机中";
+      const sub = [sp.artist, sp.album].filter(Boolean).join(" · ");
+      if (sub) {
+        barLyric.textContent = sub;
+        barLyric.hidden = false;
+      } else {
+        barLyric.hidden = true;
+      }
+      const pct = sp.duration > 0 ? Math.min(100, (sp.position / sp.duration) * 100) : 0;
+      if (progressBar) progressBar.style.setProperty("--music-progress", `${pct.toFixed(2)}%`);
+      for (const btn of barPlayBtns) {
+        btn.disabled = false;
+        btn.querySelector("use")?.setAttribute("href", playing ? "#i-pause" : "#i-play");
+        btn.setAttribute("aria-label", playing ? "暂停 Spotify" : "播放 Spotify");
+        btn.title = btn.getAttribute("aria-label");
+      }
+      for (const btn of barStepBtns) btn.disabled = false;
+      return;
+    }
+
     const playing = !audio.paused && !audio.ended;
     const hasTracks = Boolean(playlist.current);
     barRoot.classList.toggle("is-playing", playing);
@@ -743,27 +865,92 @@ export function mountCdPlayer({
     syncTopBar();
   }
 
-  /** 双卡滑动切换核心逻辑（带飞出动效、防音频冲突与 200ms 防抖）。 */
+  function applyDeckClasses() {
+    const order = getDeckOrder();
+    const topIdx = Math.max(0, order.indexOf(activeDeck));
+    for (const key of ["msr", "smtc", "spotify"]) {
+      const card = deckCards[key];
+      if (!card) continue;
+      if (key === "spotify") card.hidden = !spotify.isConfigured;
+      const pos = order.indexOf(key);
+      if (pos < 0) continue;
+      const rel = (pos - topIdx + order.length) % order.length;
+      card.classList.toggle("is-deck-top", rel === 0);
+      card.classList.toggle("is-deck-back", rel === 1);
+      card.classList.toggle("is-deck-deep", rel >= 2);
+      card.classList.remove("is-dragging");
+      card.style.removeProperty("transform");
+    }
+    deckStack.dataset.activeDeck = activeDeck;
+  }
+
+  function renderSpotifyUI(sp) {
+    if (spCase) spCase.hidden = !sp.configured;
+    if (!sp.configured) {
+      if (activeDeck === "spotify") switchDeck("msr", { dir: 1 });
+      else applyDeckClasses();
+      return;
+    }
+    applyDeckClasses();
+
+    const connected = sp.phase === "connected";
+    const authorizing = sp.phase === "authorizing";
+    const playing = connected && sp.status === "playing";
+
+    spCase.classList.toggle("is-playing", playing);
+    spCase.classList.toggle("is-connected", connected);
+    if (spPanelPlayer) spPanelPlayer.hidden = !connected;
+    if (spPanelAuth) spPanelAuth.hidden = connected;
+
+    if (connected) {
+      spTitle.textContent = sp.title || "Spotify 待机中";
+      spTime.textContent = `${formatTime(sp.position)} / ${formatTime(sp.duration)}`;
+      const subParts = [sp.artist, sp.album].filter(Boolean);
+      spSub.textContent = sp.notice || (subParts.length ? subParts.join(" · ") : "请在任意设备打开 Spotify 播放");
+      if (spDevicePill) spDevicePill.innerHTML = `<i></i>${escapeHtml(sp.deviceName || "Spotify")}`;
+      if (spPlayBtn) {
+        spPlayBtn.querySelector("use")?.setAttribute("href", playing ? "#i-pause" : "#i-play");
+        spPlayBtn.setAttribute("aria-label", playing ? "暂停 Spotify" : "播放 Spotify");
+        spPlayBtn.title = spPlayBtn.getAttribute("aria-label");
+      }
+      if (spLiveTag) {
+        spLiveTag.textContent = playing ? "PLAYING" : (sp.status === "paused" ? "PAUSED" : "SPOTIFY");
+        spLiveTag.classList.toggle("is-on", playing);
+      }
+      if (sp.cover && sp.cover !== failedSpCover) {
+        if (spCover.getAttribute("src") !== sp.cover) spCover.src = sp.cover;
+        spCover.hidden = false;
+      } else {
+        spCover.hidden = true;
+        spCover.removeAttribute("src");
+      }
+    } else {
+      spCover.hidden = true;
+      spCover.removeAttribute("src");
+      if (spAuthTitle) spAuthTitle.textContent = authorizing ? "正在授权 Spotify…" : "连接 Spotify";
+      if (spAuthDesc) {
+        spAuthDesc.textContent = sp.notice || "OAuth 授权读取当前播放，Premium 支持网页遥控切歌";
+      }
+      if (spLoginBtn) spLoginBtn.disabled = authorizing;
+    }
+
+    syncTopBar();
+  }
+
+  /** 多卡滑动切换核心逻辑（支持 2 卡或含 Spotify 的 3 卡循环，带飞出动效、防音频冲突与 200ms 防抖）。 */
   function switchDeck(nextDeck, { dir = -1, skipDebounce = false } = {}) {
-    if (nextDeck !== "msr" && nextDeck !== "smtc") return;
+    const order = getDeckOrder();
+    if (!order.includes(nextDeck)) return;
     if (nextDeck === activeDeck) {
       if (nextDeck === "smtc" && useBridge && smtc) void smtc.activateFromSlide();
       return;
     }
 
-    const prevCard = activeDeck === "msr" ? cdCase : smtcCase;
-    const nextCard = nextDeck === "msr" ? cdCase : smtcCase;
-
+    const prevCard = deckCards[activeDeck];
     activeDeck = nextDeck;
-    deckStack.dataset.activeDeck = activeDeck;
-    prevCard.classList.remove("is-deck-top", "is-dragging");
-    prevCard.classList.add("is-deck-back");
-    nextCard.classList.remove("is-deck-back", "is-dragging");
-    nextCard.classList.add("is-deck-top");
-    prevCard.style.removeProperty("transform");
-    nextCard.style.removeProperty("transform");
+    applyDeckClasses();
 
-    if (!reduceMotion.matches && typeof prevCard.animate === "function") {
+    if (prevCard && !reduceMotion.matches && typeof prevCard.animate === "function") {
       deckFlyAnim?.cancel();
       const sign = dir >= 0 ? 1 : -1;
       deckFlyAnim = prevCard.animate(
@@ -777,8 +964,10 @@ export function mountCdPlayer({
     }
 
     clearTimeout(slideDebounceTimer);
-    if (activeDeck === "smtc") {
-      // 关键防音频冲突：从塞壬唱片划向本地卡时立即暂停网页音频并记住进度
+    spotify.setActive(activeDeck === "spotify");
+
+    if (activeDeck !== "msr") {
+      // 关键防音频冲突：离开塞壬唱片时立即暂停网页音频并记住进度
       if (!audio.paused) {
         savedMsrTime = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
         savedMsrTrackId = loadedId || "";
@@ -787,19 +976,20 @@ export function mountCdPlayer({
         audio.pause();
         syncPlayState();
       }
-      if (useBridge && smtc) {
-        if (skipDebounce) {
-          void smtc.activateFromSlide();
-        } else {
-          slideDebounceTimer = setTimeout(() => {
-            if (activeDeck === "smtc") void smtc.activateFromSlide();
-          }, SLIDE_DEBOUNCE_MS);
-        }
-      }
-    } else {
-      // 划回塞壬唱片：桥接模式不断开 WebSocket；本地碟片模式暂停本地音频避免两头出声
+    }
+    if (activeDeck !== "smtc") {
       if (useBridge && smtc) smtc.pauseGuidePolling();
       else localDisc?.pause();
+    }
+
+    if (activeDeck === "smtc" && useBridge && smtc) {
+      if (skipDebounce) {
+        void smtc.activateFromSlide();
+      } else {
+        slideDebounceTimer = setTimeout(() => {
+          if (activeDeck === "smtc") void smtc.activateFromSlide();
+        }, SLIDE_DEBOUNCE_MS);
+      }
     }
 
     syncTopBar();
@@ -873,7 +1063,7 @@ export function mountCdPlayer({
       card.classList.remove("is-dragging");
       card.style.removeProperty("transform");
       if (wasH && (Math.abs(dx) > 46 || (Math.abs(dx) > 22 && velocity > 0.35))) {
-        const target = cardName === "msr" ? "smtc" : "msr";
+        const target = nextDeckOf(cardName, dx >= 0 ? -1 : 1);
         switchDeck(target, { dir: dx >= 0 ? 1 : -1 });
       }
       dx = 0;
@@ -885,6 +1075,7 @@ export function mountCdPlayer({
 
   attachDeckGestures(cdCase, "msr");
   attachDeckGestures(smtcCase, "smtc");
+  attachDeckGestures(spCase, "spotify");
 
   // 支持触控板横向滑动 / Shift+滚轮快速切卡
   let wheelLockUntil = 0;
@@ -895,7 +1086,7 @@ export function mountCdPlayer({
     const now = Date.now();
     if (now < wheelLockUntil) return;
     wheelLockUntil = now + 420;
-    const target = activeDeck === "msr" ? "smtc" : "msr";
+    const target = nextDeckOf(activeDeck, delta > 0 ? 1 : -1);
     switchDeck(target, { dir: delta > 0 ? -1 : 1 });
   }, { passive: false });
 
@@ -1144,10 +1335,11 @@ export function mountCdPlayer({
   for (const btn of msrPlayButtons) btn.addEventListener("click", togglePlay);
   for (const btn of msrStepButtons) btn.addEventListener("click", () => step(Number(btn.dataset.musicStep)));
 
-  // 顶栏播放控制：按当前激活卡片自动路由至塞壬唱片、本地桥接或本地碟片
+  // 顶栏播放控制：按当前激活卡片自动路由至塞壬唱片、本地桥接、本地碟片或 Spotify
   for (const btn of barPlayBtns) {
     btn.addEventListener("click", () => {
-      if (activeDeck === "smtc" && useBridge && smtc?.isConnected) smtc.sendCommand("toggle");
+      if (activeDeck === "spotify" && spotify.isConnected) void spotify.sendCommand("toggle");
+      else if (activeDeck === "smtc" && useBridge && smtc?.isConnected) smtc.sendCommand("toggle");
       else if (activeDeck === "smtc" && !useBridge && localDisc && localDisc.state.count > 0) localDisc.toggle();
       else void togglePlay();
     });
@@ -1155,10 +1347,55 @@ export function mountCdPlayer({
   for (const btn of barStepBtns) {
     btn.addEventListener("click", () => {
       const dir = Number(btn.dataset.musicStep);
-      if (activeDeck === "smtc" && useBridge && smtc?.isConnected) smtc.sendCommand(dir < 0 ? "prev" : "next");
+      if (activeDeck === "spotify" && spotify.isConnected) void spotify.sendCommand(dir < 0 ? "prev" : "next");
+      else if (activeDeck === "smtc" && useBridge && smtc?.isConnected) smtc.sendCommand(dir < 0 ? "prev" : "next");
       else if (activeDeck === "smtc" && !useBridge && localDisc && localDisc.state.count > 0) localDisc.step(dir);
       else void step(dir);
     });
+  }
+
+  // Spotify 卡片控制
+  for (const btn of spCase.querySelectorAll("[data-sp-cmd]")) {
+    btn.addEventListener("click", () => { void spotify.sendCommand(btn.dataset.spCmd); });
+  }
+  spLoginBtn?.addEventListener("click", () => { void spotify.login(); });
+  spLogoutBtn?.addEventListener("click", () => spotify.logout());
+
+  // Linux 一键安装命令复制按钮（卡片内引导态 & 模态弹窗通用）
+  async function copyText(text) {
+    if (!text) return false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {}
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+  for (const rootEl of [cdRoot, guideDialog].filter(Boolean)) {
+    for (const btn of rootEl.querySelectorAll("[data-copy-linux-cmd]")) {
+      const origLabel = btn.textContent;
+      let resetTimer = null;
+      btn.addEventListener("click", async () => {
+        const ok = await copyText(platform.installCmd);
+        btn.textContent = ok ? "已复制 ✓" : "复制失败";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { btn.textContent = origLabel; }, 1800);
+      });
+    }
   }
 
   // SMTC / MPRIS / 本地碟片 卡片控制与切换事件
@@ -1202,6 +1439,9 @@ export function mountCdPlayer({
   for (const btn of cdRoot.querySelectorAll("[data-deck-switch]")) {
     btn.addEventListener("click", () => switchDeck(btn.dataset.deckSwitch, { dir: 1 }));
   }
+  for (const btn of cdRoot.querySelectorAll("[data-deck-next]")) {
+    btn.addEventListener("click", () => switchDeck(nextDeckOf(activeDeck, 1), { dir: -1 }));
+  }
   smtcEntryBtn?.addEventListener("click", () => {
     if (!useBridge) {
       switchDeck("smtc", { dir: -1 });
@@ -1229,7 +1469,9 @@ export function mountCdPlayer({
   cdRoot.querySelector("#cd-open-modal")?.addEventListener("click", () => openModal(cdCase));
   cdRoot.querySelector("#cd-playlist-chip")?.addEventListener("click", () => openModal(cdCase));
   barRoot.querySelector("[data-music-open]")?.addEventListener("click", () => {
-    if (activeDeck === "smtc") {
+    if (activeDeck === "spotify") {
+      cdRoot.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
+    } else if (activeDeck === "smtc") {
       if (useBridge && !smtc?.isConnected) openGuideModal();
       else cdRoot.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
     } else {
@@ -1296,6 +1538,10 @@ export function mountCdPlayer({
     failedSmtcCover = smtcCover.getAttribute("src") || "";
     smtcCover.hidden = true;
   });
+  spCover?.addEventListener("error", () => {
+    failedSpCover = spCover.getAttribute("src") || "";
+    spCover.hidden = true;
+  });
 
   if (useBridge && smtc) {
     smtc.subscribe(renderSmtcUI);
@@ -1305,6 +1551,12 @@ export function mountCdPlayer({
     localDisc.subscribe(renderLocalDiscUI);
   }
 
+  spotify.subscribe(renderSpotifyUI);
+  void spotify.init().then(({ justConnected } = {}) => {
+    if (justConnected) switchDeck("spotify", { dir: -1, skipDebounce: true });
+  });
+
+  applyDeckClasses();
   syncMode();
   syncVolumeUI();
   setLibrary({ playlists: initialPlaylists, tracks: initialTracks }, { silentInit: !libraryLoaded });

@@ -2278,6 +2278,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cd-deck-stack > .cd-case.is-deck-back .cd-disc-stage {
   pointer-events: none;
 }
+.cd-deck-stack > .cd-case.is-deck-deep {
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+  transform: translate3d(14px, 11px, 0) rotate(-2.8deg) scale(0.95);
+  filter: saturate(0.74);
+}
 
 .cd-deck-actions {
   display: inline-flex;
@@ -2321,6 +2328,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     radial-gradient(circle at 22% 20%, rgba(30, 216, 204, 0.52), transparent 56%),
     radial-gradient(circle at 82% 82%, rgba(99, 102, 241, 0.48), transparent 55%),
     linear-gradient(145deg, #1b3a5c, #172340);
+}
+.cd-sleeve-fallback.is-spotify {
+  background:
+    radial-gradient(circle at 24% 22%, rgba(29, 185, 84, 0.58), transparent 56%),
+    radial-gradient(circle at 80% 82%, rgba(16, 185, 129, 0.35), transparent 55%),
+    linear-gradient(145deg, #0d2b1d, #0b1812);
 }
 .cd-disc-stage.is-smtc-stage { cursor: default; }
 
@@ -2408,6 +2421,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   transition: filter 140ms var(--ease), transform 160ms var(--spring);
 }
 .smtc-dl-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.smtc-dl-btn.is-spotify-btn { background: #1db954; color: #09170f; }
+.smtc-dl-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
 .cd-case-smtc.is-drop-over {
   border-color: var(--closure-cyan);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--closure-cyan) 26%, transparent), var(--shadow-lift);
@@ -2455,6 +2470,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--paper-soft);
   border: 1px solid var(--line);
   font-size: 11px;
+}
+.smtc-cmd-box {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper-soft);
+  font: 500 11px/1.5 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 112px;
+  overflow-y: auto;
+  user-select: all;
+}
+.smtc-cmd-box code {
+  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
 }
 .smtc-modal-actions { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
 .smtc-dl-btn.is-primary { padding: 8px 14px; font-size: 12.5px; }

@@ -25,6 +25,18 @@ export async function onRequest(context) {
     return context.env.ASSETS.fetch(new URL("/admin/index.html", url.origin));
   }
 
+  // 3.5 公开的 Spotify PKCE Client ID（非密钥，允许在 Cloudflare Pages 环境变量中按需配置）
+  if (url.pathname === "/api/spotify-config" && context.request.method === "GET") {
+    const clientId = (context.env.SPOTIFY_CLIENT_ID || context.env.VITE_SPOTIFY_CLIENT_ID || "").trim();
+    return new Response(JSON.stringify({ clientId }), {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
   // 4. Connect RPC：剥离 /rpc 前缀后转发至 Go 后端，其余路径原样转发
   const targetPath = url.pathname.startsWith("/rpc/")
     ? url.pathname.slice(4)

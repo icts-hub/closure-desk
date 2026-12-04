@@ -12,6 +12,8 @@ export const DEFAULT_BRIDGE_DOWNLOAD_URL =
   "https://github.com/icts-hub/closure-desk/releases/latest/download/bridge.exe";
 export const LINUX_BRIDGE_DOWNLOAD_URL =
   "https://github.com/icts-hub/closure-desk/releases/latest/download/bridge-linux";
+export const LINUX_ONE_LINER =
+  `mkdir -p ~/.local/bin && curl -fsSL ${LINUX_BRIDGE_DOWNLOAD_URL} -o ~/.local/bin/blog-smtc-bridge && chmod +x ~/.local/bin/blog-smtc-bridge && nohup ~/.local/bin/blog-smtc-bridge >/dev/null 2>&1 &`;
 
 /**
  * 识别访客操作系统并分流第二张 CD 卡策略：
@@ -50,8 +52,9 @@ export function detectBridgePlatform() {
       protocolLabel: "MPRIS",
       fileName: "bridge-linux",
       downloadUrl: LINUX_BRIDGE_DOWNLOAD_URL,
-      guideDesc: "下载后执行 <code>chmod +x bridge-linux &amp;&amp; ./bridge-linux</code> 即可通过 D-Bus MPRIS2 自动接管。",
-      inlineHint: "chmod +x bridge-linux && ./bridge-linux 后自动接管",
+      installCmd: LINUX_ONE_LINER,
+      guideDesc: "复制下方命令到终端回车即可自动下载、注册 <code>blog-smtc://</code> 并后台启动（仅监听本机 <code>127.0.0.1:28990</code>）：",
+      inlineHint: "复制终端命令一键运行，或手动下载赋权后启动",
       downloadLabel: "下载 bridge-linux",
     };
   }

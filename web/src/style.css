@@ -2236,6 +2236,237 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--muted);
 }
 
+/* ==================== 双模式滑动 CD 叠（塞壬唱片 ⇄ 本地 SMTC） ==================== */
+.cd-deck-stack {
+  position: relative;
+  display: grid;
+  height: 100%;
+  touch-action: pan-y;
+}
+.cd-deck-stack > .cd-case {
+  grid-area: 1 / 1;
+  user-select: none;
+  will-change: transform, opacity;
+}
+.cd-deck-stack > .cd-case.is-deck-top {
+  z-index: 4;
+  cursor: grab;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0.5deg) scale(1);
+}
+.cd-deck-stack > .cd-case.is-deck-top:hover {
+  transform: translate3d(0, -2px, 0) rotate(0deg) scale(1);
+  box-shadow: var(--shadow-lift);
+}
+.cd-deck-stack > .cd-case.is-deck-top.is-dragging {
+  cursor: grabbing;
+  transition: none;
+  box-shadow: var(--shadow-lift);
+}
+.cd-deck-stack > .cd-case.is-deck-back {
+  z-index: 2;
+  cursor: pointer;
+  opacity: 0.88;
+  transform: translate3d(8px, 6px, 0) rotate(-1.5deg) scale(0.974);
+  filter: saturate(0.86);
+}
+.cd-deck-stack:hover > .cd-case.is-deck-back {
+  transform: translate3d(12px, 7px, 0) rotate(-2.1deg) scale(0.974);
+  opacity: 0.96;
+}
+.cd-deck-stack > .cd-case.is-deck-back .cd-meta,
+.cd-deck-stack > .cd-case.is-deck-back .cd-disc-stage {
+  pointer-events: none;
+}
+
+.cd-deck-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+.cd-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--closure-cyan) 42%, var(--line));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--closure-cyan) 10%, var(--paper-soft));
+  color: var(--ink);
+  font: 620 10px/1.15 "SFMono-Regular", Consolas, monospace;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease), background 140ms var(--ease), transform 160ms var(--spring);
+}
+.cd-switch-pill:hover {
+  border-color: var(--closure-cyan);
+  background: color-mix(in srgb, var(--closure-cyan) 20%, var(--paper-soft));
+  transform: translateY(-1px);
+}
+.cd-smtc-dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: var(--subtle);
+  flex: none;
+}
+.cd-smtc-dot.is-online {
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.72);
+}
+
+.cd-sleeve-fallback.is-smtc {
+  background:
+    radial-gradient(circle at 22% 20%, rgba(30, 216, 204, 0.52), transparent 56%),
+    radial-gradient(circle at 82% 82%, rgba(99, 102, 241, 0.48), transparent 55%),
+    linear-gradient(145deg, #1b3a5c, #172340);
+}
+.cd-disc-stage.is-smtc-stage { cursor: default; }
+
+.smtc-panel { display: grid; gap: 5px; min-width: 0; }
+.smtc-panel[hidden] { display: none; }
+.smtc-live-tag {
+  margin-left: auto;
+  padding: 2.5px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--paper-soft);
+  font: 700 9px/1 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .06em;
+  color: var(--subtle);
+}
+.smtc-live-tag.is-on {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+  color: #16a34a;
+}
+:root[data-mode="dark"] .smtc-live-tag.is-on { color: #4ade80; }
+.smtc-conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 10px/1 "SFMono-Regular", Consolas, monospace;
+  color: var(--muted);
+}
+.smtc-conn-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+.smtc-poll-tag {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font: 650 9.5px/1 "SFMono-Regular", Consolas, monospace;
+}
+.smtc-hint-mini {
+  font: 600 10px/1 "SFMono-Regular", Consolas, monospace;
+  color: var(--subtle);
+}
+.smtc-loading-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin: 4px 0;
+}
+.smtc-loading-bar i {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--closure-cyan), var(--accent));
+  animation: smtc-indeterminate 1.1s ease-in-out infinite;
+}
+@keyframes smtc-indeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
+.smtc-guide-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 3px;
+}
+.smtc-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 650 11px/1.1 inherit;
+  text-decoration: none;
+  transition: filter 140ms var(--ease), transform 160ms var(--spring);
+}
+.smtc-dl-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+/* 首次点击「连接本地」弹出的极简引导模态框 */
+.smtc-guide-modal {
+  padding: 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-lift);
+  width: min(390px, calc(100vw - 32px));
+  overflow: hidden;
+}
+.smtc-guide-modal::backdrop {
+  background: rgba(15, 18, 34, 0.46);
+  backdrop-filter: blur(4px);
+}
+.smtc-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-soft);
+}
+.smtc-modal-kicker {
+  font: 700 10.5px/1 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+.smtc-modal-body {
+  padding: 16px 18px 18px;
+  display: grid;
+  gap: 11px;
+}
+.smtc-modal-body h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.smtc-modal-desc { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.smtc-modal-desc code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  font-size: 11px;
+}
+.smtc-modal-actions { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.smtc-dl-btn.is-primary { padding: 8px 14px; font-size: 12.5px; }
+.smtc-modal-status {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+.smtc-modal-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--closure-cyan);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
 /* ==================== 居中放大塞壬唱片播放器 & 歌单浮窗 ==================== */
 .music-modal {
   padding: 16px;

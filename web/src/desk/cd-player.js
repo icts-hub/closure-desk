@@ -5,12 +5,14 @@ import { icon } from "../shared/icons.js";
 import { readSetting, writeSetting } from "../shared/settings.js";
 import { lyricAt, parseLyrics } from "../music/lyrics.js";
 import { createPlaylist, playbackModes } from "../music/playlist.js";
+import { createSmtcClient, DEFAULT_BRIDGE_DOWNLOAD_URL } from "../music/smtc.js";
 
 const modeLabel = { sequence: "顺序播放", "repeat-one": "单曲循环", shuffle: "随机播放" };
 const modeShort = { sequence: "顺序", "repeat-one": "单曲", shuffle: "随机" };
 const modeIcon = { sequence: "sequence", "repeat-one": "repeat-one", shuffle: "shuffle" };
 const TRACK_META_TTL_MS = 24 * 60 * 60 * 1000;
 const TRACK_CACHE_PREFIX = `closure-desk:track:v1:${siteBase.href}:`;
+const SLIDE_DEBOUNCE_MS = 200;
 
 function formatTime(seconds) {
   const t = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
@@ -18,10 +20,11 @@ function formatTime(seconds) {
 }
 
 /**
- * 挂载拟物塞壬唱片 CD 盒播放器 + 居中放大歌单浮窗：
- * - 通过注入的 resolveTrack 走后端 MusicService.ResolveTrack 解析播放地址、封面与歌词；
- * - 遵守服务端有效期，地址过期或切歌播放出错时自动重新解析一次；
- * - 空曲库与空歌单时安全展示空态，不抛异常。
+ * 挂载拟物双模式滑动 CD 盒播放器（塞壬唱片 ⇄ 本地 SMTC 桥接）+ 居中歌单浮窗：
+ * - 支持触摸左右滑动、鼠标拖拽、横向滚轮或快捷切卡按钮在「塞壬唱片」与「本地播放器」间无缝切换；
+ * - 切向本地 SMTC 时自动暂停网页 <audio> 并记住断点，200ms 防抖后触发无感拉起或卡片内引导；
+ * - 划回塞壬唱片时保持本地 WebSocket 不断开，避免触发桥接端 3 秒空连退出；
+ * - 新访客可点「连接本地」打开极简引导模态框；老访客（smtc_enabled=1）页面加载静默自动重连。
  */
 export function mountCdPlayer({
   audio,
@@ -33,6 +36,7 @@ export function mountCdPlayer({
   tracks: initialTracks = [],
   resolveTrack,
   ensureLibrary = null,
+  smtcDownloadUrl = DEFAULT_BRIDGE_DOWNLOAD_URL,
 }) {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const emptyPlaylist = { id: "", name: "暂无歌单", subtitle: "暂未收录曲目", badge: "EMPTY", tracks: [] };
@@ -41,50 +45,156 @@ export function mountCdPlayer({
   let activePlaylistDef = emptyPlaylist;
   let playlist = createPlaylist([], readSetting("music-mode-v2", "shuffle"));
 
-  cdRoot.innerHTML = `<div class="cd-case" id="cd-case">
-    <button class="cd-disc-stage" id="cd-stage-open" type="button" aria-label="展开音乐播放器与歌单浮窗" title="点击展开播放器浮窗">
-      <div class="cd-disc-slider" aria-hidden="true">
-        <div class="cd-disc-rotor">
-          <div class="cd-disc-grooves"></div>
-          <div class="cd-disc-label"></div>
-          <div class="cd-disc-hole"></div>
+  const smtc = createSmtcClient({ downloadUrl: smtcDownloadUrl });
+  let activeDeck = "msr"; // "msr" | "smtc"
+  let slideDebounceTimer = null;
+  let savedMsrTime = 0;
+  let savedMsrTrackId = "";
+  let deckFlyAnim = null;
+
+  cdRoot.innerHTML = `<div class="cd-deck-stack" id="cd-deck-stack" data-active-deck="msr" aria-label="双模式音乐播放器，左右滑动切换塞壬唱片与本地播放器">
+    <div class="cd-case is-deck-top" id="cd-case" data-deck-card="msr">
+      <button class="cd-disc-stage" id="cd-stage-open" type="button" aria-label="展开音乐播放器与歌单浮窗" title="点击展开播放器浮窗">
+        <div class="cd-disc-slider" aria-hidden="true">
+          <div class="cd-disc-rotor">
+            <div class="cd-disc-grooves"></div>
+            <div class="cd-disc-label"></div>
+            <div class="cd-disc-hole"></div>
+          </div>
+        </div>
+        <div class="cd-sleeve">
+          <img id="cd-cover" alt="" referrerpolicy="no-referrer" hidden>
+          <div class="cd-sleeve-fallback" aria-hidden="true">
+            <div class="cd-fallback-ring"></div>
+            <svg class="icon"><use href="#i-music"/></svg>
+            <span>MSR</span>
+          </div>
+          <span class="cd-sleeve-hint" aria-hidden="true">浮窗 ↗</span>
+        </div>
+      </button>
+      <div class="cd-meta">
+        <div class="cd-head">
+          <strong class="cd-title" id="cd-title"></strong>
+          <span class="cd-time" id="cd-time">0:00 / 0:00</span>
+        </div>
+        <p class="cd-lyric-line" id="cd-lyric-line">塞壬唱片 · Monster Siren</p>
+        <div class="cd-controls">
+          <button class="cd-btn" type="button" data-music-step="-1" aria-label="上一首" title="上一首">${icon("prev")}</button>
+          <button class="cd-btn is-play" type="button" data-music-play aria-label="播放音乐" title="播放音乐">${icon("play")}</button>
+          <button class="cd-btn" type="button" data-music-step="1" aria-label="下一首" title="下一首">${icon("next")}</button>
+          <button class="cd-btn cd-mode" id="cd-mode" type="button" title="随机播放" aria-label="切换播放模式">${icon("shuffle")}</button>
+          <button class="cd-btn cd-expand-btn" id="cd-open-modal" type="button" title="展开播放器与歌单" aria-label="展开播放器与歌单">${icon("playlist")}</button>
+          <span class="cd-error" id="cd-error" hidden>暂不可播</span>
+        </div>
+        <div class="cd-deck-bar">
+          <button class="cd-playlist-chip" id="cd-playlist-chip" type="button" title="点击切换歌单与查看队列">
+            <span class="cd-pl-dot" aria-hidden="true"></span>
+            <span id="cd-pl-name"></span>
+            <span class="cd-pl-count" id="cd-pl-count"></span>
+            <span class="cd-pl-arrow" aria-hidden="true">↗</span>
+          </button>
+          <div class="cd-deck-actions">
+            <button class="cd-switch-pill" id="cd-smtc-entry" type="button" title="左滑或点击切换到本地 SMTC 播放器">
+              <i class="cd-smtc-dot" id="cd-smtc-dot" aria-hidden="true"></i>
+              <span id="cd-smtc-entry-label">连接本地</span>
+            </button>
+            <span class="cd-mode-tag" id="cd-mode-tag">随机</span>
+          </div>
         </div>
       </div>
-      <div class="cd-sleeve">
-        <img id="cd-cover" alt="" referrerpolicy="no-referrer" hidden>
-        <div class="cd-sleeve-fallback" aria-hidden="true">
-          <div class="cd-fallback-ring"></div>
-          <svg class="icon"><use href="#i-music"/></svg>
-          <span>MSR</span>
+    </div>
+
+    <div class="cd-case cd-case-smtc is-deck-back" id="cd-case-smtc" data-deck-card="smtc">
+      <div class="cd-disc-stage is-smtc-stage" aria-hidden="true">
+        <div class="cd-disc-slider">
+          <div class="cd-disc-rotor">
+            <div class="cd-disc-grooves"></div>
+            <div class="cd-disc-label"></div>
+            <div class="cd-disc-hole"></div>
+          </div>
         </div>
-        <span class="cd-sleeve-hint" aria-hidden="true">浮窗 ↗</span>
+        <div class="cd-sleeve">
+          <img id="smtc-cover" alt="" hidden>
+          <div class="cd-sleeve-fallback is-smtc" aria-hidden="true">
+            <div class="cd-fallback-ring"></div>
+            <svg class="icon"><use href="#i-music"/></svg>
+            <span>SMTC</span>
+          </div>
+        </div>
       </div>
-    </button>
-    <div class="cd-meta">
-      <div class="cd-head">
-        <strong class="cd-title" id="cd-title"></strong>
-        <span class="cd-time" id="cd-time">0:00 / 0:00</span>
-      </div>
-      <p class="cd-lyric-line" id="cd-lyric-line">塞壬唱片 · Monster Siren</p>
-      <div class="cd-controls">
-        <button class="cd-btn" type="button" data-music-step="-1" aria-label="上一首" title="上一首">${icon("prev")}</button>
-        <button class="cd-btn is-play" type="button" data-music-play aria-label="播放音乐" title="播放音乐">${icon("play")}</button>
-        <button class="cd-btn" type="button" data-music-step="1" aria-label="下一首" title="下一首">${icon("next")}</button>
-        <button class="cd-btn cd-mode" id="cd-mode" type="button" title="随机播放" aria-label="切换播放模式">${icon("shuffle")}</button>
-        <button class="cd-btn cd-expand-btn" id="cd-open-modal" type="button" title="展开播放器与歌单" aria-label="展开播放器与歌单">${icon("playlist")}</button>
-        <span class="cd-error" id="cd-error" hidden>暂不可播</span>
-      </div>
-      <div class="cd-deck-bar">
-        <button class="cd-playlist-chip" id="cd-playlist-chip" type="button" title="点击切换歌单与查看队列">
-          <span class="cd-pl-dot" aria-hidden="true"></span>
-          <span id="cd-pl-name"></span>
-          <span class="cd-pl-count" id="cd-pl-count"></span>
-          <span class="cd-pl-arrow" aria-hidden="true">↗</span>
-        </button>
-        <span class="cd-mode-tag" id="cd-mode-tag">随机</span>
+
+      <div class="cd-meta">
+        <div class="smtc-panel" id="smtc-panel-player" hidden>
+          <div class="cd-head">
+            <strong class="cd-title" id="smtc-title">等待本地播放器</strong>
+            <span class="cd-time" id="smtc-time">0:00 / 0:00</span>
+          </div>
+          <p class="cd-lyric-line" id="smtc-sub">本地 SMTC 已连接 · 等待播放曲目</p>
+          <div class="cd-controls">
+            <button class="cd-btn" type="button" data-smtc-cmd="prev" aria-label="本地上一首" title="上一首">${icon("prev")}</button>
+            <button class="cd-btn is-play" type="button" data-smtc-cmd="toggle" id="smtc-play-btn" aria-label="本地播放/暂停" title="播放/暂停">${icon("play")}</button>
+            <button class="cd-btn" type="button" data-smtc-cmd="next" aria-label="本地下一首" title="下一首">${icon("next")}</button>
+            <span class="smtc-live-tag" id="smtc-live-tag">LIVE · SMTC</span>
+          </div>
+          <div class="cd-deck-bar">
+            <span class="smtc-conn-pill"><i></i>本机直连</span>
+            <button class="cd-switch-pill" type="button" data-deck-switch="msr" title="划回塞壬唱片">⇄ 塞壬唱片</button>
+          </div>
+        </div>
+
+        <div class="smtc-panel smtc-panel-state" id="smtc-panel-loading" hidden>
+          <div class="cd-head">
+            <strong class="cd-title">正在连接本地播放器…</strong>
+          </div>
+          <p class="cd-lyric-line">正在通过 blog-smtc:// 静默唤起本地桥接</p>
+          <div class="smtc-loading-bar" aria-hidden="true"><i></i></div>
+          <div class="cd-deck-bar">
+            <span class="smtc-hint-mini">2.5s 内自动接管</span>
+            <button class="cd-switch-pill" type="button" data-deck-switch="msr">⇄ 塞壬唱片</button>
+          </div>
+        </div>
+
+        <div class="smtc-panel smtc-panel-state" id="smtc-panel-guide">
+          <div class="cd-head">
+            <strong class="cd-title">未检测到本地桥接</strong>
+            <span class="smtc-poll-tag" id="smtc-poll-tag">监听中</span>
+          </div>
+          <p class="cd-lyric-line">下载运行极简桥接端后自动接管本机播放器</p>
+          <div class="smtc-guide-actions">
+            <a class="smtc-dl-btn" id="smtc-inline-dl" href="${escapeHtml(smtcDownloadUrl)}" download="bridge.exe">
+              下载 bridge.exe
+            </a>
+            <button class="cd-switch-pill" type="button" data-deck-switch="msr">⇄ 塞壬唱片</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>`;
+
+  // 首次点击「连接本地」入口时弹出的极简引导模态框（滑动切卡不弹遮罩）
+  let guideDialog = document.getElementById("smtc-guide-modal");
+  if (!guideDialog) {
+    guideDialog = document.createElement("dialog");
+    guideDialog.id = "smtc-guide-modal";
+    guideDialog.className = "smtc-guide-modal";
+    guideDialog.setAttribute("aria-label", "连接本地播放器引导");
+    guideDialog.innerHTML = `<div class="smtc-modal-shell">
+      <header class="smtc-modal-head">
+        <span class="smtc-modal-kicker">LOCAL SMTC // BRIDGE</span>
+        <button class="mm-close-btn" type="button" data-smtc-modal-close aria-label="关闭引导">${icon("close")}</button>
+      </header>
+      <div class="smtc-modal-body">
+        <h3>连接本机音乐播放器</h3>
+        <p class="smtc-modal-desc">下载后点击右上角文件即可自动接管（免安装、无黑框、仅监听本机 <code>127.0.0.1:28990</code>）。</p>
+        <div class="smtc-modal-actions">
+          <a class="smtc-dl-btn is-primary" id="smtc-modal-dl" href="${escapeHtml(smtcDownloadUrl)}" download="bridge.exe">下载 bridge.exe</a>
+          <button class="cd-switch-pill" type="button" data-smtc-modal-close>暂不连接</button>
+        </div>
+        <p class="smtc-modal-status" id="smtc-modal-status"><i></i>正在后台每秒静默探测本地连接，运行后自动关闭…</p>
+      </div>
+    </div>`;
+    document.body.appendChild(guideDialog);
+  }
 
   if (modal) {
     modal.innerHTML = `<div class="music-modal-shell" id="music-modal-shell">
@@ -157,7 +267,9 @@ export function mountCdPlayer({
     </div>`;
   }
 
+  const deckStack = cdRoot.querySelector("#cd-deck-stack");
   const cdCase = cdRoot.querySelector("#cd-case");
+  const smtcCase = cdRoot.querySelector("#cd-case-smtc");
   const coverImg = cdRoot.querySelector("#cd-cover");
   const cdTitle = cdRoot.querySelector("#cd-title");
   const cdTime = cdRoot.querySelector("#cd-time");
@@ -167,9 +279,24 @@ export function mountCdPlayer({
   const cdError = cdRoot.querySelector("#cd-error");
   const cdPlName = cdRoot.querySelector("#cd-pl-name");
   const cdPlCount = cdRoot.querySelector("#cd-pl-count");
+  const smtcEntryBtn = cdRoot.querySelector("#cd-smtc-entry");
+  const smtcEntryLabel = cdRoot.querySelector("#cd-smtc-entry-label");
+  const smtcDot = cdRoot.querySelector("#cd-smtc-dot");
+
+  const smtcCover = cdRoot.querySelector("#smtc-cover");
+  const smtcTitle = cdRoot.querySelector("#smtc-title");
+  const smtcTime = cdRoot.querySelector("#smtc-time");
+  const smtcSub = cdRoot.querySelector("#smtc-sub");
+  const smtcPlayBtn = cdRoot.querySelector("#smtc-play-btn");
+  const smtcLiveTag = cdRoot.querySelector("#smtc-live-tag");
+  const smtcPanelPlayer = cdRoot.querySelector("#smtc-panel-player");
+  const smtcPanelLoading = cdRoot.querySelector("#smtc-panel-loading");
+  const smtcPanelGuide = cdRoot.querySelector("#smtc-panel-guide");
 
   const barTitle = barRoot.querySelector("#bar-music-title");
   const barLyric = barRoot.querySelector("#bar-music-lyric");
+  const barPlayBtns = [...barRoot.querySelectorAll("[data-music-play]")];
+  const barStepBtns = [...barRoot.querySelectorAll("[data-music-step]")];
 
   const mmVinylBox = modal?.querySelector("#mm-vinyl-box");
   const mmLivePill = modal?.querySelector("#mm-live-pill");
@@ -188,14 +315,12 @@ export function mountCdPlayer({
   const mmPlaylistDesc = modal?.querySelector("#mm-playlist-desc");
   const mmQueue = modal?.querySelector("#mm-queue");
 
-  const playButtons = [
-    ...cdRoot.querySelectorAll("[data-music-play]"),
-    ...barRoot.querySelectorAll("[data-music-play]"),
+  const msrPlayButtons = [
+    ...cdCase.querySelectorAll("[data-music-play]"),
     ...(modal ? modal.querySelectorAll("[data-music-play]") : []),
   ];
-  const stepButtons = [
-    ...cdRoot.querySelectorAll("[data-music-step]"),
-    ...barRoot.querySelectorAll("[data-music-step]"),
+  const msrStepButtons = [
+    ...cdCase.querySelectorAll("[data-music-step]"),
     ...(modal ? modal.querySelectorAll("[data-music-step]") : []),
   ];
 
@@ -241,7 +366,6 @@ export function mountCdPlayer({
     if (ttlMs > 2000) {
       writeTimedStorage("session", `${TRACK_CACHE_PREFIX}pb:${trackId}`, resolved, ttlMs);
     }
-    // 封面、专辑与歌词相对稳定，持久化到 localStorage 24 小时，刷新时免去无意义的预解析请求。
     writeTimedStorage("local", `${TRACK_CACHE_PREFIX}meta:${trackId}`, {
       title: resolved.title,
       artist: resolved.artist,
@@ -331,11 +455,62 @@ export function mountCdPlayer({
     }
   }
 
+  /** 同步顶部导航条播放控件（根据当前激活的卡片在塞壬唱片与 SMTC 之间切换数据源）。 */
+  function syncTopBar() {
+    const s = smtc.state;
+    if (activeDeck === "smtc" && s.phase === "connected") {
+      const playing = s.status === "playing";
+      barRoot.classList.toggle("is-playing", playing);
+      barTitle.textContent = s.title || "本地播放器";
+      const sub = [s.artist, s.album].filter(Boolean).join(" · ");
+      if (sub) {
+        barLyric.textContent = sub;
+        barLyric.hidden = false;
+      } else {
+        barLyric.hidden = true;
+      }
+      const pct = s.duration > 0 ? Math.min(100, (s.position / s.duration) * 100) : 0;
+      if (progressBar) progressBar.style.setProperty("--music-progress", `${pct.toFixed(2)}%`);
+      for (const btn of barPlayBtns) {
+        btn.disabled = false;
+        btn.querySelector("use")?.setAttribute("href", playing ? "#i-pause" : "#i-play");
+        btn.setAttribute("aria-label", playing ? "暂停本地播放" : "继续本地播放");
+        btn.title = btn.getAttribute("aria-label");
+      }
+      for (const btn of barStepBtns) btn.disabled = false;
+      return;
+    }
+
+    const playing = !audio.paused && !audio.ended;
+    const hasTracks = Boolean(playlist.current);
+    barRoot.classList.toggle("is-playing", playing);
+    barTitle.textContent = playlist.current?.title ?? "暂无曲目";
+    const line = lyricAt(lyrics, audio.currentTime);
+    if (line) {
+      barLyric.textContent = line;
+      barLyric.hidden = false;
+    } else {
+      barLyric.hidden = true;
+    }
+    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+    const pct = dur ? Math.min(100, (audio.currentTime / dur) * 100) : 0;
+    if (progressBar) progressBar.style.setProperty("--music-progress", `${pct.toFixed(2)}%`);
+    const label = playing ? "暂停音乐" : "播放音乐";
+    for (const btn of barPlayBtns) {
+      btn.disabled = !hasTracks && !libraryPending;
+      btn.querySelector("use")?.setAttribute("href", playing ? "#i-pause" : "#i-play");
+      btn.setAttribute("aria-label", label);
+      btn.title = label;
+    }
+    for (const btn of barStepBtns) {
+      btn.disabled = playlist.tracks.length <= 1 && !libraryPending;
+    }
+  }
+
   function syncPlayState() {
     const playing = !audio.paused && !audio.ended;
     const hasTracks = Boolean(playlist.current);
     cdCase.classList.toggle("is-playing", playing);
-    barRoot.classList.toggle("is-playing", playing);
     mmVinylBox?.classList.toggle("is-playing", playing);
     mmQueue?.classList.toggle("is-playing", playing);
     if (mmLivePill) {
@@ -343,15 +518,16 @@ export function mountCdPlayer({
       mmLivePill.innerHTML = `<i></i>${playing ? "ON-AIR" : "STANDBY"}`;
     }
     const label = playing ? "暂停音乐" : "播放音乐";
-    for (const btn of playButtons) {
+    for (const btn of msrPlayButtons) {
       btn.disabled = !hasTracks && !libraryPending;
       btn.querySelector("use")?.setAttribute("href", playing ? "#i-pause" : "#i-play");
       btn.setAttribute("aria-label", label);
       btn.title = label;
     }
-    for (const btn of stepButtons) {
+    for (const btn of msrStepButtons) {
       btn.disabled = playlist.tracks.length <= 1 && !libraryPending;
     }
+    syncTopBar();
   }
 
   function syncVolumeUI() {
@@ -375,25 +551,17 @@ export function mountCdPlayer({
       mmSeek.value = String(Math.round(pct * 10));
       mmSeek.style.setProperty("--seek-pct", `${pct.toFixed(2)}%`);
     }
-    if (progressBar) progressBar.style.setProperty("--music-progress", `${pct.toFixed(2)}%`);
 
     const line = lyricAt(lyrics, audio.currentTime);
-    if (line) {
-      cdLyric.textContent = line;
-      barLyric.textContent = line;
-      barLyric.hidden = false;
-    } else {
-      cdLyric.textContent = currentSub;
-      barLyric.hidden = true;
-    }
+    cdLyric.textContent = line || currentSub;
     syncLyricHighlight(audio.currentTime);
+    syncTopBar();
   }
 
   function syncTrackMeta() {
     const track = playlist.current;
     const name = track?.title ?? "暂无曲目";
     cdTitle.textContent = name;
-    barTitle.textContent = name;
     if (mmTitle) mmTitle.textContent = name;
     if (mmSub) mmSub.textContent = currentSub;
     renderPlaylistUI();
@@ -412,6 +580,212 @@ export function mountCdPlayer({
     if (cdModeTag) cdModeTag.textContent = modeShort[m];
     audio.loop = m === "repeat-one";
   }
+
+  function renderSmtcUI(s) {
+    const connected = s.phase === "connected";
+    const launching = s.phase === "launching";
+    const playing = connected && s.status === "playing";
+
+    // 塞壬卡底栏的入口按钮状态联动
+    if (smtcDot) smtcDot.classList.toggle("is-online", connected);
+    if (smtcEntryLabel) {
+      smtcEntryLabel.textContent = connected ? "⇄ 本地" : (s.enabled ? "⇄ 本地" : "连接本地");
+    }
+
+    smtcCase.classList.toggle("is-playing", playing);
+    smtcCase.classList.toggle("is-connected", connected);
+
+    smtcPanelPlayer.hidden = !connected;
+    smtcPanelLoading.hidden = connected || !launching;
+    smtcPanelGuide.hidden = connected || launching;
+
+    if (connected) {
+      smtcTitle.textContent = s.title || "等待本地播放器播音";
+      smtcTime.textContent = `${formatTime(s.position)} / ${formatTime(s.duration)}`;
+      const subParts = [s.artist, s.album].filter(Boolean);
+      smtcSub.textContent = subParts.length ? subParts.join(" · ") : "已接管系统 SMTC 媒体会话";
+      if (smtcPlayBtn) {
+        smtcPlayBtn.querySelector("use")?.setAttribute("href", playing ? "#i-pause" : "#i-play");
+        smtcPlayBtn.setAttribute("aria-label", playing ? "暂停本地播放" : "继续本地播放");
+        smtcPlayBtn.title = smtcPlayBtn.getAttribute("aria-label");
+      }
+      if (smtcLiveTag) {
+        smtcLiveTag.textContent = playing ? "PLAYING" : (s.status === "paused" ? "PAUSED" : "READY");
+        smtcLiveTag.classList.toggle("is-on", playing);
+      }
+      if (s.cover) {
+        if (smtcCover.getAttribute("src") !== s.cover) smtcCover.src = s.cover;
+        smtcCover.hidden = false;
+      } else {
+        smtcCover.hidden = true;
+        smtcCover.removeAttribute("src");
+      }
+
+      // 首次引导弹窗若处于打开态，一旦连上立刻自动关闭并切到 SMTC 卡片
+      if (guideDialog?.open) {
+        guideDialog.close();
+        if (activeDeck !== "smtc") switchDeck("smtc", { dir: -1, skipDebounce: true });
+      }
+    } else {
+      smtcCover.hidden = true;
+      smtcCover.removeAttribute("src");
+    }
+
+    syncTopBar();
+  }
+
+  /** 双卡滑动切换核心逻辑（带飞出动效、防音频冲突与 200ms 防抖）。 */
+  function switchDeck(nextDeck, { dir = -1, skipDebounce = false } = {}) {
+    if (nextDeck !== "msr" && nextDeck !== "smtc") return;
+    if (nextDeck === activeDeck) {
+      if (nextDeck === "smtc") void smtc.activateFromSlide();
+      return;
+    }
+
+    const prevCard = activeDeck === "msr" ? cdCase : smtcCase;
+    const nextCard = nextDeck === "msr" ? cdCase : smtcCase;
+
+    activeDeck = nextDeck;
+    deckStack.dataset.activeDeck = activeDeck;
+    prevCard.classList.remove("is-deck-top", "is-dragging");
+    prevCard.classList.add("is-deck-back");
+    nextCard.classList.remove("is-deck-back", "is-dragging");
+    nextCard.classList.add("is-deck-top");
+    prevCard.style.removeProperty("transform");
+    nextCard.style.removeProperty("transform");
+
+    if (!reduceMotion.matches && typeof prevCard.animate === "function") {
+      deckFlyAnim?.cancel();
+      const sign = dir >= 0 ? 1 : -1;
+      deckFlyAnim = prevCard.animate(
+        [
+          { transform: "translate3d(0, 0, 0) rotate(0.5deg) scale(1)", opacity: 1 },
+          { transform: `translate3d(${sign * 46}px, -8px, 0) rotate(${sign * 5}deg) scale(0.98)`, opacity: 0.72, offset: 0.45 },
+          { transform: "translate3d(9px, 7px, 0) rotate(-1.5deg) scale(0.972)", opacity: 0.92 },
+        ],
+        { duration: 360, easing: "cubic-bezier(.22, 1, .36, 1)" },
+      );
+    }
+
+    clearTimeout(slideDebounceTimer);
+    if (activeDeck === "smtc") {
+      // 关键防音频冲突：从塞壬唱片划向本地播放器时立即暂停网页音频并记住进度
+      if (!audio.paused) {
+        savedMsrTime = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+        savedMsrTrackId = loadedId || "";
+        wantsPlay = false;
+        playReq++;
+        audio.pause();
+        syncPlayState();
+      }
+      if (skipDebounce) {
+        void smtc.activateFromSlide();
+      } else {
+        slideDebounceTimer = setTimeout(() => {
+          if (activeDeck === "smtc") void smtc.activateFromSlide();
+        }, SLIDE_DEBOUNCE_MS);
+      }
+    } else {
+      // 划回塞壬唱片：不断开 WebSocket（避免触发桥接端 3 秒断连退出），仅停止未连接时的引导轮询
+      smtc.pauseGuidePolling();
+    }
+
+    syncTopBar();
+  }
+
+  function openGuideModal() {
+    if (!guideDialog || guideDialog.open) return;
+    guideDialog.showModal();
+    smtc.startInstallPoll();
+  }
+
+  function closeGuideModal() {
+    if (!guideDialog?.open) return;
+    guideDialog.close();
+    if (activeDeck !== "smtc" || smtc.state.phase !== "guide") {
+      smtc.stopInstallPoll();
+    }
+  }
+
+  // 卡片指针拖拽（触摸左右滑 + 鼠标拖动，忽略内部按钮与链接）
+  function attachDeckGestures(card, cardName) {
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let dx = 0;
+    let locked = null; // "h" | "v" | null
+    let startTime = 0;
+
+    card.addEventListener("pointerdown", (ev) => {
+      if (activeDeck !== cardName) {
+        // 点击后方露出的底卡边缘直接翻上来
+        if (ev.button === 0) switchDeck(cardName, { dir: -1 });
+        return;
+      }
+      if (ev.button !== 0) return;
+      if (ev.target.closest("button, a, input, [data-no-swipe]")) return;
+      pointerId = ev.pointerId;
+      startX = ev.clientX;
+      startY = ev.clientY;
+      dx = 0;
+      locked = null;
+      startTime = Date.now();
+      card.setPointerCapture?.(pointerId);
+    });
+
+    card.addEventListener("pointermove", (ev) => {
+      if (ev.pointerId !== pointerId || activeDeck !== cardName) return;
+      const moveX = ev.clientX - startX;
+      const moveY = ev.clientY - startY;
+      if (!locked) {
+        if (Math.hypot(moveX, moveY) < 8) return;
+        locked = Math.abs(moveX) >= Math.abs(moveY) ? "h" : "v";
+        if (locked === "v") {
+          pointerId = null;
+          return;
+        }
+        card.classList.add("is-dragging");
+      }
+      dx = moveX;
+      const rot = Math.max(-9, Math.min(9, dx * 0.055));
+      card.style.transform = `translate3d(${dx.toFixed(1)}px, ${(-Math.abs(dx) * 0.04).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+    });
+
+    const finishDrag = (ev) => {
+      if (ev.pointerId !== pointerId) return;
+      const wasH = locked === "h";
+      const elapsed = Math.max(1, Date.now() - startTime);
+      const velocity = Math.abs(dx) / elapsed;
+      pointerId = null;
+      locked = null;
+      card.classList.remove("is-dragging");
+      card.style.removeProperty("transform");
+      if (wasH && (Math.abs(dx) > 46 || (Math.abs(dx) > 22 && velocity > 0.35))) {
+        const target = cardName === "msr" ? "smtc" : "msr";
+        switchDeck(target, { dir: dx >= 0 ? 1 : -1 });
+      }
+      dx = 0;
+    };
+
+    card.addEventListener("pointerup", finishDrag);
+    card.addEventListener("pointercancel", finishDrag);
+  }
+
+  attachDeckGestures(cdCase, "msr");
+  attachDeckGestures(smtcCase, "smtc");
+
+  // 支持触控板横向滑动 / Shift+滚轮快速切卡
+  let wheelLockUntil = 0;
+  deckStack.addEventListener("wheel", (ev) => {
+    const delta = Math.abs(ev.deltaX) > Math.abs(ev.deltaY) ? ev.deltaX : (ev.shiftKey ? ev.deltaY : 0);
+    if (Math.abs(delta) < 34) return;
+    ev.preventDefault();
+    const now = Date.now();
+    if (now < wheelLockUntil) return;
+    wheelLockUntil = now + 420;
+    const target = activeDeck === "msr" ? "smtc" : "msr";
+    switchDeck(target, { dir: delta > 0 ? -1 : 1 });
+  }, { passive: false });
 
   async function loadTrack(track, autoplay, { forceFresh = false, deferResolve = false } = {}) {
     resolveController?.abort();
@@ -461,7 +835,6 @@ export function mountCdPlayer({
     renderLyricsBox();
     syncTrackMeta();
 
-    // 非播放态若本地已有封面/歌词元数据缓存，或处于隐藏空间延后解析模式，则不再提前请求易过期的 ResolveTrack。
     if (!autoplay && !forceFresh && !cached && (localMeta || deferResolve)) {
       return;
     }
@@ -488,7 +861,6 @@ export function mountCdPlayer({
     } catch {
       if (req === resolveReq) {
         wantsPlay = false;
-        // 仅在用户主动触发播放失败时显示错误提示；静默预加载封面失败时保持界面干净。
         if (autoplay) cdError.hidden = false;
         syncPlayState();
       }
@@ -498,17 +870,22 @@ export function mountCdPlayer({
   function triggerPlay() {
     const current = playlist.current;
     if (!current) return;
-    // 若缓存地址已临近过期，自动重新解析一次后再播。
     const cached = getCachedPlayback(current.id);
     if (loadedId !== current.id || !cached) {
       loadTrack(current, true, { forceFresh: !cached });
       return;
     }
+    if (savedMsrTrackId === current.id && savedMsrTime > 0 && audio.currentTime < 0.5) {
+      try {
+        audio.currentTime = savedMsrTime;
+      } catch {}
+      savedMsrTime = 0;
+      savedMsrTrackId = "";
+    }
     const req = ++playReq;
     cdError.hidden = true;
     audio.play().catch((err) => {
       if (req !== playReq || err.name === "AbortError") return;
-      // 首次播放失败时尝试重新解析一次地址，应对上游动态链接失效。
       if (retriedTrackId !== current.id) {
         retriedTrackId = current.id;
         resolvedCache.delete(current.id);
@@ -570,7 +947,6 @@ export function mountCdPlayer({
     loadTrack(playlist.current, shouldPlay);
   }
 
-  /** 注入后端加载完成的曲库与歌单数据，自动兼容旧版按歌单名保存的本地偏好。 */
   function setLibrary({ playlists = [], tracks = [] } = {}, { autoplay = false, deferResolve = false, silentInit = false } = {}) {
     resolvedCache.clear();
     if (!silentInit) {
@@ -652,15 +1028,62 @@ export function mountCdPlayer({
     modal.close();
   }
 
-  for (const btn of playButtons) btn.addEventListener("click", togglePlay);
-  for (const btn of stepButtons) btn.addEventListener("click", () => step(Number(btn.dataset.musicStep)));
+  // 塞壬卡与浮窗播放控制
+  for (const btn of msrPlayButtons) btn.addEventListener("click", togglePlay);
+  for (const btn of msrStepButtons) btn.addEventListener("click", () => step(Number(btn.dataset.musicStep)));
+
+  // 顶栏播放控制：按当前激活卡片自动路由至塞壬唱片或本地 SMTC
+  for (const btn of barPlayBtns) {
+    btn.addEventListener("click", () => {
+      if (activeDeck === "smtc" && smtc.isConnected) smtc.sendCommand("toggle");
+      else void togglePlay();
+    });
+  }
+  for (const btn of barStepBtns) {
+    btn.addEventListener("click", () => {
+      const dir = Number(btn.dataset.musicStep);
+      if (activeDeck === "smtc" && smtc.isConnected) smtc.sendCommand(dir < 0 ? "prev" : "next");
+      else void step(dir);
+    });
+  }
+
+  // SMTC 卡片控制与切换事件
+  for (const btn of smtcCase.querySelectorAll("[data-smtc-cmd]")) {
+    btn.addEventListener("click", () => smtc.sendCommand(btn.dataset.smtcCmd));
+  }
+  for (const btn of cdRoot.querySelectorAll("[data-deck-switch]")) {
+    btn.addEventListener("click", () => switchDeck(btn.dataset.deckSwitch, { dir: 1 }));
+  }
+  smtcEntryBtn?.addEventListener("click", () => {
+    if (smtc.isConnected || smtc.state.enabled) {
+      switchDeck("smtc", { dir: -1 });
+    } else {
+      openGuideModal();
+    }
+  });
+  guideDialog?.addEventListener("click", (ev) => {
+    if (ev.target === guideDialog || ev.target.closest("[data-smtc-modal-close]")) {
+      closeGuideModal();
+    }
+  });
+  guideDialog?.addEventListener("cancel", () => {
+    if (activeDeck !== "smtc" || smtc.state.phase !== "guide") smtc.stopInstallPoll();
+  });
+
   cdMode.addEventListener("click", cycleMode);
   mmModeBtn?.addEventListener("click", cycleMode);
 
   cdRoot.querySelector("#cd-stage-open")?.addEventListener("click", () => openModal(cdCase));
   cdRoot.querySelector("#cd-open-modal")?.addEventListener("click", () => openModal(cdCase));
   cdRoot.querySelector("#cd-playlist-chip")?.addEventListener("click", () => openModal(cdCase));
-  barRoot.querySelector("[data-music-open]")?.addEventListener("click", () => openModal(barRoot));
+  barRoot.querySelector("[data-music-open]")?.addEventListener("click", () => {
+    if (activeDeck === "smtc") {
+      if (!smtc.isConnected) openGuideModal();
+      else cdRoot.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
+    } else {
+      openModal(barRoot);
+    }
+  });
 
   modal?.addEventListener("click", (event) => {
     if (event.target === modal || event.target.closest("[data-mm-close]")) {
@@ -714,9 +1137,13 @@ export function mountCdPlayer({
     audio.addEventListener(evt, () => { syncPlayState(); syncProgress(); });
   }
   audio.addEventListener("ended", () => step(1, true));
-  for (const img of [coverImg, mmCover].filter(Boolean)) {
+  for (const img of [coverImg, mmCover, smtcCover].filter(Boolean)) {
     img.addEventListener("error", () => { img.hidden = true; });
   }
+
+  smtc.subscribe(renderSmtcUI);
+  // 老访客页面加载无感自动拉起（仅当 localStorage.smtc_enabled === "1" 时触发）
+  void smtc.autoConnectOnLoad();
 
   syncMode();
   syncVolumeUI();
@@ -734,6 +1161,9 @@ export function mountCdPlayer({
     openModal,
     closeModal,
     switchPlaylist,
+    switchDeck,
+    openSmtcGuide: openGuideModal,
+    get activeDeck() { return activeDeck; },
     get current() { return playlist.current; },
     get playlist() { return activePlaylistDef; },
   };

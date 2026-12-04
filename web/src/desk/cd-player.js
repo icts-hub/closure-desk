@@ -51,6 +51,13 @@ export function mountCdPlayer({
   let savedMsrTime = 0;
   let savedMsrTrackId = "";
   let deckFlyAnim = null;
+  let failedSmtcCover = "";
+
+  function normalizeCoverDataUri(raw) {
+    if (!raw) return "";
+    // 兼容部分 Windows SMTC 返回的逗号分隔多 MIME 列表（如 data:image/jpeg,image/jpe;base64,...）
+    return raw.replace(/^data:([^,;]+)[,;][^;]*;base64,/i, "data:$1;base64,");
+  }
 
   cdRoot.innerHTML = `<div class="cd-deck-stack" id="cd-deck-stack" data-active-deck="msr" aria-label="双模式音乐播放器，左右滑动切换塞壬唱片与本地播放器">
     <div class="cd-case is-deck-top" id="cd-case" data-deck-card="msr">
@@ -613,8 +620,9 @@ export function mountCdPlayer({
         smtcLiveTag.textContent = playing ? "PLAYING" : (s.status === "paused" ? "PAUSED" : "READY");
         smtcLiveTag.classList.toggle("is-on", playing);
       }
-      if (s.cover) {
-        if (smtcCover.getAttribute("src") !== s.cover) smtcCover.src = s.cover;
+      const coverUri = normalizeCoverDataUri(s.cover);
+      if (coverUri && coverUri !== failedSmtcCover) {
+        if (smtcCover.getAttribute("src") !== coverUri) smtcCover.src = coverUri;
         smtcCover.hidden = false;
       } else {
         smtcCover.hidden = true;
@@ -1137,9 +1145,13 @@ export function mountCdPlayer({
     audio.addEventListener(evt, () => { syncPlayState(); syncProgress(); });
   }
   audio.addEventListener("ended", () => step(1, true));
-  for (const img of [coverImg, mmCover, smtcCover].filter(Boolean)) {
+  for (const img of [coverImg, mmCover].filter(Boolean)) {
     img.addEventListener("error", () => { img.hidden = true; });
   }
+  smtcCover?.addEventListener("error", () => {
+    failedSmtcCover = smtcCover.getAttribute("src") || "";
+    smtcCover.hidden = true;
+  });
 
   smtc.subscribe(renderSmtcUI);
   // 老访客页面加载无感自动拉起（仅当 localStorage.smtc_enabled === "1" 时触发）

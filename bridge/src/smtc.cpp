@@ -53,29 +53,45 @@ std::string read_thumbnail_data_uri(winrt_streams::IRandomAccessStreamReference 
         auto stream = thumb_ref.OpenReadAsync().get();
         if (!stream) return {};
         uint64_t raw_size = stream.Size();
-        // 安全上限 512KB，防止极端超大图撑爆内存
-        if (raw_size == 0 || raw_size > 512u * 1024u) return {};
+        // 安全上限 2MB，兼容高清专辑封面同时防止极端大图撑爆内存
+        if (raw_size == 0 || raw_size > 2u * 1024u * 1024u) return {};
 
-        winrt_streams::Buffer buf(static_cast<uint32_t>(raw_size));
-        auto read_buf = stream.ReadAsync(buf, static_cast<uint32_t>(raw_size),
-                                         winrt_streams::InputStreamOptions::None).get();
-        uint32_t len = read_buf.Length();
+        stream.Seek(0);
+        std::vector<uint8_t> bytes;
+        bytes.reserve(static_cast<size_t>(raw_size));
+
+        winrt_streams::Buffer chunk_buf(static_cast<uint32_t>(std::min<uint64_t>(raw_size, 65536u)));
+        while (bytes.size() < raw_size) {
+            uint32_t want = static_cast<uint32_t>(std::min<uint64_t>(raw_size - bytes.size(), chunk_buf.Capacity()));
+            auto read_buf = stream.ReadAsync(chunk_buf, want, winrt_streams::InputStreamOptions::None).get();
+            uint32_t got = read_buf.Length();
+            if (got == 0) break;
+            size_t prev = bytes.size();
+            bytes.resize(prev + got);
+            auto reader = winrt_streams::DataReader::FromBuffer(read_buf);
+            reader.ReadBytes(winrt::array_view<uint8_t>(bytes.data() + prev, bytes.data() + prev + got));
+        }
+        uint32_t len = static_cast<uint32_t>(bytes.size());
         if (len == 0) return {};
 
-        std::vector<uint8_t> bytes(len);
-        auto reader = winrt_streams::DataReader::FromBuffer(read_buf);
-        reader.ReadBytes(bytes);
-
-        std::string mime = hstring_to_utf8(stream.ContentType());
-        if (mime.empty() || mime.rfind("image/", 0) != 0) {
-            if (len >= 4 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47) {
-                mime = "image/png";
-            } else if (len >= 12 && bytes[0] == 'R' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == 'F' &&
-                       bytes[8] == 'W' && bytes[9] == 'E' && bytes[10] == 'B' && bytes[11] == 'P') {
-                mime = "image/webp";
-            } else {
-                mime = "image/jpeg";
-            }
+        // 优先依据魔数精确识别单一 MIME（Windows WinRT ContentType 可能返回 "image/jpeg,image/jpe,image/jpg" 逗号列表，会破坏 data URI）
+        std::string mime;
+        if (len >= 4 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47) {
+            mime = "image/png";
+        } else if (len >= 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF) {
+            mime = "image/jpeg";
+        } else if (len >= 12 && bytes[0] == 'R' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == 'F' &&
+                   bytes[8] == 'W' && bytes[9] == 'E' && bytes[10] == 'B' && bytes[11] == 'P') {
+            mime = "image/webp";
+        } else if (len >= 4 && bytes[0] == 'G' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == '8') {
+            mime = "image/gif";
+        } else if (len >= 2 && bytes[0] == 'B' && bytes[1] == 'M') {
+            mime = "image/bmp";
+        } else {
+            mime = hstring_to_utf8(stream.ContentType());
+            size_t sep = mime.find_first_of(",;");
+            if (sep != std::string::npos) mime.resize(sep);
+            if (mime.empty() || mime.rfind("image/", 0) != 0) mime = "image/jpeg";
         }
 
         DWORD b64_len = 0;

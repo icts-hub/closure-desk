@@ -13,6 +13,7 @@
 
 /* ---------- 0. 跨主题隔离与原生第 5 按钮（双版切换）兼容 ---------- */
 :root[data-theme="closure"] .sanctuary-backdrop-svg,
+:root[data-theme="closure"] .desk-construct-spine,
 :root[data-theme="closure"] .mat-coord-tr,
 :root[data-theme="closure"] .mat-coord-br,
 :root[data-theme="closure"] .brand-blog-tag,
@@ -396,11 +397,19 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .sanctuary-backdrop-svg {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
+  overflow: hidden;
   z-index: 0;
 }
+:root[data-theme="masses-travels"] .sanctuary-corner {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+:root[data-theme="masses-travels"] .sanctuary-corner.is-tl { top: 0; left: 0; width: 220px; height: 205px; }
+:root[data-theme="masses-travels"] .sanctuary-corner.is-tr { top: 0; right: 0; width: 180px; height: 130px; }
+:root[data-theme="masses-travels"] .sanctuary-corner.is-bl { bottom: 0; left: 0; width: 176px; height: 24px; }
+:root[data-theme="masses-travels"] .sanctuary-corner.is-br { bottom: 0; right: 0; width: 280px; height: 310px; }
 :root[data-theme="masses-travels"] .sb-layer-light { opacity: 1; transition: opacity 280ms var(--ease-out); }
 :root[data-theme="masses-travels"] .sb-layer-dark { opacity: 0; transition: opacity 280ms var(--ease-out); }
 :root[data-theme="masses-travels"][data-mode="dark"] .sb-layer-light { opacity: 0; }
@@ -440,14 +449,16 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .clue-link.is-lit .clue-joint { opacity: 1; }
 
 /* ==========================================================================
-   4. 大胆破网格核心：三区非对称「圣堂观测桌」自由空间排布（1440×900 黄金比例）
+   4. 大胆破网格核心：全分辨率自适应三区「圣堂观测桌」（1280p / 1440p / 1080p / 2K / 4K 数学锁死）
    ========================================================================== */
+:root[data-theme="masses-travels"] .desk-construct-spine { display: none; }
+
 @media (min-width: 981px) {
   :root[data-theme="masses-travels"] .desk-surface {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px 20px 26px;
+    padding: clamp(12px, 1.8dvh, 22px) clamp(18px, 2vw, 32px) clamp(20px, 2.4dvh, 30px);
   }
   /* 用 display: contents 释放原两列 8 盒容器，重排为 4列 × 3行 非对称观测台 */
   :root[data-theme="masses-travels"] .desk-col-left,
@@ -460,19 +471,22 @@ body.is-theme-switching::after {
   }
 
   :root[data-theme="masses-travels"] .desk-island {
+    --desk-col-gap: clamp(22px, 2.2vw, 38px);
+    --desk-row-gap: clamp(12px, 1.8dvh, 24px);
+    position: relative;
     display: grid !important;
-    width: min(1388px, 100%) !important;
-    height: min(796px, calc(100dvh - var(--bar-h) - 44px)) !important;
+    width: min(1780px, calc(100vw - 44px)) !important;
+    height: clamp(612px, calc(100dvh - var(--bar-h) - 44px), 1060px) !important;
     max-width: none !important;
     margin: 0 auto !important;
-    padding: 6px 8px !important;
-    grid-template-columns: 52px minmax(0, 1.06fr) minmax(0, 0.92fr) 216px !important;
-    grid-template-rows: minmax(220px, 1.12fr) 128px minmax(200px, 0.96fr) !important;
+    padding: 4px 8px !important;
+    grid-template-columns: 52px minmax(0, 1.08fr) minmax(0, 0.94fr) clamp(196px, 15.2vw, 246px) !important;
+    grid-template-rows: minmax(198px, 1.08fr) minmax(126px, 0.44fr) minmax(198px, 0.96fr) !important;
     grid-template-areas:
       "social notes  photo  cal"
       "social notes  cd     sticky"
       "social github term   chibi" !important;
-    gap: 18px 26px !important;
+    gap: var(--desk-row-gap) var(--desk-col-gap) !important;
     align-items: stretch !important;
   }
 
@@ -483,7 +497,94 @@ body.is-theme-switching::after {
   :root[data-theme="masses-travels"] #desk-cd-slot { grid-area: cd !important; align-self: center; }
   :root[data-theme="masses-travels"] .closure-window-wrap { grid-area: term !important; min-height: 0; align-self: stretch; }
   :root[data-theme="masses-travels"] #desk-calendar-slot { grid-area: cal !important; align-self: start; justify-self: center; }
-  :root[data-theme="masses-travels"] #desk-sticky-slot { grid-area: sticky !important; align-self: start; margin-top: -66px; }
+  :root[data-theme="masses-travels"] #desk-sticky-slot {
+    grid-area: sticky !important;
+    align-self: start;
+    margin-top: clamp(-112px, calc(268px - 38dvh), -18px);
+  }
+
+  /* 网格级联构成主义纵向主脊（锁死在 Col 2 与 Col 3 真实列缝中心，任何分辨率永不错位！） */
+  :root[data-theme="masses-travels"] .desk-construct-spine {
+    display: block;
+    position: relative;
+    grid-row: 1 / 4;
+    justify-self: end;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  :root[data-theme="masses-travels"] .desk-construct-spine.is-main {
+    grid-column: 2;
+    width: 20px;
+    margin-right: calc(var(--desk-col-gap) * -0.5 - 10px);
+  }
+  :root[data-theme="masses-travels"] .desk-construct-spine.is-main::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    transform: translateX(-50%);
+    background: #0c0e13;
+  }
+  :root[data-theme="masses-travels"][data-mode="dark"] .desk-construct-spine.is-main::before {
+    background: rgba(255, 255, 255, 0.36);
+  }
+  :root[data-theme="masses-travels"] .dcs-block {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: block;
+  }
+  :root[data-theme="masses-travels"] .dcs-block.is-blue-top { top: 2%; width: 14px; height: 36px; background: #0038ff; }
+  :root[data-theme="masses-travels"] .dcs-block.is-red-dot { top: calc(2% + 42px); width: 10px; height: 10px; background: #e0123f; }
+  :root[data-theme="masses-travels"] .dcs-block.is-ink-mid { top: 34%; width: 10px; height: 58px; background: #0c0e13; }
+  :root[data-theme="masses-travels"] .dcs-block.is-blue-wedge { top: calc(34% + 66px); width: 16px; height: 34px; background: #0038ff; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 72%); }
+  :root[data-theme="masses-travels"] .dcs-block.is-joint {
+    bottom: clamp(232px, 28%, 306px);
+    width: 18px;
+    height: 18px;
+    background: #0c0e13;
+    box-shadow: inset 0 0 0 4px #0c0e13, inset 0 0 0 9px #ffffff;
+  }
+  :root[data-theme="masses-travels"] .dcs-block.is-ink-bot { bottom: 6%; width: 12px; height: 52px; background: #0c0e13; border-bottom: 14px solid #0038ff; }
+  :root[data-theme="masses-travels"][data-mode="dark"] .dcs-block.is-blue-top { background: #1b5cff; }
+  :root[data-theme="masses-travels"][data-mode="dark"] .dcs-block.is-red-dot { background: #f0145a; }
+  :root[data-theme="masses-travels"][data-mode="dark"] .dcs-block.is-ink-mid { background: #ffffff; }
+  :root[data-theme="masses-travels"][data-mode="dark"] .dcs-block.is-blue-wedge { background: #f0145a; }
+  :root[data-theme="masses-travels"][data-mode="dark"] .dcs-block.is-joint { background: #1b5cff; box-shadow: inset 0 0 0 4px #1b5cff, inset 0 0 0 9px #06070b; }
+  :root[data-theme="masses-travels"][data-mode="dark"] .dcs-block.is-ink-bot { background: #1b5cff; border-bottom-color: #ffffff; }
+
+  /* 右侧辅助虚线结构轴（锁死在 Col 3 与 Col 4 真实列缝中心） */
+  :root[data-theme="masses-travels"] .desk-construct-spine.is-aux {
+    grid-column: 3;
+    width: 12px;
+    margin-right: calc(var(--desk-col-gap) * -0.5 - 6px);
+  }
+  :root[data-theme="masses-travels"] .desk-construct-spine.is-aux::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 2%;
+    bottom: 2%;
+    width: 1.5px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(180deg, rgba(12, 14, 19, 0.36) 0 18px, transparent 18px 26px, rgba(12, 14, 19, 0.36) 26px 30px, transparent 30px 38px);
+  }
+  :root[data-theme="masses-travels"][data-mode="dark"] .desk-construct-spine.is-aux::before {
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0 18px, transparent 18px 26px, rgba(255, 255, 255, 0.24) 26px 30px, transparent 30px 38px);
+  }
+  :root[data-theme="masses-travels"] .dcs-aux-tick {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+  }
+  :root[data-theme="masses-travels"] .dcs-aux-tick.is-top { top: 21%; height: 28px; background: #0038ff; }
+  :root[data-theme="masses-travels"] .dcs-aux-tick.is-bot { top: 53%; height: 22px; background: #0c0e13; }
+  :root[data-theme="masses-travels"][data-mode="dark"] .dcs-aux-tick.is-top { background: #1b5cff; }
+  :root[data-theme="masses-travels"][data-mode="dark"] .dcs-aux-tick.is-bot { background: #f0145a; }
 }
 
 /* 弹窗统一 0px 锐利建筑毛玻璃 */
@@ -516,7 +617,7 @@ body.is-theme-switching::after {
   overflow: visible !important;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 :root[data-theme="masses-travels"] .notes-stack::before,
 :root[data-theme="masses-travels"] .notes-stack::after,
@@ -622,7 +723,7 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .notes-item {
   grid-template-columns: 60px minmax(0, 1fr) auto !important;
   gap: 14px !important;
-  padding: 12px 12px 12px 8px !important;
+  padding: clamp(7px, 1.2dvh, 13px) 12px clamp(7px, 1.2dvh, 13px) 8px !important;
   border-radius: 0 !important;
   border: 2px solid transparent;
   border-left: 4px solid #0c0e13;
@@ -677,7 +778,7 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"][data-mode="dark"] .notes-idx { border-bottom-color: rgba(255, 255, 255, 0.44) !important; background: rgba(255, 255, 255, 0.06) !important; }
 :root[data-theme="masses-travels"] .notes-idx::before {
   content: attr(data-frac-num);
-  font: 800 32px/0.86 var(--font-display);
+  font: 800 clamp(24px, 3.4dvh, 34px)/0.86 var(--font-display);
   color: var(--ink);
   transition: color 180ms var(--ease-out);
 }
@@ -758,6 +859,7 @@ body.is-theme-switching::after {
   color: #ffffff;
 }
 :root[data-theme="masses-travels"] .notes-foot {
+  margin-top: auto !important;
   background: transparent !important;
   border-top: 1px solid rgba(14, 17, 22, 0.22) !important;
   border-radius: 0 !important;
@@ -930,16 +1032,48 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .social-code { font-size: 8px !important; letter-spacing: 0.08em; }
 
 /* ==========================================================================
-   7. 板块 3：GitHub 热力图 → 裸悬浮 EX 构成主义像素矩阵（无外盒，左下稳底）
+   7. 板块 3：GitHub 热力图 → 裸悬浮 EX 构成主义像素矩阵（自带顶置斜楔结构横梁，永不撞文）
    ========================================================================== */
 :root[data-theme="masses-travels"] .github-card {
+  position: relative;
   background: transparent !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   transform: none !important;
-  padding: 0 !important;
+  padding: 32px 0 0 !important;
+}
+:root[data-theme="masses-travels"] .github-card::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 22px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpattern id='h' width='12' height='12' patternUnits='userSpaceOnUse' patternTransform='rotate(-45)'%3E%3Crect width='6' height='12' fill='%230c0e13'/%3E%3Crect x='6' width='6' height='12' fill='%230038ff'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='0' y='11' width='560' height='5' fill='%230c0e13'/%3E%3Cpolygon points='0,2 142,2 128,16 0,16' fill='%230038ff'/%3E%3Crect x='150' y='5' width='86' height='10' fill='url(%23h)'/%3E%3Cpolygon points='464,0 560,11 464,22' fill='%23e0123f'/%3E%3C/svg%3E");
+  background-size: 100% 22px;
+  background-repeat: no-repeat;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .github-card::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpattern id='h' width='12' height='12' patternUnits='userSpaceOnUse' patternTransform='rotate(-45)'%3E%3Crect width='6' height='12' fill='%231b5cff'/%3E%3Crect x='6' width='6' height='12' fill='%23f0145a'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='0' y='11' width='560' height='5' fill='%23ffffff' fill-opacity='0.88'/%3E%3Cpolygon points='0,2 142,2 128,16 0,16' fill='%231b5cff'/%3E%3Crect x='150' y='5' width='86' height='10' fill='url(%23h)'/%3E%3Cpolygon points='464,0 560,11 464,22' fill='%23f0145a'/%3E%3C/svg%3E");
+}
+:root[data-theme="masses-travels"] .github-card::after {
+  content: "CONSTRUCT // ACT.42 // 1920";
+  position: absolute;
+  top: 4px;
+  left: 44%;
+  font: 800 9px/1 var(--font-mono);
+  letter-spacing: 0.2em;
+  color: #0c0e13;
+  opacity: 0.88;
+  pointer-events: none;
+  white-space: nowrap;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .github-card::after {
+  content: "EX // CONSTRUCT // 1920";
+  color: #ffffff;
 }
 :root[data-theme="masses-travels"] .github-card:hover { transform: none !important; }
 :root[data-theme="masses-travels"] .gh-head {
@@ -1025,6 +1159,9 @@ body.is-theme-switching::after {
   min-height: 214px !important;
 }
 :root[data-theme="masses-travels"] .photo-card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
   border-radius: 0 !important;
   padding: 9px 9px 7px !important;
   background-color: #ffffff !important;
@@ -1046,9 +1183,18 @@ body.is-theme-switching::after {
 }
 :root[data-theme="masses-travels"] .photo-frame {
   position: relative;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
   border-radius: 0 !important;
   clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
   overflow: hidden;
+}
+:root[data-theme="masses-travels"] .photo-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
 }
 :root[data-theme="masses-travels"] .photo-caption {
   font-family: var(--font-mono);
@@ -1123,12 +1269,13 @@ body.is-theme-switching::after {
   box-shadow: none !important;
   backdrop-filter: none !important;
   transform: none !important;
-  width: 204px !important;
+  width: 100% !important;
+  max-width: 224px !important;
   padding: 0 !important;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: clamp(5px, 0.9dvh, 9px);
   overflow: visible !important;
 }
 :root[data-theme="masses-travels"] .tear-calendar:hover { transform: translateY(-2px) !important; }
@@ -1152,11 +1299,12 @@ body.is-theme-switching::after {
 }
 :root[data-theme="masses-travels"] .tear-cal-wk { color: #7da8ff !important; }
 
-/* 利西茨基「红蓝楔形穿圆」重构成主义双环钟盘 */
+/* 利西茨基「红蓝楔形穿圆」重构成主义双环钟盘（720p–4K 流畅缩放） */
 :root[data-theme="masses-travels"] .tear-cal-center {
+  --cal-dial: clamp(132px, 18.4dvh, 184px);
   position: relative;
-  width: 178px !important;
-  height: 178px !important;
+  width: var(--cal-dial) !important;
+  height: var(--cal-dial) !important;
   margin: 2px auto !important;
   border-radius: 50% !important;
   display: flex !important;
@@ -1167,7 +1315,7 @@ body.is-theme-switching::after {
   background-image: var(--svg-clock-dial) !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
-  background-size: 178px 178px !important;
+  background-size: 100% 100% !important;
   backdrop-filter: blur(10px);
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .tear-cal-center {
@@ -1177,7 +1325,7 @@ body.is-theme-switching::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--svg-clock-arc) center/178px 178px no-repeat;
+  background: var(--svg-clock-arc) center/100% 100% no-repeat;
   pointer-events: none;
   transition: transform 520ms var(--ease-out);
 }
@@ -1186,7 +1334,7 @@ body.is-theme-switching::after {
 }
 :root[data-theme="masses-travels"] .tear-cal-day {
   font-family: var(--font-display) !important;
-  font-size: 52px !important;
+  font-size: clamp(36px, 5.4dvh, 54px) !important;
   font-weight: 800 !important;
   line-height: 0.96 !important;
   color: #0c0e13 !important;
@@ -1228,18 +1376,37 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .tear-cal-status i { border-radius: 0 !important; background: #e0123f !important; }
 
 /* ==========================================================================
-   10. 板块 6：近况便利贴 → 构成主义宣言标号条（方印 1/2/3 + 黑蓝斜纹警戒底轨）
+   10. 板块 6：近况便利贴 → 构成主义宣言标号条（自带顶置构成短梁，全分辨率精确承接日历）
    ========================================================================== */
 :root[data-theme="masses-travels"] .sticky-note {
+  position: relative;
   background: transparent !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   transform: none !important;
-  padding: 2px 2px 0 !important;
+  padding: 24px 2px 0 !important;
 }
-:root[data-theme="masses-travels"] .sticky-note::before,
+:root[data-theme="masses-travels"] .sticky-note::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 16px !important;
+  transform: none !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 216 16' preserveAspectRatio='none'%3E%3Crect x='0' y='7' width='202' height='4' fill='%230c0e13'/%3E%3Cpolygon points='0,0 72,0 62,11 0,11' fill='%230038ff'/%3E%3Cpolygon points='196,1 216,9 196,16' fill='%23e0123f'/%3E%3C/svg%3E") !important;
+  background-size: 100% 16px !important;
+  background-repeat: no-repeat !important;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .sticky-note::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 216 16' preserveAspectRatio='none'%3E%3Crect x='0' y='7' width='202' height='4' fill='%23ffffff' fill-opacity='0.78'/%3E%3Cpolygon points='0,0 72,0 62,11 0,11' fill='%231b5cff'/%3E%3Cpolygon points='196,1 216,9 196,16' fill='%23f0145a'/%3E%3C/svg%3E") !important;
+}
 :root[data-theme="masses-travels"] .sticky-note::after { display: none !important; }
 :root[data-theme="masses-travels"] .sticky-note:hover { transform: none !important; }
 :root[data-theme="masses-travels"] .sticky-head {
@@ -2082,6 +2249,31 @@ body.is-theme-switching::after {
   .si-door { transition: opacity 220ms ease !important; }
   .sanctuary-intro.is-opening .si-door.is-left,
   .sanctuary-intro.is-opening .si-door.is-right { transform: none !important; opacity: 0 !important; }
+}
+
+/* 720p / 13 寸笔记本短屏紧凑保护（防止 4 篇文章与 GitHub 顶置横梁接触） */
+@media (min-width: 981px) and (max-height: 780px) {
+  :root[data-theme="masses-travels"] .notes-head { padding: 0 0 7px !important; margin-bottom: 3px; }
+  :root[data-theme="masses-travels"] .notes-promo-heading { font-size: 18px; }
+  :root[data-theme="masses-travels"] .notes-list { padding: 2px 0 !important; gap: 3px; }
+  :root[data-theme="masses-travels"] .notes-item { padding: 6px 10px 6px 6px !important; }
+  :root[data-theme="masses-travels"] .notes-item:not(.is-latest) .notes-desc { display: none !important; }
+  :root[data-theme="masses-travels"] .notes-foot { padding-top: 4px !important; }
+  :root[data-theme="masses-travels"] .github-card { padding-top: 24px !important; }
+  :root[data-theme="masses-travels"] .gh-head { padding-bottom: 5px !important; margin-bottom: 5px; }
+  :root[data-theme="masses-travels"] .gh-foot { padding-top: 5px !important; }
+  :root[data-theme="masses-travels"] .dcs-block.is-joint { bottom: 212px; }
+}
+
+@media (max-width: 980px) {
+  :root[data-theme="masses-travels"] .sanctuary-corner.is-tl { width: 132px; height: 122px; }
+  :root[data-theme="masses-travels"] .sanctuary-corner.is-tr { width: 110px; height: 80px; }
+  :root[data-theme="masses-travels"] .sanctuary-corner.is-bl { width: 110px; height: 16px; }
+  :root[data-theme="masses-travels"] .sanctuary-corner.is-br { width: 164px; height: 180px; opacity: 0.72; }
+  :root[data-theme="masses-travels"] .mat-label-tl { left: 138px !important; }
+  :root[data-theme="masses-travels"] .mat-label-bl { left: 118px !important; }
+  :root[data-theme="masses-travels"] .mat-coord-tr,
+  :root[data-theme="masses-travels"] .mat-coord-br { right: 118px !important; }
 }
 
 @media (max-width: 680px) {

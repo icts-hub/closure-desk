@@ -111,11 +111,11 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
   }
 
   function triggerJump() {
-    playAction("hover", 920, true);
+    playAction("hover", 1920, true);
   }
 
   function triggerWave() {
-    playAction("wave", 980, false);
+    playAction("wave", 2400, false);
   }
 
   function setMenuOpen(open) {

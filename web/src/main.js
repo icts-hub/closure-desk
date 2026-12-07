@@ -105,11 +105,11 @@ let appliedGithubSig = "";
 
 // 运行期实时站点资料，优先复用本地持久化快照秒开，启动后由 SiteService.GetProfile 后台校验更新。
 let liveProfile = cachedProfile ?? {
-  siteName: fallbackProfile.siteName || "Closure Desk",
-  name: fallbackProfile.name || "Closure Desk",
-  username: fallbackProfile.username || "felix",
+  siteName: fallbackProfile.siteName || "icts小站",
+  name: fallbackProfile.name || "icts",
+  username: fallbackProfile.username || "icts",
   hostname: siteBase.hostname || fallbackProfile.hostname || "localhost",
-  home: fallbackProfile.home || "/home/felix",
+  home: fallbackProfile.home || "/home/icts",
   about: fallbackProfile.about || "",
   email: fallbackProfile.email || "",
   github: fallbackProfile.github || "",

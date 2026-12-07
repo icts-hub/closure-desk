@@ -2,11 +2,11 @@ const about = "后端开发，喜欢 Linux、容器和终端";
 const email = "frozenfish233@outlook.com";
 
 export const profile = {
-  username: "felix",
-  name: "Felix",
-  siteName: "冻鱼的小站",
-  hostname: "frozenf1sh.top",
-  home: "/home/felix",
+  username: "icts",
+  name: "icts",
+  siteName: "icts小站",
+  hostname: "icts-blog.pages.dev",
+  home: "/home/icts",
   github: "frozenf1sh",
   githubUrl: "https://github.com/frozenf1sh",
   about,

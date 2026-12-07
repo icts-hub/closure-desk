@@ -100,129 +100,69 @@
 
     <section class="space space-desk is-active" id="space-desk" aria-label="个人书桌">
       <div class="desk-surface" id="desk-surface">
-        <!-- 构成主义建筑桁架 SVG（严格分布于栏间通道与画幅边缘留白，零遮挡文字与原画，构成张力拉满） -->
-        <svg class="sanctuary-backdrop-svg" viewBox="0 0 1440 856" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <pattern id="mt-hazard-light" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-              <rect width="6" height="12" fill="#0c0e13"/>
-              <rect x="6" width="6" height="12" fill="#0038ff"/>
-            </pattern>
-            <pattern id="mt-hazard-dark" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-              <rect width="6" height="12" fill="#1b5cff"/>
-              <rect x="6" width="6" height="12" fill="#f0145a"/>
-            </pattern>
-          </defs>
-
-          <g class="sb-layer-light">
-            <!-- 1. 四角厚重构成主义斜切梁与楔形块 -->
-            <polygon points="0,0 132,0 112,18 0,18" fill="#0c0e13"/>
-            <polygon points="138,0 192,0 172,18 118,18" fill="#0038ff"/>
-            <polygon points="198,0 218,0 198,18 178,18" fill="#e0123f"/>
-            <polygon points="0,22 18,22 18,136 0,152" fill="#0c0e13"/>
-            <rect x="0" y="158" width="10" height="44" fill="#0038ff"/>
-
-            <!-- 右上边缘阶梯块 -->
-            <polygon points="1282,0 1440,0 1440,14 1268,14" fill="#0c0e13"/>
-            <rect x="1426" y="14" width="14" height="86" fill="#0038ff"/>
-            <rect x="1426" y="106" width="14" height="16" fill="#e0123f"/>
-
-            <!-- 2. 左栏与中栏之间的纵向塔特林结构主脊（位于 x=669 栏间空道，零遮挡） -->
-            <rect x="667" y="18" width="4" height="820" fill="#0c0e13" fill-opacity="0.88"/>
-            <rect x="662" y="42" width="14" height="36" fill="#0038ff"/>
-            <rect x="664" y="84" width="10" height="10" fill="#e0123f"/>
-            <rect x="664" y="294" width="10" height="62" fill="#0c0e13"/>
-            <polygon points="660,368 678,368 678,406 660,394" fill="#0038ff"/>
-            <rect x="663" y="690" width="12" height="58" fill="#0c0e13"/>
-            <rect x="665" y="756" width="8" height="22" fill="#0038ff"/>
-
-            <!-- 3. 文章账单与 GitHub 矩阵之间的 76px 横向构成主义斜楔横梁（位于 y=548 空道，零遮挡） -->
-            <rect x="114" y="544" width="557" height="5" fill="#0c0e13"/>
-            <polygon points="114,534 252,534 238,549 114,549" fill="#0038ff"/>
-            <rect x="260" y="537" width="86" height="10" fill="url(#mt-hazard-light)"/>
-            <polygon points="562,533 648,546 562,559" fill="#e0123f"/>
-            <rect x="659" y="537" width="20" height="20" fill="#0c0e13"/>
-            <rect x="664" y="542" width="10" height="10" fill="#ffffff"/>
-            <text x="358" y="539" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" letter-spacing="2.2" fill="#0c0e13" opacity="0.92">CONSTRUCT // ACT.42 // 1920</text>
-
-            <!-- 4. 右栏日历钟盘与近况批注之间的短构成梁（位于 y=292 空道，零遮挡） -->
-            <rect x="1194" y="290" width="212" height="4" fill="#0c0e13"/>
-            <polygon points="1194,282 1264,282 1254,294 1194,294" fill="#0038ff"/>
-            <polygon points="1386,283 1406,292 1386,301" fill="#e0123f"/>
-
-            <!-- 5. 中栏与右栏辅助细结构轴（x=1177 空道） -->
-            <line x1="1177" y1="30" x2="1177" y2="826" stroke="#0c0e13" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="18 6 4 6"/>
-            <rect x="1173" y="180" width="8" height="28" fill="#0038ff"/>
-            <rect x="1173" y="454" width="8" height="22" fill="#0c0e13"/>
-
-            <!-- 6. 右下小人专属圣堂留白区：利西茨基「楔形穿圆」构成主义地标底座（x=1205..1440, y=560..856） -->
-            <circle cx="1338" cy="726" r="108" fill="none" stroke="#0c0e13" stroke-opacity="0.16" stroke-width="18" stroke-dasharray="180 42 120 34"/>
-            <circle cx="1338" cy="726" r="82" fill="none" stroke="#0038ff" stroke-opacity="0.32" stroke-width="2.5"/>
-            <polygon points="1198,648 1318,718 1226,748" fill="#0038ff" fill-opacity="0.18"/>
-            <polygon points="1204,656 1296,710 1228,732" fill="none" stroke="#0038ff" stroke-width="2.2"/>
-            <polygon points="1440,564 1440,624 1396,658" fill="#e0123f" fill-opacity="0.88"/>
-            <polygon points="1440,818 1440,856 1324,856 1348,818" fill="#0c0e13"/>
-            <polygon points="1318,818 1340,818 1316,856 1294,856" fill="#0038ff"/>
-            <polygon points="1288,818 1300,818 1276,856 1264,856" fill="#e0123f"/>
-
-            <!-- 7. 左下角收束斜梁 -->
-            <polygon points="0,838 118,838 106,856 0,856" fill="#0c0e13"/>
-            <polygon points="124,838 164,838 152,856 112,856" fill="#0038ff"/>
-          </g>
-
-          <g class="sb-layer-dark">
-            <!-- 暗色 EX 构成主义：纯白 + 电光蓝 + 锋利品红楔形 -->
-            <polygon points="0,0 132,0 112,18 0,18" fill="#ffffff"/>
-            <polygon points="138,0 192,0 172,18 118,18" fill="#1b5cff"/>
-            <polygon points="198,0 218,0 198,18 178,18" fill="#f0145a"/>
-            <polygon points="0,22 18,22 18,136 0,152" fill="#1b5cff"/>
-            <rect x="0" y="158" width="10" height="44" fill="#f0145a"/>
-
-            <polygon points="1282,0 1440,0 1440,14 1268,14" fill="#1b5cff"/>
-            <rect x="1426" y="14" width="14" height="86" fill="#ffffff"/>
-            <rect x="1426" y="106" width="14" height="16" fill="#f0145a"/>
-
-            <!-- 纵向主脊 -->
-            <rect x="667" y="18" width="4" height="820" fill="#ffffff" fill-opacity="0.34"/>
-            <rect x="662" y="42" width="14" height="36" fill="#1b5cff"/>
-            <rect x="664" y="84" width="10" height="10" fill="#f0145a"/>
-            <rect x="664" y="294" width="10" height="62" fill="#ffffff"/>
-            <polygon points="660,368 678,368 678,406 660,394" fill="#f0145a"/>
-            <rect x="663" y="690" width="12" height="58" fill="#1b5cff"/>
-            <rect x="665" y="756" width="8" height="22" fill="#ffffff"/>
-
-            <!-- 横向斜楔横梁 -->
-            <rect x="114" y="544" width="557" height="5" fill="#ffffff" fill-opacity="0.88"/>
-            <polygon points="114,534 252,534 238,549 114,549" fill="#1b5cff"/>
-            <rect x="260" y="537" width="86" height="10" fill="url(#mt-hazard-dark)"/>
-            <polygon points="562,533 648,546 562,559" fill="#f0145a"/>
-            <rect x="659" y="537" width="20" height="20" fill="#1b5cff"/>
-            <rect x="664" y="542" width="10" height="10" fill="#06070b"/>
-            <text x="358" y="539" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" letter-spacing="2.2" fill="#ffffff" opacity="0.94">EX // CONSTRUCT // 1920</text>
-
-            <!-- 右栏短梁 -->
-            <rect x="1194" y="290" width="212" height="4" fill="#ffffff" fill-opacity="0.72"/>
-            <polygon points="1194,282 1264,282 1254,294 1194,294" fill="#1b5cff"/>
-            <polygon points="1386,283 1406,292 1386,301" fill="#f0145a"/>
-
-            <!-- 辅助纵轴 -->
-            <line x1="1177" y1="30" x2="1177" y2="826" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="18 6 4 6"/>
-            <rect x="1173" y="180" width="8" height="28" fill="#1b5cff"/>
-            <rect x="1173" y="454" width="8" height="22" fill="#f0145a"/>
-
-            <!-- 右下利西茨基「红蓝楔形穿圆」地标底座 -->
-            <circle cx="1338" cy="726" r="108" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="18" stroke-dasharray="180 42 120 34"/>
-            <circle cx="1338" cy="726" r="82" fill="none" stroke="#1b5cff" stroke-opacity="0.56" stroke-width="2.5"/>
-            <polygon points="1198,648 1318,718 1226,748" fill="#f0145a" fill-opacity="0.28"/>
-            <polygon points="1204,656 1296,710 1228,732" fill="none" stroke="#f0145a" stroke-width="2.2"/>
-            <polygon points="1440,564 1440,624 1396,658" fill="#1b5cff"/>
-            <polygon points="1440,818 1440,856 1324,856 1348,818" fill="#ffffff"/>
-            <polygon points="1318,818 1340,818 1316,856 1294,856" fill="#1b5cff"/>
-            <polygon points="1288,818 1300,818 1276,856 1264,856" fill="#f0145a"/>
-
-            <polygon points="0,838 118,838 106,856 0,856" fill="#1b5cff"/>
-            <polygon points="124,838 164,838 152,856 112,856" fill="#f0145a"/>
-          </g>
-        </svg>
+        <!-- 固定像素四角构成主义边角件（永不随 2K/4K/超宽屏拉伸变形，内栏桁架改由网格内元素严格绑定） -->
+        <div class="sanctuary-backdrop-svg" aria-hidden="true">
+          <svg class="sanctuary-corner is-tl" viewBox="0 0 220 205">
+            <g class="sb-layer-light">
+              <polygon points="0,0 132,0 112,18 0,18" fill="#0c0e13"/>
+              <polygon points="138,0 192,0 172,18 118,18" fill="#0038ff"/>
+              <polygon points="198,0 218,0 198,18 178,18" fill="#e0123f"/>
+              <polygon points="0,22 18,22 18,136 0,152" fill="#0c0e13"/>
+              <rect x="0" y="158" width="10" height="44" fill="#0038ff"/>
+            </g>
+            <g class="sb-layer-dark">
+              <polygon points="0,0 132,0 112,18 0,18" fill="#ffffff"/>
+              <polygon points="138,0 192,0 172,18 118,18" fill="#1b5cff"/>
+              <polygon points="198,0 218,0 198,18 178,18" fill="#f0145a"/>
+              <polygon points="0,22 18,22 18,136 0,152" fill="#1b5cff"/>
+              <rect x="0" y="158" width="10" height="44" fill="#f0145a"/>
+            </g>
+          </svg>
+          <svg class="sanctuary-corner is-tr" viewBox="0 0 180 130">
+            <g class="sb-layer-light">
+              <polygon points="22,0 180,0 180,14 8,14" fill="#0c0e13"/>
+              <rect x="166" y="14" width="14" height="86" fill="#0038ff"/>
+              <rect x="166" y="106" width="14" height="16" fill="#e0123f"/>
+            </g>
+            <g class="sb-layer-dark">
+              <polygon points="22,0 180,0 180,14 8,14" fill="#1b5cff"/>
+              <rect x="166" y="14" width="14" height="86" fill="#ffffff"/>
+              <rect x="166" y="106" width="14" height="16" fill="#f0145a"/>
+            </g>
+          </svg>
+          <svg class="sanctuary-corner is-bl" viewBox="0 0 176 24">
+            <g class="sb-layer-light">
+              <polygon points="0,6 118,6 106,24 0,24" fill="#0c0e13"/>
+              <polygon points="124,6 164,6 152,24 112,24" fill="#0038ff"/>
+            </g>
+            <g class="sb-layer-dark">
+              <polygon points="0,6 118,6 106,24 0,24" fill="#1b5cff"/>
+              <polygon points="124,6 164,6 152,24 112,24" fill="#f0145a"/>
+            </g>
+          </svg>
+          <svg class="sanctuary-corner is-br" viewBox="0 0 280 310">
+            <g class="sb-layer-light">
+              <circle cx="178" cy="180" r="106" fill="none" stroke="#0c0e13" stroke-opacity="0.16" stroke-width="18" stroke-dasharray="180 42 120 34"/>
+              <circle cx="178" cy="180" r="80" fill="none" stroke="#0038ff" stroke-opacity="0.34" stroke-width="2.5"/>
+              <polygon points="36,104 156,174 64,204" fill="#0038ff" fill-opacity="0.18"/>
+              <polygon points="42,112 134,166 66,188" fill="none" stroke="#0038ff" stroke-width="2.2"/>
+              <polygon points="280,18 280,78 236,112" fill="#e0123f" fill-opacity="0.88"/>
+              <polygon points="280,272 280,310 164,310 188,272" fill="#0c0e13"/>
+              <polygon points="158,272 180,272 156,310 134,310" fill="#0038ff"/>
+              <polygon points="128,272 140,272 116,310 104,310" fill="#e0123f"/>
+            </g>
+            <g class="sb-layer-dark">
+              <circle cx="178" cy="180" r="106" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="18" stroke-dasharray="180 42 120 34"/>
+              <circle cx="178" cy="180" r="80" fill="none" stroke="#1b5cff" stroke-opacity="0.56" stroke-width="2.5"/>
+              <polygon points="36,104 156,174 64,204" fill="#f0145a" fill-opacity="0.28"/>
+              <polygon points="42,112 134,166 66,188" fill="none" stroke="#f0145a" stroke-width="2.2"/>
+              <polygon points="280,18 280,78 236,112" fill="#1b5cff"/>
+              <polygon points="280,272 280,310 164,310 188,272" fill="#ffffff"/>
+              <polygon points="158,272 180,272 156,310 134,310" fill="#1b5cff"/>
+              <polygon points="128,272 140,272 116,310 104,310" fill="#f0145a"/>
+            </g>
+          </svg>
+        </div>
         <canvas class="desk-canvas" id="desk-canvas" aria-hidden="true"></canvas>
         <div class="desk-mat-marks" aria-hidden="true">
           <span class="mat-corner is-tl"></span>
@@ -302,7 +242,7 @@
                       <img class="closure-win-icon" id="closure-win-icon" alt="" aria-hidden="true">
                       <span class="closure-win-brand">CODEX</span>
                       <span class="closure-win-sep" aria-hidden="true">//</span>
-                      <span class="term-title">felix@frozenf1sh.top</span>
+                      <span class="term-title">icts@icts-blog.pages.dev</span>
                     </div>
                     <div class="closure-win-right">
                       <div class="closure-win-btns">
@@ -314,7 +254,7 @@
                   </header>
                   <div class="closure-subbar" aria-hidden="true">
                     <span class="closure-arrows">◂ ▸ ◉</span>
-                    <span class="closure-path">~/home/felix</span>
+                    <span class="closure-path">~/home/icts</span>
                     <span class="closure-freq">SANCTUARY // ⌘K</span>
                   </div>
                   <div class="term-body" id="desk-terminal-body"></div>
@@ -345,6 +285,20 @@
             <div class="desk-right-bottom">
               <section class="photo-stack" id="desk-photo-slot" aria-label="方舟相片叠"></section>
             </div>
+          </div>
+
+          <!-- 网格级联构成主义纵向主脊与辅轴（与真实列缝数学锁死，1280p–4K 永不漂移错位） -->
+          <div class="desk-construct-spine is-main" aria-hidden="true">
+            <span class="dcs-block is-blue-top"></span>
+            <span class="dcs-block is-red-dot"></span>
+            <span class="dcs-block is-ink-mid"></span>
+            <span class="dcs-block is-blue-wedge"></span>
+            <span class="dcs-block is-joint"></span>
+            <span class="dcs-block is-ink-bot"></span>
+          </div>
+          <div class="desk-construct-spine is-aux" aria-hidden="true">
+            <span class="dcs-aux-tick is-top"></span>
+            <span class="dcs-aux-tick is-bot"></span>
           </div>
         </div>
       </div>

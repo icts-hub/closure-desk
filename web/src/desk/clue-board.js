@@ -126,6 +126,12 @@ export function mountClueBoard(surface, stringsSvg, pinsSvg, { showPins = false 
         x2: p2.x.toFixed(1),
         y2: p2.y.toFixed(1),
       }));
+      group.append(svgEl("circle", {
+        class: "clue-joint",
+        cx: ((p1.x + p2.x) * 0.5).toFixed(1),
+        cy: ((p1.y + p2.y) * 0.5).toFixed(1),
+        r: "2.4",
+      }));
       strFrag.append(group);
     }
 

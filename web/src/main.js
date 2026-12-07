@@ -1,4 +1,5 @@
 import closureIcon from "./assets/closure/closure-icon.webp";
+import exusiaiIcon from "./assets/exusiai/exusiai-icon.webp";
 import {
   fetchAllPosts,
   fetchArtworks,
@@ -36,6 +37,7 @@ import { mountDeskCanvas } from "./desk/desk-bg.js";
 import { mountDeskCalendarCard } from "./desk/desk-widgets.js";
 import { mountGithubCard } from "./desk/github-card.js";
 import { mountPhotoStack } from "./desk/photo-stack.js";
+import { mountSanctuaryIntro } from "./desk/sanctuary-intro.js";
 import { mountStickyNote } from "./desk/sticky-note.js";
 import { mountTerminalTilt } from "./desk/terminal-tilt.js";
 import { createSpaceTransition } from "./desk/transition.js";
@@ -130,6 +132,7 @@ let liveProfile = cachedProfile ?? {
 mountDeskCanvas($("#desk-canvas"), $("#desk-surface"));
 
 let closureGuide;
+let sanctuaryIntro = null;
 let revealTimer = null;
 let activeSpace = null;
 let currentRoute = { space: "desk" };
@@ -138,8 +141,13 @@ let latestPosts = [];
 let totalPostCount = 0;
 const closureGuideEl = $("#closure-guide");
 
-// 可露希尔小跑拉幕三空间切换器（拉幕期间右下角小人隐身，避免同屏双人）
+// 双版主题切换：「众生行记 · 圣堂观测桌」(masses-travels) ⇄ 「原版 · 可露希尔书桌」(closure)
+let siteTheme = readSetting("site-theme", "masses-travels") === "closure" ? "closure" : "masses-travels";
+root.dataset.theme = siteTheme;
+
+// 可露希尔 / 众生行记小跑拉幕三空间切换器（拉幕期间右下角小人隐身，避免同屏双人）
 const spaceTransition = createSpaceTransition($("#space-transition"), {
+  initialTheme: siteTheme,
   onStart() {
     closureGuideEl?.classList.add("is-dashing");
   },
@@ -149,16 +157,26 @@ const spaceTransition = createSpaceTransition($("#space-transition"), {
   },
 });
 
-// 浅雾紫白纸桌 / 夜墨紫蓝书桌切换
+// 明暗双态切换（两版主题各自独立支持浅色 / 暗色）
 let colorMode = readSetting("color-mode", "light") === "dark" ? "dark" : "light";
+function syncThemeColorMeta() {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) return;
+  if (siteTheme === "closure") {
+    meta.setAttribute("content", colorMode === "dark" ? "#121526" : "#f5f7ff");
+  } else {
+    meta.setAttribute("content", colorMode === "dark" ? "#08090c" : "#eef1f5");
+  }
+}
 function applyColorMode(next) {
   colorMode = next === "dark" ? "dark" : "light";
   root.dataset.mode = colorMode;
   writeSetting("color-mode", colorMode);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", colorMode === "dark" ? "#0f1222" : "#eceffa");
+  syncThemeColorMeta();
   modeBtn.querySelector("use")?.setAttribute("href", colorMode === "dark" ? "#i-sun" : "#i-moon");
-  modeBtn.title = colorMode === "dark" ? "切换为浅雾纸桌" : "切换为夜墨书桌";
+  modeBtn.title = siteTheme === "closure"
+    ? (colorMode === "dark" ? "切换为浅雾白书桌" : "切换为夜墨书桌")
+    : (colorMode === "dark" ? "切换为圣堂浅色构成" : "切换为 EX 暗色解剖");
   modeBtn.setAttribute("aria-label", modeBtn.title);
   return colorMode;
 }
@@ -222,24 +240,26 @@ if (cachedArtworks) {
   photoStack.setPhotos(cachedArtworks, "暂无展示作品");
 }
 
-/** 渲染首页最新文章手账档案叠（仅需前 4 篇摘要及全站总数）。 */
+/** 渲染首页最新文章手账档案叠（众生行记版自动切换为无框 1/4–4/4 分数账单，原版保持 01–04 卡片）。 */
 function renderNotesCard(items, total, { emptyText = "暂无已发布文章" } = {}) {
   const latest = (items ?? []).slice(0, 4);
   const count = Number.isFinite(total) ? total : latest.length;
   const lastDate = latest[0]?.date ?? "";
+  const isMT = siteTheme !== "closure";
+  const denom = Math.max(1, latest.length);
   $("#desk-notes-slot").innerHTML = `<div class="notes-clip" aria-hidden="true"></div>
     <div class="notes-top-rail" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="notes-head">
       <div class="notes-head-title">
-        <span class="notes-promo-tag">▲ HOT!</span>
-        <h2 class="notes-promo-heading">最新文章！！</h2>
-        <span class="notes-badge">PICK // ${String(count).padStart(2, "0")}</span>
+        <span class="notes-promo-tag">${isMT ? "OPERATION" : "HOT"}</span>
+        <h2 class="notes-promo-heading">最新文章</h2>
+        <span class="notes-badge">${isMT ? "MT" : "NEW"} // ${String(count).padStart(2, "0")}</span>
       </div>
       <a class="notes-all" data-blog-link href="${escapeHtml(hrefFor("articles/"))}">全部 ${count} 篇 →</a>
     </div>
     ${latest.length ? `<ul class="notes-list">${latest.map((post, idx) => `<li>
       <a class="notes-item${idx === 0 ? " is-latest" : ""}" data-blog-link href="${escapeHtml(postHref(post.slug))}">
-        <span class="notes-idx">${String(idx + 1).padStart(2, "0")}</span>
+        <span class="notes-idx" data-frac-num="${idx + 1}" data-frac-den="${denom}">${String(idx + 1).padStart(2, "0")}</span>
         <span class="notes-main">
           <span class="notes-row-top">
             <span class="notes-title">${escapeHtml(post.title)}</span>
@@ -248,7 +268,7 @@ function renderNotesCard(items, total, { emptyText = "暂无已发布文章" } =
           </span>
           ${post.description ? `<span class="notes-desc">${escapeHtml(post.description)}</span>` : ""}
         </span>
-        <span class="notes-side">
+        <span class="notes-side" data-mt-code="MT-0${idx + 1}">
           <time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>
           <span class="notes-arrow" aria-hidden="true">↗</span>
         </span>
@@ -415,7 +435,7 @@ const terminal = mountTerminal($("#desk-terminal-body"), {
 mountTerminalTilt($(".closure-window-wrap"));
 
 // 动漫线索墙后景细绳连线层
-mountClueBoard($("#desk-surface"), $("#desk-clue-strings"), $("#desk-clue-pins"));
+const clueBoard = mountClueBoard($("#desk-surface"), $("#desk-clue-strings"), $("#desk-clue-pins"));
 
 // 可露希尔终端三键交互：− 休眠幕布 / □ FLIP 居中放大浮窗 / × 清屏兼重置
 const termBodySlot = $("#desk-terminal-body");
@@ -436,8 +456,8 @@ if (termModal) {
   termModal.innerHTML = `<div class="term-modal-shell" id="term-modal-shell">
     <header class="term-chrome closure-titlebar">
       <div class="closure-title-left">
-        <img class="closure-win-icon" src="${closureIcon}" alt="" aria-hidden="true">
-        <span class="closure-win-brand">CLOSURE</span>
+        <img class="closure-win-icon" src="${siteTheme !== "closure" ? exusiaiIcon : closureIcon}" alt="" aria-hidden="true">
+        <span class="closure-win-brand">CODEX</span>
         <span class="closure-win-sep" aria-hidden="true">//</span>
         <span class="term-title" id="term-modal-title">${escapeHtml(liveProfile.username)}@${escapeHtml(liveProfile.hostname)}</span>
         <span class="tm-focus-badge">FOCUS</span>
@@ -481,6 +501,7 @@ function applyLiveProfile(profile) {
   terminal.setProfile(profile, { replayWelcome: true });
   projectsSpace.refreshFallbackLinks();
   friendsSpace.refreshProfile();
+  sanctuaryIntro?.syncSiteName(profile.siteName);
   document.title = pageTitle(currentRoute, reader.currentPost, liveProfile);
 }
 
@@ -660,8 +681,79 @@ function goSpace(spaceId) {
   }
 }
 
-// 右下角放大版可露希尔向导与三空间切换按钮
-closureGuide = mountClosureGuide(closureGuideEl, { onNavigateSpace: goSpace });
+let themeFlashTimer = 0;
+function syncThemeChrome() {
+  const isMT = siteTheme !== "closure";
+  const deskBrand = $("#desk-terminal .closure-win-brand");
+  const modalBrand = $("#term-modal-shell .closure-win-brand");
+  const deskFreq = $("#desk-terminal .closure-freq");
+  const tagTl = $(".cw-deco-tag-tl span");
+  const stampBr = $(".cw-deco-stamp-br .cw-stamp-pill");
+  const sleepTitle = $("#term-sleep-veil .term-sleep-title");
+  const matTl = $("#space-desk .mat-label-tl");
+  const matBl = $("#space-desk .mat-label-bl");
+  const bcAir = $(".cw-deco-broadcast-tr .cw-bc-air");
+  const bcFm = $(".cw-deco-broadcast-tr .cw-bc-fm");
+  const cautionMark = $(".cw-deco-caution-l .cw-caution-mark");
+  const cautionTxt = $(".cw-deco-caution-l .cw-caution-txt");
+  if (deskBrand) deskBrand.textContent = isMT ? "CODEX" : "CLOSURE";
+  if (modalBrand) modalBrand.textContent = isMT ? "CODEX" : "CLOSURE";
+  if (deskFreq) deskFreq.textContent = isMT ? "SANCTUARY // ⌘K" : "PRTS // ⌘K";
+  if (tagTl) tagTl.textContent = isMT ? "OPERATION · MT-S-1" : "PRTS // TERMINAL";
+  if (stampBr) stampBr.textContent = isMT ? "MT // CODEX" : "CLOSURE";
+  if (sleepTitle) sleepTitle.textContent = isMT ? "SANCTUARY TERMINAL" : "CLOSURE TERMINAL";
+  if (matTl) matTl.textContent = isMT ? "THE MASSES' TRAVELS // GEOMETRY & THEOLOGY" : "CLOSURE DESK // WORKSPACE";
+  if (matBl) matBl.textContent = isMT ? "OPERATION · PERSONAL BLOG · N.1" : "RHODES ISLAND · PERSONAL DESK";
+  if (bcAir) bcAir.innerHTML = isMT ? "<i></i>N.1" : "<i></i>ON AIR";
+  if (bcFm) bcFm.textContent = isMT ? "A1 · -333 ↵" : "FM 104.2";
+  if (cautionMark) cautionMark.textContent = isMT ? "†" : "!";
+  if (cautionTxt) cautionTxt.textContent = isMT ? "SANCTUARY" : "PRTS";
+  const activeWinIcon = isMT ? exusiaiIcon : closureIcon;
+  for (const img of document.querySelectorAll(".closure-win-icon")) {
+    if (img.getAttribute("src") !== activeWinIcon) img.src = activeWinIcon;
+  }
+  syncThemeColorMeta();
+  modeBtn.title = isMT
+    ? (colorMode === "dark" ? "切换为圣堂浅色构成" : "切换为 EX 暗色解剖")
+    : (colorMode === "dark" ? "切换为浅雾白书桌" : "切换为夜墨书桌");
+  modeBtn.setAttribute("aria-label", modeBtn.title);
+}
+
+function applySiteTheme(next, { animate = false } = {}) {
+  siteTheme = next === "closure" ? "closure" : "masses-travels";
+  root.dataset.theme = siteTheme;
+  writeSetting("site-theme", siteTheme);
+  syncThemeChrome();
+  closureGuide?.setTheme(siteTheme);
+  spaceTransition.setTheme(siteTheme);
+  if (latestPosts.length || appliedPostsSig) {
+    renderNotesCard(latestPosts, totalPostCount);
+  }
+  requestAnimationFrame(() => {
+    syncNavSlider(true);
+    clueBoard?.refresh();
+  });
+  if (animate) {
+    clearTimeout(themeFlashTimer);
+    document.body.classList.remove("is-theme-switching");
+    void document.body.offsetWidth;
+    document.body.classList.add("is-theme-switching");
+    themeFlashTimer = setTimeout(() => document.body.classList.remove("is-theme-switching"), 380);
+  }
+  return siteTheme;
+}
+
+function toggleSiteTheme() {
+  return applySiteTheme(siteTheme === "closure" ? "masses-travels" : "closure", { animate: true });
+}
+
+// 右下角向导与四空间 + 双版主题互切菜单
+closureGuide = mountClosureGuide(closureGuideEl, {
+  onNavigateSpace: goSpace,
+  onToggleTheme: toggleSiteTheme,
+  initialTheme: siteTheme,
+});
+syncThemeChrome();
 
 let corePromise = null;
 let deskHydratePromise = null;
@@ -809,6 +901,12 @@ function restoreStaticPage() {
 
 // 启动初始路由接管：启用 JS 时首帧已直接显示应用壳，接口完成后清理静态节点；仅在彻底故障时回退静态页。
 const initialRoute = readRoute(location.pathname, siteBase.pathname) ?? { space: "desk" };
+sanctuaryIntro = mountSanctuaryIntro($("#sanctuary-intro"), {
+  getSiteName: () => liveProfile?.siteName,
+  initialSpace: siteTheme === "closure" ? "skip" : initialRoute.space,
+  onToggleTheme: () => toggleMode("toggle"),
+});
+$("#intro-replay-btn")?.addEventListener("click", () => sanctuaryIntro.replay());
 const hasDeskCache = Boolean(
   cachedProfile || cachedPostsPage || cachedDeskNote || cachedArtworks || cachedMusicLibrary || cachedGithubActivity,
 );

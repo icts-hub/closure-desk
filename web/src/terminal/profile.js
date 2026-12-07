@@ -2,11 +2,11 @@ import { profile } from "../profile.js";
 
 export { profile };
 
-export const banner = String.raw`  __      _ _
- / _| ___| (_)_  __
-| |_ / _ \ | \ \/ /
-|  _|  __/ | |>  <
-|_|  \___|_|_/_/\_\
+export const banner = String.raw` ___ ____ _____ ____
+|_ _/ ___|_   _/ ___|
+ | | |     | | \___ \
+ | | |___  | |  ___) |
+|___\____| |_| |____/
 `.trimEnd();
 
 export const welcomeCommands = [

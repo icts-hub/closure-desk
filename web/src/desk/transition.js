@@ -1,26 +1,59 @@
 import closureRunLeft from "../assets/closure/closure-run-left.webp";
 import closureRunRight from "../assets/closure/closure-run-right.webp";
+import exusiaiRunLeft from "../assets/exusiai/exusiai-run-left.webp";
+import exusiaiRunRight from "../assets/exusiai/exusiai-run-right.webp";
 
-const TRAIL_STICKERS = [
-  { text: "ON-AIR", kind: "air" },
-  { text: "1.23 FM", kind: "fm" },
-  { text: "▲ CAUTION", kind: "caution" },
-  { text: "★ ZOOT", kind: "sdpl" },
-];
+const THEME_CONFIG = {
+  "masses-travels": {
+    runLeft: exusiaiRunLeft,
+    runRight: exusiaiRunRight,
+    marquee: "THE MASSES' TRAVELS // SANCTUARY ARCHIVE · PERSONAL BLOG // LATERANO CODEX · THE MASSES' TRAVELS",
+    stickers: [
+      { text: "A1 · LOCK", kind: "air" },
+      { text: "COVENANT", kind: "fm" },
+      { text: "† LAW", kind: "caution" },
+      { text: "ASCII // 95", kind: "sdpl" },
+    ],
+    titles: {
+      friends: "RHODES // PASSES",
+      desk: "SANCTUARY · DESK",
+      articles: "CODEX ARCHIVE",
+      projects: "EX // PROJECTS",
+    },
+  },
+  closure: {
+    runLeft: closureRunLeft,
+    runRight: closureRunRight,
+    marquee: "CLOSURE DESK // RHODES ISLAND ENGINEERING · PERSONAL BLOG // PRTS TERMINAL · CLOSURE DESK",
+    stickers: [
+      { text: "ON AIR", kind: "air" },
+      { text: "PRTS // FM", kind: "fm" },
+      { text: "CAUTION", kind: "caution" },
+      { text: "SDPL // 01", kind: "sdpl" },
+    ],
+    titles: {
+      friends: "RHODES // PASSES",
+      desk: "CLOSURE · DESK",
+      articles: "READING ROOM",
+      projects: "CLOSURE // LAB",
+    },
+  },
+};
 
-const SPARK_SVG = `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1 C14.8 9.6 18.4 13.2 27 14 C18.4 14.8 14.8 18.4 14 27 C13.2 18.4 9.6 14.8 1 14 C9.6 13.2 13.2 9.6 14 1 Z"/></svg>`;
+const SPARK_SVG = `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 L15.4 12.6 L26 14 L15.4 15.4 L14 26 L12.6 15.4 L2 14 L12.6 12.6 Z"/></svg>`;
 
-/** 可露希尔亲自小跑拉幕转场：小人领跑拖出斜切霓虹幕布，沿途撒出星芒与卫戍贴纸，揭幕时触发目标页轻弹入场。 */
-export function createSpaceTransition(overlay, { onStart, onEnd } = {}) {
+/** 双版主题拉幕转场：众生行记圣堂切幕与原版可露希尔拉幕随 data-theme 自动同步。 */
+export function createSpaceTransition(overlay, { onStart, onEnd, initialTheme = "masses-travels" } = {}) {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let busy = false;
   let queued = null;
+  let activeTheme = initialTheme === "closure" ? "closure" : "masses-travels";
 
   overlay.innerHTML = `<div class="run-curtain" id="run-curtain" aria-hidden="true">
       <div class="run-curtain-fill">
         <div class="run-band is-left"></div>
         <div class="run-body">
-          <div class="run-marquee">CLOSURE // ON-AIR · 1.23 FM · RHODES ISLAND · CLOSURE // ON-AIR · 1.23 FM · RHODES ISLAND</div>
+          <div class="run-marquee" id="run-marquee">${THEME_CONFIG[activeTheme].marquee}</div>
         </div>
         <div class="run-band is-right"></div>
       </div>
@@ -28,37 +61,48 @@ export function createSpaceTransition(overlay, { onStart, onEnd } = {}) {
         <div class="run-speedlines"><i></i><i></i><i></i><i></i></div>
         <div class="run-dust"><i></i><i></i></div>
         <div class="run-bob">
-          <img class="run-sprite is-left" id="run-sprite" src="${closureRunLeft}" alt="" draggable="false" decoding="async">
-          <img class="run-sprite is-right" src="${closureRunRight}" alt="" draggable="false" decoding="async">
+          <img class="run-sprite is-left" id="run-sprite" src="${THEME_CONFIG[activeTheme].runLeft}" alt="" draggable="false" decoding="async">
+          <img class="run-sprite is-right" src="${THEME_CONFIG[activeTheme].runRight}" alt="" draggable="false" decoding="async">
         </div>
       </div>
     </div>
     <div class="run-trail" id="run-trail" aria-hidden="true"></div>
     <div class="run-banner" aria-hidden="true">
       <div class="shutter-badge">
-        <span class="shutter-onair"><i></i>ON-AIR</span>
-        <span class="shutter-title" id="shutter-label">ARTICLE ARCHIVE</span>
+        <span class="shutter-onair"><i></i>SYNC</span>
+        <span class="shutter-title" id="shutter-label">CODEX ARCHIVE</span>
       </div>
     </div>`;
 
   const curtain = overlay.querySelector("#run-curtain");
   const trail = overlay.querySelector("#run-trail");
   const labelEl = overlay.querySelector("#shutter-label");
+  const marqueeEl = overlay.querySelector("#run-marquee");
+  const runLeftImg = overlay.querySelector(".run-sprite.is-left");
+  const runRightImg = overlay.querySelector(".run-sprite.is-right");
+
+  function setTheme(theme) {
+    activeTheme = theme === "closure" ? "closure" : "masses-travels";
+    const cfg = THEME_CONFIG[activeTheme];
+    if (marqueeEl) marqueeEl.textContent = cfg.marquee;
+    if (runLeftImg && runLeftImg.getAttribute("src") !== cfg.runLeft) runLeftImg.src = cfg.runLeft;
+    if (runRightImg && runRightImg.getAttribute("src") !== cfg.runRight) runRightImg.src = cfg.runRight;
+  }
 
   function spawnTrail(isForward) {
     trail.replaceChildren();
     const frag = document.createDocumentFragment();
     const driftSign = isForward ? 1 : -1;
+    const stickers = THEME_CONFIG[activeTheme].stickers;
 
-    // 1. 沿小跑轨迹错落撒出 4 枚卫戍协议风迷你贴纸
-    TRAIL_STICKERS.forEach((st, idx) => {
+    stickers.forEach((st, idx) => {
       const el = document.createElement("span");
       el.className = `trail-sticker is-${st.kind}`;
       el.textContent = st.text;
-      const t = (idx + 0.55) / TRAIL_STICKERS.length;
+      const t = (idx + 0.55) / stickers.length;
       const xPct = isForward ? 88 - t * 76 : 12 + t * 76;
       const yPct = idx % 2 === 0 ? 32 + idx * 2 : 66 - idx * 2;
-      const rot = (idx % 2 === 0 ? -1 : 1) * (5 + (idx % 3) * 3);
+      const rot = (idx % 2 === 0 ? -1 : 1) * (3 + (idx % 3) * 2);
       el.style.setProperty("--tx", `${xPct.toFixed(1)}%`);
       el.style.setProperty("--ty", `${yPct.toFixed(1)}%`);
       el.style.setProperty("--tr", `${rot}deg`);
@@ -68,7 +112,6 @@ export function createSpaceTransition(overlay, { onStart, onEnd } = {}) {
       frag.append(el);
     });
 
-    // 2. 沿途爆散 12 枚四角霓虹星芒与像素菱形
     const tones = ["cyan", "pink", "indigo"];
     for (let i = 0; i < 12; i++) {
       const p = document.createElement("span");
@@ -79,7 +122,7 @@ export function createSpaceTransition(overlay, { onStart, onEnd } = {}) {
       const t = (i + 0.35) / 12;
       const xPct = isForward ? 92 - t * 84 : 8 + t * 84;
       const yPct = 24 + ((i * 23) % 52);
-      const size = isSpark ? 16 + (i % 3) * 7 : 8 + (i % 3) * 4;
+      const size = isSpark ? 15 + (i % 3) * 6 : 7 + (i % 3) * 3.5;
       p.style.setProperty("--tx", `${xPct.toFixed(1)}%`);
       p.style.setProperty("--ty", `${yPct.toFixed(1)}%`);
       p.style.setProperty("--ts", `${size}px`);
@@ -93,12 +136,6 @@ export function createSpaceTransition(overlay, { onStart, onEnd } = {}) {
   }
 
   const SPACE_ORDER = { friends: -1, desk: 0, articles: 1, projects: 2 };
-  const SPACE_TITLE = {
-    friends: "RHODES // PASSES",
-    desk: "FELIX · DESK",
-    articles: "ARTICLE ARCHIVE",
-    projects: "ZOOT // PROJECTS",
-  };
 
   function run(fromSpace, targetSpace, commitSwitch) {
     if (reduceMotion.matches) {
@@ -111,11 +148,10 @@ export function createSpaceTransition(overlay, { onStart, onEnd } = {}) {
     }
     busy = true;
     const isForward = (SPACE_ORDER[targetSpace] ?? 1) >= (SPACE_ORDER[fromSpace] ?? 0);
-    labelEl.textContent = SPACE_TITLE[targetSpace] ?? "FELIX · DESK";
+    labelEl.textContent = THEME_CONFIG[activeTheme].titles[targetSpace] ?? THEME_CONFIG[activeTheme].titles.desk;
 
     onStart?.(targetSpace);
 
-    // 1. 瞬移至起跑侧（无过渡），强制回流后再启动拉幕冲刺。
     overlay.dataset.dir = isForward ? "forward" : "back";
     overlay.classList.remove("is-entering", "is-leaving", "is-hold");
     overlay.classList.add("is-primed");
@@ -125,12 +161,10 @@ export function createSpaceTransition(overlay, { onStart, onEnd } = {}) {
     overlay.classList.remove("is-primed");
     overlay.classList.add("is-entering");
 
-    // 2. 幕布完全盖满视口瞬间无缝切换底层页面，并短暂停拍展示徽标。
     setTimeout(() => {
       commitSwitch();
       overlay.classList.add("is-hold");
 
-      // 3. 幕布顺势从另一侧高速抽离揭幕，同时通知外部恢复右下角小人。
       setTimeout(() => {
         overlay.classList.remove("is-entering", "is-hold");
         overlay.classList.add("is-leaving");
@@ -153,5 +187,5 @@ export function createSpaceTransition(overlay, { onStart, onEnd } = {}) {
     }, 520);
   }
 
-  return { run };
+  return { run, setTheme };
 }

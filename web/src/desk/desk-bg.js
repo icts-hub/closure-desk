@@ -1,4 +1,8 @@
-/** 可露希尔风互动粒子背景：四角星芒、像素菱形、十字准星、鼠标磁吸连线与点击波纹；隐藏空间自动休眠零开销。 */
+/**
+ * 舟式美学 × 几何与神学的碰撞 — 双态互动画布（隐藏空间自动休眠零开销）：
+ * - Light Mode（冷白雕塑 × 理性网格）：极细克莱因蓝菱形星屑、CAD 十字准星 (+)、白鸽剪影微羽、散落衬线坐标 (A1/N.1/Y5) 与蓝色选框点击波纹；
+ * - Dark Mode（EX 过曝圣光 × 像素解剖）：阶梯克莱因蓝/局域品红像素方块、凌厉银白微刃、1/4 狙击弧与高反差过曝标定波纹。
+ */
 export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {}) {
   if (!canvas || typeof canvas.getContext !== "function") return;
   const ctx = canvas.getContext("2d");
@@ -6,6 +10,8 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const spaceEl = canvas.closest(".space");
+  const LIGHT_GLYPHS = ["A1", "A2", "N.1", "Y5", "O", "↵", "+"];
+  const DARK_GLYPHS = ["01", "10", "<", "E", "A", "MT", "+"];
   let width = 0;
   let height = 0;
   let dpr = 1;
@@ -16,47 +22,20 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
   const nodes = Array.from({ length: count }, (_, i) => ({
     x: Math.random(),
     y: Math.random(),
-    vx: (Math.random() - 0.5) * 0.00023 * speed,
-    vy: (Math.random() - 0.5) * 0.00019 * speed,
-    r: 1.7 + (i % 4) * 0.72,
-    kind: i % 5 === 0 ? "spark" : i % 3 === 0 ? "diamond" : i % 4 === 0 ? "cross" : "dot",
-    tone: i % 3,
+    vx: (Math.random() - 0.5) * 0.00018 * speed,
+    vy: (Math.random() - 0.5) * 0.00016 * speed,
+    r: 2.1 + (i % 4) * 0.8,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.007,
+    kind: i % 5 === 0 ? "diamond" : i % 4 === 0 ? "glyph" : i % 3 === 0 ? "crosshair" : "box",
+    lightGlyph: LIGHT_GLYPHS[i % LIGHT_GLYPHS.length],
+    darkGlyph: DARK_GLYPHS[i % DARK_GLYPHS.length],
+    tone: i % 5 === 0 ? 0 : i % 3 === 0 ? 1 : 2,
     phase: Math.random() * Math.PI * 2,
   }));
 
   function isActiveSpace() {
     return !spaceEl || spaceEl.classList.contains("is-active");
-  }
-
-  function palette() {
-    const dark = document.documentElement.dataset.mode === "dark";
-    const theresa = document.documentElement.dataset.accent === "theresa";
-    if (dark) {
-      return {
-        primary: theresa ? "255, 108, 182" : "77, 226, 218",
-        secondary: "110, 122, 255",
-        pink: "255, 62, 157",
-        alpha: 0.44,
-      };
-    }
-    return {
-      primary: theresa ? "212, 70, 138" : "76, 88, 226",
-      secondary: "26, 194, 186",
-      pink: "242, 74, 156",
-      alpha: 0.34,
-    };
-  }
-
-  function drawSpark(size, fill) {
-    ctx.beginPath();
-    ctx.moveTo(0, -size);
-    ctx.quadraticCurveTo(0, 0, size, 0);
-    ctx.quadraticCurveTo(0, 0, 0, size);
-    ctx.quadraticCurveTo(0, 0, -size, 0);
-    ctx.quadraticCurveTo(0, 0, 0, -size);
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
   }
 
   function resize() {
@@ -71,100 +50,251 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
 
   function draw(t) {
     ctx.clearRect(0, 0, width, height);
-    const pal = palette();
-    const tones = [pal.primary, pal.secondary, pal.pink];
+    const dark = document.documentElement.dataset.mode === "dark";
+    const isClosure = document.documentElement.dataset.theme === "closure";
 
-    for (const n of nodes) {
-      n.x += n.vx;
-      n.y += n.vy;
-      if (n.x < -0.02) n.x = 1.02;
-      if (n.x > 1.02) n.x = -0.02;
-      if (n.y < -0.02) n.y = 1.02;
-      if (n.y > 1.02) n.y = -0.02;
-
-      const px = n.x * width;
-      const py = n.y * height;
-      const color = tones[n.tone];
-
-      if (pointer.active) {
-        const dx = pointer.x - px;
-        const dy = pointer.y - py;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 185 && dist > 1) {
-          const pull = (1 - dist / 185) * 0.000018;
-          n.x += (dx / dist) * pull * width * 0.01;
-          n.y += (dy / dist) * pull * height * 0.01;
-          ctx.beginPath();
-          ctx.moveTo(px, py);
-          ctx.lineTo(pointer.x, pointer.y);
-          ctx.strokeStyle = `rgba(${pal.primary}, ${(1 - dist / 185) * pal.alpha * 0.62})`;
-          ctx.lineWidth = 0.9;
-          ctx.stroke();
+    if (isClosure) {
+      // === 原版可露希尔主题：柔和蓝紫/青/粉科技微粒与细连线 ===
+      const tones = dark
+        ? ["125, 138, 255", "30, 216, 204", "255, 92, 174"]
+        : ["86, 98, 240", "30, 216, 204", "255, 62, 157"];
+      for (const n of nodes) {
+        n.x += n.vx * 0.9;
+        n.y += n.vy * 0.9;
+        if (n.x < -0.02) n.x = 1.02;
+        if (n.x > 1.02) n.x = -0.02;
+        if (n.y < -0.02) n.y = 1.02;
+        if (n.y > 1.02) n.y = -0.02;
+        const px = n.x * width;
+        const py = n.y * height;
+        const color = tones[n.tone];
+        const pulse = 0.45 + 0.45 * Math.sin(t * 0.0014 + n.phase);
+        if (pointer.active) {
+          const dist = Math.hypot(pointer.x - px, pointer.y - py);
+          if (dist < 155 && dist > 1) {
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = `rgba(${tones[0]}, ${(1 - dist / 155) * 0.22})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
         }
-      }
-
-      const pulse = 0.62 + 0.38 * Math.sin(t * 0.0015 + n.phase);
-      ctx.save();
-      ctx.translate(px, py);
-      if (n.kind === "spark") {
-        drawSpark(n.r * 2.2, `rgba(${color}, ${pal.alpha * pulse * 1.15})`);
-      } else if (n.kind === "diamond") {
-        ctx.rotate(Math.PI / 4 + Math.sin(t * 0.0007 + n.phase) * 0.25);
-        ctx.fillStyle = `rgba(${color}, ${pal.alpha * pulse})`;
-        const s = n.r * 1.7;
-        ctx.fillRect(-s / 2, -s / 2, s, s);
-      } else if (n.kind === "cross") {
-        const s = n.r * 1.65;
-        ctx.strokeStyle = `rgba(${color}, ${pal.alpha * pulse * 0.9})`;
-        ctx.lineWidth = 1.1;
         ctx.beginPath();
-        ctx.moveTo(-s, 0); ctx.lineTo(s, 0);
-        ctx.moveTo(0, -s); ctx.lineTo(0, s);
-        ctx.stroke();
-      } else {
-        ctx.beginPath();
-        ctx.arc(0, 0, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${pal.primary}, ${pal.alpha * pulse * 0.72})`;
+        ctx.arc(px, py, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${color}, ${0.38 * pulse})`;
         ctx.fill();
       }
-      ctx.restore();
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i];
+        const age = (t - r.born) / 720;
+        if (age >= 1) { ripples.splice(i, 1); continue; }
+        const radius = 12 + (1 - Math.pow(1 - age, 3)) * 90;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${tones[0]}, ${(1 - age) * 0.45})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+      if (!reduceMotion.matches && !document.hidden && isActiveSpace()) {
+        raf = requestAnimationFrame(draw);
+      } else {
+        raf = 0;
+      }
+      return;
     }
 
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-      const ax = a.x * width;
-      const ay = a.y * height;
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j];
-        const dist = Math.hypot(ax - b.x * width, ay - b.y * height);
-        if (dist < 122) {
+    if (!dark) {
+      // === 浅色：冷白雕塑圣光 + 极致纯净克莱因蓝 (#0038ff) 与纯黑极细几何 ===
+      const tones = ["0, 56, 255", "14, 17, 22", "108, 118, 134"];
+      const rayShift = Math.sin(t * 0.00022) * 38;
+      const rayGrad = ctx.createLinearGradient(width * 0.14 + rayShift, 0, width * 0.62 + rayShift, height);
+      rayGrad.addColorStop(0, "rgba(255, 255, 255, 0.72)");
+      rayGrad.addColorStop(0.55, "rgba(0, 56, 255, 0.032)");
+      rayGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = rayGrad;
+      ctx.beginPath();
+      ctx.moveTo(width * 0.12 + rayShift, 0);
+      ctx.lineTo(width * 0.42 + rayShift, 0);
+      ctx.lineTo(width * 0.78 + rayShift, height);
+      ctx.lineTo(width * 0.46 + rayShift, height);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.font = '600 9px "JetBrains Mono", Consolas, monospace';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (const n of nodes) {
+        n.x += n.vx * 0.85;
+        n.y += n.vy * 0.85;
+        n.rot += n.vrot;
+        if (n.x < -0.03) n.x = 1.03;
+        if (n.x > 1.03) n.x = -0.03;
+        if (n.y < -0.03) n.y = 1.03;
+        if (n.y > 1.03) n.y = -0.03;
+
+        const px = n.x * width;
+        const py = n.y * height;
+        const color = tones[n.tone];
+        const pulse = 0.55 + 0.45 * Math.sin(t * 0.0012 + n.phase);
+
+        if (pointer.active) {
+          const dx = pointer.x - px;
+          const dy = pointer.y - py;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 170 && dist > 1) {
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = `rgba(0, 56, 255, ${(1 - dist / 170) * 0.22})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+
+        ctx.save();
+        ctx.translate(px, py);
+        if (n.kind === "diamond") {
+          // 视频 1 标志性克莱因蓝菱形星点
+          const s = n.r * 2.1;
           ctx.beginPath();
-          ctx.moveTo(ax, ay);
-          ctx.lineTo(b.x * width, b.y * height);
-          ctx.strokeStyle = `rgba(${pal.primary}, ${(1 - dist / 122) * pal.alpha * 0.24})`;
-          ctx.lineWidth = 0.75;
+          ctx.moveTo(0, -s);
+          ctx.lineTo(s * 0.58, 0);
+          ctx.lineTo(0, s);
+          ctx.lineTo(-s * 0.58, 0);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(0, 56, 255, ${0.42 * pulse})`;
+          ctx.fill();
+        } else if (n.kind === "glyph") {
+          ctx.fillStyle = `rgba(${color}, ${0.38 * pulse})`;
+          ctx.fillText(n.lightGlyph, 0, 0);
+        } else if (n.kind === "crosshair") {
+          const s = n.r * 2.2;
+          ctx.strokeStyle = `rgba(${color}, ${0.36 * pulse})`;
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(-s, 0); ctx.lineTo(s, 0);
+          ctx.moveTo(0, -s); ctx.lineTo(0, s);
+          ctx.stroke();
+        } else {
+          // 极细空心圆或蓝色锚点小方
+          ctx.strokeStyle = `rgba(${color}, ${0.34 * pulse})`;
+          ctx.lineWidth = 0.85;
+          ctx.strokeRect(-n.r, -n.r, n.r * 2, n.r * 2);
+        }
+        ctx.restore();
+      }
+
+      // 浅色点击波纹：克莱因蓝四角选框脉冲 + 极细圆规环
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i];
+        const age = (t - r.born) / 780;
+        if (age >= 1) { ripples.splice(i, 1); continue; }
+        const ease = 1 - Math.pow(1 - age, 3);
+        const radius = 14 + ease * 102;
+        const fade = 1 - age;
+
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(14, 17, 22, ${fade * 0.34})`;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+
+        const half = radius * 0.68;
+        ctx.strokeStyle = `rgba(0, 56, 255, ${fade * 0.58})`;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(r.x - half, r.y - half, half * 2, half * 2);
+        ctx.fillStyle = `rgba(0, 56, 255, ${fade * 0.82})`;
+        const h = 3;
+        ctx.fillRect(r.x - half - h, r.y - half - h, h * 2, h * 2);
+        ctx.fillRect(r.x + half - h, r.y - half - h, h * 2, h * 2);
+        ctx.fillRect(r.x - half - h, r.y + half - h, h * 2, h * 2);
+        ctx.fillRect(r.x + half - h, r.y + half - h, h * 2, h * 2);
+      }
+    } else {
+      // === 暗色 EX：过曝纯白 + 阶梯克莱因蓝像素块 + 局域品红 ===
+      const tones = ["27, 92, 255", "240, 20, 90", "255, 255, 255"];
+      ctx.font = '700 9.5px "JetBrains Mono", Consolas, monospace';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (const n of nodes) {
+        n.x += n.vx * 1.15;
+        n.y += n.vy * 1.15;
+        if (n.x < -0.02) n.x = 1.02;
+        if (n.x > 1.02) n.x = -0.02;
+        if (n.y < -0.02) n.y = 1.02;
+        if (n.y > 1.02) n.y = -0.02;
+
+        const px = n.x * width;
+        const py = n.y * height;
+        const color = tones[n.tone];
+        const pulse = 0.52 + 0.48 * Math.sin(t * 0.0018 + n.phase);
+
+        if (pointer.active) {
+          const dx = pointer.x - px;
+          const dy = pointer.y - py;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 185 && dist > 1) {
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = `rgba(27, 92, 255, ${(1 - dist / 185) * 0.36})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
+        }
+
+        ctx.save();
+        ctx.translate(px, py);
+        if (n.kind === "diamond") {
+          const s = Math.round(n.r * 2.5);
+          ctx.fillStyle = `rgba(${color}, ${0.42 * pulse})`;
+          ctx.fillRect(-s / 2, -s / 2, s, s);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.28 * pulse})`;
+          ctx.lineWidth = 0.7;
+          ctx.strokeRect(s * 0.35, -s * 0.8, s * 0.6, s * 0.6);
+        } else if (n.kind === "glyph") {
+          ctx.fillStyle = `rgba(${color}, ${0.48 * pulse})`;
+          ctx.fillText(n.darkGlyph, 0, 0);
+        } else if (n.kind === "crosshair") {
+          const s = n.r * 2.2;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.36 * pulse})`;
+          ctx.lineWidth = 0.95;
+          ctx.beginPath();
+          ctx.moveTo(-s, 0); ctx.lineTo(s, 0);
+          ctx.moveTo(0, -s); ctx.lineTo(0, s);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, n.r * 1.5, 0, Math.PI * 0.55);
+          ctx.strokeStyle = `rgba(27, 92, 255, ${0.56 * pulse})`;
+          ctx.lineWidth = 1.3;
           ctx.stroke();
         }
+        ctx.restore();
       }
-    }
 
-    for (let i = ripples.length - 1; i >= 0; i--) {
-      const r = ripples[i];
-      const age = (t - r.born) / 760;
-      if (age >= 1) { ripples.splice(i, 1); continue; }
-      const ease = 1 - Math.pow(1 - age, 3);
-      const radius = 10 + ease * 116;
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(${pal.primary}, ${(1 - age) * 0.45})`;
-      ctx.lineWidth = 1.3;
-      ctx.stroke();
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i];
+        const age = (t - r.born) / 760;
+        if (age >= 1) { ripples.splice(i, 1); continue; }
+        const ease = 1 - Math.pow(1 - age, 3);
+        const radius = 14 + ease * 116;
+        const fade = 1 - age;
 
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, radius * 0.56, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(${pal.pink}, ${(1 - age) * 0.28})`;
-      ctx.lineWidth = 0.9;
-      ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(27, 92, 255, ${fade * 0.72})`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        const box = radius * 0.70;
+        ctx.strokeStyle = `rgba(240, 20, 90, ${fade * 0.58})`;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(r.x - box / 2, r.y - box / 2, box, box);
+      }
     }
 
     if (!reduceMotion.matches && !document.hidden && isActiveSpace()) {

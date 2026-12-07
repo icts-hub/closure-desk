@@ -2,7 +2,7 @@
   height: 100%;
   padding: 10px 13px;
   overflow: auto;
-  font: clamp(10.2px, 0.8vw, 11.5px)/1.54 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font: clamp(10.2px, 0.8vw, 11.5px)/1.56 var(--font-mono, "JetBrains Mono", "SFMono-Regular", Consolas, monospace);
   font-variant-ligatures: none;
   color: var(--ink);
 }
@@ -24,27 +24,41 @@
 .terminal-row.command:first-child { margin-top: 0; }
 .terminal-row.output { color: var(--muted); }
 .terminal-row.directories { color: var(--accent); }
-.terminal-row.error { color: #cc4c62; }
+.terminal-row.error { color: #d6456c; }
 
-.terminal-token-command { color: var(--accent); font-weight: 600; }
-.terminal-token-string { color: #0f9b96; }
-.terminal-token-option { color: #c46a18; }
-.terminal-token-path { color: #4c58e2; }
+.terminal-token-command { color: var(--accent); font-weight: 650; }
+.terminal-token-string { color: #1b8c86; }
+.terminal-token-option { color: #c93b80; font-weight: 600; }
+.terminal-token-path { color: var(--closure-top, var(--accent)); }
 
-:root[data-mode="dark"] .terminal-row.error { color: #ff8eb8; }
-:root[data-mode="dark"] .terminal-token-string { color: #68ece4; }
-:root[data-mode="dark"] .terminal-token-option { color: #f6d57a; }
-:root[data-mode="dark"] .terminal-token-path { color: #9ea8ff; }
+:root[data-mode="dark"] .terminal-row.error { color: #ff6b98; }
+:root[data-mode="dark"] .terminal-token-string { color: #52e6da; }
+:root[data-mode="dark"] .terminal-token-option { color: #ff77ba; }
+:root[data-mode="dark"] .terminal-token-path { color: #8c9bff; }
 
 .terminal-prompt {
   max-width: 100%;
   flex: none;
-  color: #149692;
+  color: var(--accent);
   font-weight: 650;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-:root[data-mode="dark"] .terminal-prompt { color: #52e5dd; }
+:root[data-mode="dark"] .terminal-prompt { color: var(--closure-cyan, #52e6da); }
+
+/* 众生行记主题专属终端语法色（严格作用域隔离，切回原版可露希尔零串扰） */
+:root[data-theme="masses-travels"] .terminal-row.error { color: #d61c4e; }
+:root[data-theme="masses-travels"] .terminal-token-command { color: var(--mt-primary, #0038ff); }
+:root[data-theme="masses-travels"] .terminal-token-string { color: #4a5568; }
+:root[data-theme="masses-travels"] .terminal-token-option { color: #0e1116; }
+:root[data-theme="masses-travels"] .terminal-token-path { color: #0038ff; }
+:root[data-theme="masses-travels"] .terminal-prompt { color: var(--mt-primary, #0038ff); }
+
+:root[data-theme="masses-travels"][data-mode="dark"] .terminal-row.error { color: #ff3b72; }
+:root[data-theme="masses-travels"][data-mode="dark"] .terminal-token-string { color: #cbd5e1; }
+:root[data-theme="masses-travels"][data-mode="dark"] .terminal-token-option { color: #ff4d82; }
+:root[data-theme="masses-travels"][data-mode="dark"] .terminal-token-path { color: #5c94ff; }
+:root[data-theme="masses-travels"][data-mode="dark"] .terminal-prompt { color: #4782ff; }
 
 .terminal-form {
   display: flex;

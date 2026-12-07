@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="light" data-accent="amiya">
+<html lang="zh-CN" data-mode="light" data-theme="masses-travels" data-accent="amiya">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eceffa">
+  <meta name="theme-color" content="#eef1f5">
   <meta name="description" content="冻鱼的小站 · 个人书桌与技术博客">
   <meta name="site-root" content="%BASE_URL%">
   <title>冻鱼的小站 · 书桌</title>
   <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg">
   <script>
-    (function(){var r=document.documentElement;r.dataset.js="1";try{var m=JSON.parse(localStorage.getItem("niri-desktop:color-mode")||"null");if(m==="dark"||m==="light"){r.dataset.mode=m;var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",m==="dark"?"#0f1222":"#eceffa")}}catch(e){}try{var b=new URL((document.querySelector('meta[name="site-root"]')||{}).content||"./",location.href).pathname;var p=location.pathname.startsWith(b)?location.pathname.slice(b.length).replace(/(^|\/)index\.html$/,"").replace(/\/$/,""):"";var s=p==="friends"?"friends":p==="projects"?"projects":p==="articles"||p.startsWith("articles/")?"articles":"desk";if(s!=="desk")r.dataset.bootSpace=s}catch(e){}})();
+    (function(){var r=document.documentElement;r.dataset.js="1";var th="masses-travels";try{var savedTh=JSON.parse(localStorage.getItem("niri-desktop:site-theme")||"null");if(savedTh==="closure"||savedTh==="masses-travels")th=savedTh}catch(e){}r.dataset.theme=th;try{var m=JSON.parse(localStorage.getItem("niri-desktop:color-mode")||"null");if(m==="dark"||m==="light"){r.dataset.mode=m;var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",m==="dark"?(th==="closure"?"#121526":"#08090c"):(th==="closure"?"#f5f7ff":"#eef1f5"))}}catch(e){}try{var b=new URL((document.querySelector('meta[name="site-root"]')||{}).content||"./",location.href).pathname;var p=location.pathname.startsWith(b)?location.pathname.slice(b.length).replace(/(^|\/)index\.html$/,"").replace(/\/$/,""):"";var s=p==="friends"?"friends":p==="projects"?"projects":p==="articles"||p.startsWith("articles/")?"articles":"desk";if(s!=="desk")r.dataset.bootSpace=s}catch(e){}})();
   </script>
   <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/masses-travels.css">
   <script type="module" src="./src/main.js"></script>
 </head>
 <body>
@@ -48,6 +49,7 @@
       <button class="brand-btn" id="brand-home" type="button">
         <i class="brand-crest" aria-hidden="true"></i>
         <span>冻鱼的小站</span>
+        <em class="brand-blog-tag" aria-hidden="true">BLOG</em>
       </button>
       <nav class="space-nav" id="space-nav" aria-label="视图切换">
         <i class="nav-slider" id="nav-slider" aria-hidden="true"></i>
@@ -71,6 +73,13 @@
     </div>
 
     <div class="bar-right">
+      <button class="bar-intro-btn" id="intro-replay-btn" type="button" title="重播圣堂入场序幕" aria-label="重播入场序幕">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+          <circle cx="8" cy="8" r="5.5"/>
+          <path d="M8 1.5v13M1.5 8h13"/>
+        </svg>
+        <span>序幕</span>
+      </button>
       <button class="bar-chip" id="bar-cmd-k" type="button" title="打开终端浮窗 (⌘K)" aria-label="打开终端浮窗">
         <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><kbd>⌘K</kbd>
       </button>
@@ -91,14 +100,139 @@
 
     <section class="space space-desk is-active" id="space-desk" aria-label="个人书桌">
       <div class="desk-surface" id="desk-surface">
+        <!-- 构成主义建筑桁架 SVG（严格分布于栏间通道与画幅边缘留白，零遮挡文字与原画，构成张力拉满） -->
+        <svg class="sanctuary-backdrop-svg" viewBox="0 0 1440 856" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="mt-hazard-light" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <rect width="6" height="12" fill="#0c0e13"/>
+              <rect x="6" width="6" height="12" fill="#0038ff"/>
+            </pattern>
+            <pattern id="mt-hazard-dark" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <rect width="6" height="12" fill="#1b5cff"/>
+              <rect x="6" width="6" height="12" fill="#f0145a"/>
+            </pattern>
+          </defs>
+
+          <g class="sb-layer-light">
+            <!-- 1. 四角厚重构成主义斜切梁与楔形块 -->
+            <polygon points="0,0 132,0 112,18 0,18" fill="#0c0e13"/>
+            <polygon points="138,0 192,0 172,18 118,18" fill="#0038ff"/>
+            <polygon points="198,0 218,0 198,18 178,18" fill="#e0123f"/>
+            <polygon points="0,22 18,22 18,136 0,152" fill="#0c0e13"/>
+            <rect x="0" y="158" width="10" height="44" fill="#0038ff"/>
+
+            <!-- 右上边缘阶梯块 -->
+            <polygon points="1282,0 1440,0 1440,14 1268,14" fill="#0c0e13"/>
+            <rect x="1426" y="14" width="14" height="86" fill="#0038ff"/>
+            <rect x="1426" y="106" width="14" height="16" fill="#e0123f"/>
+
+            <!-- 2. 左栏与中栏之间的纵向塔特林结构主脊（位于 x=669 栏间空道，零遮挡） -->
+            <rect x="667" y="18" width="4" height="820" fill="#0c0e13" fill-opacity="0.88"/>
+            <rect x="662" y="42" width="14" height="36" fill="#0038ff"/>
+            <rect x="664" y="84" width="10" height="10" fill="#e0123f"/>
+            <rect x="664" y="294" width="10" height="62" fill="#0c0e13"/>
+            <polygon points="660,368 678,368 678,406 660,394" fill="#0038ff"/>
+            <rect x="663" y="690" width="12" height="58" fill="#0c0e13"/>
+            <rect x="665" y="756" width="8" height="22" fill="#0038ff"/>
+
+            <!-- 3. 文章账单与 GitHub 矩阵之间的 76px 横向构成主义斜楔横梁（位于 y=548 空道，零遮挡） -->
+            <rect x="114" y="544" width="557" height="5" fill="#0c0e13"/>
+            <polygon points="114,534 252,534 238,549 114,549" fill="#0038ff"/>
+            <rect x="260" y="537" width="86" height="10" fill="url(#mt-hazard-light)"/>
+            <polygon points="562,533 648,546 562,559" fill="#e0123f"/>
+            <rect x="659" y="537" width="20" height="20" fill="#0c0e13"/>
+            <rect x="664" y="542" width="10" height="10" fill="#ffffff"/>
+            <text x="358" y="539" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" letter-spacing="2.2" fill="#0c0e13" opacity="0.92">CONSTRUCT // ACT.42 // 1920</text>
+
+            <!-- 4. 右栏日历钟盘与近况批注之间的短构成梁（位于 y=292 空道，零遮挡） -->
+            <rect x="1194" y="290" width="212" height="4" fill="#0c0e13"/>
+            <polygon points="1194,282 1264,282 1254,294 1194,294" fill="#0038ff"/>
+            <polygon points="1386,283 1406,292 1386,301" fill="#e0123f"/>
+
+            <!-- 5. 中栏与右栏辅助细结构轴（x=1177 空道） -->
+            <line x1="1177" y1="30" x2="1177" y2="826" stroke="#0c0e13" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="18 6 4 6"/>
+            <rect x="1173" y="180" width="8" height="28" fill="#0038ff"/>
+            <rect x="1173" y="454" width="8" height="22" fill="#0c0e13"/>
+
+            <!-- 6. 右下小人专属圣堂留白区：利西茨基「楔形穿圆」构成主义地标底座（x=1205..1440, y=560..856） -->
+            <circle cx="1338" cy="726" r="108" fill="none" stroke="#0c0e13" stroke-opacity="0.16" stroke-width="18" stroke-dasharray="180 42 120 34"/>
+            <circle cx="1338" cy="726" r="82" fill="none" stroke="#0038ff" stroke-opacity="0.32" stroke-width="2.5"/>
+            <polygon points="1198,648 1318,718 1226,748" fill="#0038ff" fill-opacity="0.18"/>
+            <polygon points="1204,656 1296,710 1228,732" fill="none" stroke="#0038ff" stroke-width="2.2"/>
+            <polygon points="1440,564 1440,624 1396,658" fill="#e0123f" fill-opacity="0.88"/>
+            <polygon points="1440,818 1440,856 1324,856 1348,818" fill="#0c0e13"/>
+            <polygon points="1318,818 1340,818 1316,856 1294,856" fill="#0038ff"/>
+            <polygon points="1288,818 1300,818 1276,856 1264,856" fill="#e0123f"/>
+
+            <!-- 7. 左下角收束斜梁 -->
+            <polygon points="0,838 118,838 106,856 0,856" fill="#0c0e13"/>
+            <polygon points="124,838 164,838 152,856 112,856" fill="#0038ff"/>
+          </g>
+
+          <g class="sb-layer-dark">
+            <!-- 暗色 EX 构成主义：纯白 + 电光蓝 + 锋利品红楔形 -->
+            <polygon points="0,0 132,0 112,18 0,18" fill="#ffffff"/>
+            <polygon points="138,0 192,0 172,18 118,18" fill="#1b5cff"/>
+            <polygon points="198,0 218,0 198,18 178,18" fill="#f0145a"/>
+            <polygon points="0,22 18,22 18,136 0,152" fill="#1b5cff"/>
+            <rect x="0" y="158" width="10" height="44" fill="#f0145a"/>
+
+            <polygon points="1282,0 1440,0 1440,14 1268,14" fill="#1b5cff"/>
+            <rect x="1426" y="14" width="14" height="86" fill="#ffffff"/>
+            <rect x="1426" y="106" width="14" height="16" fill="#f0145a"/>
+
+            <!-- 纵向主脊 -->
+            <rect x="667" y="18" width="4" height="820" fill="#ffffff" fill-opacity="0.34"/>
+            <rect x="662" y="42" width="14" height="36" fill="#1b5cff"/>
+            <rect x="664" y="84" width="10" height="10" fill="#f0145a"/>
+            <rect x="664" y="294" width="10" height="62" fill="#ffffff"/>
+            <polygon points="660,368 678,368 678,406 660,394" fill="#f0145a"/>
+            <rect x="663" y="690" width="12" height="58" fill="#1b5cff"/>
+            <rect x="665" y="756" width="8" height="22" fill="#ffffff"/>
+
+            <!-- 横向斜楔横梁 -->
+            <rect x="114" y="544" width="557" height="5" fill="#ffffff" fill-opacity="0.88"/>
+            <polygon points="114,534 252,534 238,549 114,549" fill="#1b5cff"/>
+            <rect x="260" y="537" width="86" height="10" fill="url(#mt-hazard-dark)"/>
+            <polygon points="562,533 648,546 562,559" fill="#f0145a"/>
+            <rect x="659" y="537" width="20" height="20" fill="#1b5cff"/>
+            <rect x="664" y="542" width="10" height="10" fill="#06070b"/>
+            <text x="358" y="539" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" letter-spacing="2.2" fill="#ffffff" opacity="0.94">EX // CONSTRUCT // 1920</text>
+
+            <!-- 右栏短梁 -->
+            <rect x="1194" y="290" width="212" height="4" fill="#ffffff" fill-opacity="0.72"/>
+            <polygon points="1194,282 1264,282 1254,294 1194,294" fill="#1b5cff"/>
+            <polygon points="1386,283 1406,292 1386,301" fill="#f0145a"/>
+
+            <!-- 辅助纵轴 -->
+            <line x1="1177" y1="30" x2="1177" y2="826" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="18 6 4 6"/>
+            <rect x="1173" y="180" width="8" height="28" fill="#1b5cff"/>
+            <rect x="1173" y="454" width="8" height="22" fill="#f0145a"/>
+
+            <!-- 右下利西茨基「红蓝楔形穿圆」地标底座 -->
+            <circle cx="1338" cy="726" r="108" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="18" stroke-dasharray="180 42 120 34"/>
+            <circle cx="1338" cy="726" r="82" fill="none" stroke="#1b5cff" stroke-opacity="0.56" stroke-width="2.5"/>
+            <polygon points="1198,648 1318,718 1226,748" fill="#f0145a" fill-opacity="0.28"/>
+            <polygon points="1204,656 1296,710 1228,732" fill="none" stroke="#f0145a" stroke-width="2.2"/>
+            <polygon points="1440,564 1440,624 1396,658" fill="#1b5cff"/>
+            <polygon points="1440,818 1440,856 1324,856 1348,818" fill="#ffffff"/>
+            <polygon points="1318,818 1340,818 1316,856 1294,856" fill="#1b5cff"/>
+            <polygon points="1288,818 1300,818 1276,856 1264,856" fill="#f0145a"/>
+
+            <polygon points="0,838 118,838 106,856 0,856" fill="#1b5cff"/>
+            <polygon points="124,838 164,838 152,856 112,856" fill="#f0145a"/>
+          </g>
+        </svg>
         <canvas class="desk-canvas" id="desk-canvas" aria-hidden="true"></canvas>
         <div class="desk-mat-marks" aria-hidden="true">
           <span class="mat-corner is-tl"></span>
           <span class="mat-corner is-tr"></span>
           <span class="mat-corner is-bl"></span>
           <span class="mat-corner is-br"></span>
-          <span class="mat-label-tl">CLOSURE.DESK // 01</span>
-          <span class="mat-label-bl">RHODES ISLAND · WORKBENCH</span>
+          <span class="mat-label-tl">THE MASSES' TRAVELS // GEOMETRY &amp; THEOLOGY</span>
+          <span class="mat-label-bl">OPERATION · PERSONAL BLOG · N.1</span>
+          <span class="mat-coord-tr">A1 · -333 ↵</span>
+          <span class="mat-coord-br">Y5 / Y6 · MT-S-1</span>
           <span class="mat-ruler-left"></span>
           <span class="mat-ruler-top"></span>
         </div>
@@ -111,65 +245,62 @@
               <section class="social-board" id="desk-card-slot" aria-label="社媒与通讯频道"></section>
 
               <div class="closure-window-wrap">
-                <!-- 卫戍协议双层幽灵叠加底窗与柔和霓虹光晕 -->
+                <!-- 众生行记双层毛玻璃手稿叠加底窗与柔和圣光晕 -->
                 <div class="closure-halo-glow" aria-hidden="true"></div>
-                <div class="closure-ghost-back" aria-hidden="true"><span>CLOSURE</span></div>
-                <div class="closure-ghost-mid" aria-hidden="true"><span>CLOSURE // 02</span></div>
+                <div class="closure-ghost-back" aria-hidden="true"><span>CODEX // 01</span></div>
+                <div class="closure-ghost-mid" aria-hidden="true"><span>VITRUVIUS // 02</span></div>
 
-                <!-- 窗外不规则可露希尔元素装饰（全部 pointer-events: none 不影响操作） -->
-                <div class="cw-deco-tag-tl" aria-hidden="true"><span>&gt;&gt; [ CLOSURE ]</span></div>
+                <!-- 窗外众生行记精密几何装饰（纯黑白 + 克莱因蓝锚点构成） -->
+                <div class="cw-deco-tag-tl" aria-hidden="true"><span>OPERATION · MT-S-1</span></div>
 
                 <div class="cw-deco-broadcast-tr" aria-hidden="true">
-                  <span class="cw-bc-air"><i></i>ON-AIR</span>
-                  <span class="cw-bc-fm">1.23 FM</span>
+                  <span class="cw-bc-air"><i></i>N.1</span>
+                  <span class="cw-bc-fm">A1 · -333 ↵</span>
                 </div>
 
                 <svg class="cw-deco-spark-tr" viewBox="0 0 60 60" aria-hidden="true">
-                  <path d="M30 2 C31 21 39 29 58 30 C39 31 31 39 30 58 C29 39 21 31 2 30 C21 29 29 21 30 2 Z" fill="url(#cw-sp-grad-a)"/>
-                  <path d="M12 6 C12.5 11.5 14.5 13.5 20 14 C14.5 14.5 12.5 16.5 12 22 C11.5 16.5 9.5 14.5 4 14 C9.5 13.5 11.5 11.5 12 6 Z" fill="#1ed8cc"/>
-                  <defs>
-                    <linearGradient id="cw-sp-grad-a" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#ff3e9d"/>
-                      <stop offset="55%" stop-color="#5460ef"/>
-                      <stop offset="100%" stop-color="#1ed8cc"/>
-                    </linearGradient>
-                  </defs>
+                  <!-- 众生行记标志性电光蓝 1/4 狙击镜弧线 + 微刻度 -->
+                  <path d="M12 10 A38 38 0 0 1 50 48" fill="none" stroke="var(--mt-cobalt)" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M20 18 A26 26 0 0 1 42 40" fill="none" stroke="var(--mt-gold)" stroke-width="1" stroke-dasharray="3 4"/>
+                  <line x1="30" y1="6" x2="30" y2="12" stroke="var(--mt-cobalt)" stroke-width="1.3"/>
+                  <line x1="48" y1="24" x2="54" y2="24" stroke="var(--mt-crimson)" stroke-width="1.3"/>
+                  <circle cx="42" cy="18" r="2.2" fill="none" stroke="var(--mt-crimson)" stroke-width="1.2"/>
                 </svg>
 
                 <div class="cw-deco-caution-l" aria-hidden="true">
-                  <span class="cw-caution-mark">▲</span>
-                  <span class="cw-caution-txt">CAUTION</span>
+                  <span class="cw-caution-mark">†</span>
+                  <span class="cw-caution-txt">SANCTUARY</span>
                 </div>
 
                 <svg class="cw-deco-cube-l" viewBox="0 0 56 56" aria-hidden="true">
-                  <!-- 卫戍协议标志性 3D XYZ 线框方块 -->
-                  <polygon points="28,12 42,20 42,36 28,44 14,36 14,20" fill="rgba(84,96,239,0.16)" stroke="#444fd8" stroke-width="1.6"/>
-                  <polyline points="14,20 28,28 42,20" fill="none" stroke="#444fd8" stroke-width="1.4"/>
-                  <line x1="28" y1="28" x2="28" y2="44" stroke="#444fd8" stroke-width="1.4"/>
-                  <line x1="28" y1="28" x2="28" y2="4" stroke="#1ed8cc" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="28" y1="28" x2="50" y2="39" stroke="#f5cc2e" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="28" y1="28" x2="7" y2="39" stroke="#ff3e9d" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="28" cy="4" r="2.2" fill="#1ed8cc"/>
-                  <circle cx="50" cy="39" r="2.2" fill="#f5cc2e"/>
-                  <circle cx="7" cy="39" r="2.2" fill="#ff3e9d"/>
+                  <!-- 微型维特鲁威几何圆与内接方 -->
+                  <circle cx="28" cy="28" r="19" fill="none" stroke="var(--mt-cobalt)" stroke-width="1.3" stroke-opacity="0.85"/>
+                  <rect x="14.5" y="14.5" width="27" height="27" fill="none" stroke="var(--mt-gold)" stroke-width="1" stroke-opacity="0.8"/>
+                  <line x1="28" y1="5" x2="28" y2="51" stroke="var(--mt-cobalt)" stroke-width="0.9" stroke-opacity="0.5"/>
+                  <line x1="5" y1="28" x2="51" y2="28" stroke="var(--mt-cobalt)" stroke-width="0.9" stroke-opacity="0.5"/>
+                  <circle cx="28" cy="9" r="2.2" fill="var(--mt-crimson)"/>
+                  <circle cx="47" cy="28" r="2" fill="none" stroke="var(--mt-cobalt)" stroke-width="1.2"/>
+                  <circle cx="28" cy="28" r="2.2" fill="var(--mt-cobalt)"/>
                 </svg>
 
                 <div class="cw-deco-stamp-br" aria-hidden="true">
                   <svg class="cw-deco-cursor" viewBox="0 0 24 24">
-                    <path d="M5 3 L19 13 L12.5 14.5 L15.5 21 L12.5 22 L9.5 15.5 L5 19 Z" fill="#1b213b" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="8" fill="none" stroke="var(--mt-cobalt)" stroke-width="1.5"/>
+                    <path d="M12 2v5M12 17v5M2 12h5M17 12h5" stroke="var(--mt-crimson)" stroke-width="1.4"/>
+                    <circle cx="12" cy="12" r="2" fill="var(--mt-cobalt)"/>
                   </svg>
-                  <span class="cw-stamp-pill">ZOOT // OS</span>
+                  <span class="cw-stamp-pill">MT // CODEX</span>
                 </div>
 
                 <svg class="cw-deco-spark-bl" viewBox="0 0 36 36" aria-hidden="true">
-                  <path d="M18 2 C19 13 23 17 34 18 C23 19 19 23 18 34 C17 23 13 19 2 18 C13 17 17 13 18 2 Z" fill="#ff3e9d"/>
+                  <path d="M18 3 L19.4 16.6 L33 18 L19.4 19.4 L18 33 L16.6 19.4 L3 18 L16.6 16.6 Z" fill="var(--mt-crimson)"/>
                 </svg>
 
                 <article class="desk-terminal closure-window" id="desk-terminal" aria-label="交互终端">
                   <header class="term-chrome closure-titlebar">
                     <div class="closure-title-left">
                       <img class="closure-win-icon" id="closure-win-icon" alt="" aria-hidden="true">
-                      <span class="closure-win-brand">CLOSURE</span>
+                      <span class="closure-win-brand">CODEX</span>
                       <span class="closure-win-sep" aria-hidden="true">//</span>
                       <span class="term-title">felix@frozenf1sh.top</span>
                     </div>
@@ -184,12 +315,15 @@
                   <div class="closure-subbar" aria-hidden="true">
                     <span class="closure-arrows">◂ ▸ ◉</span>
                     <span class="closure-path">~/home/felix</span>
-                    <span class="closure-freq">RHODES // ⌘K</span>
+                    <span class="closure-freq">SANCTUARY // ⌘K</span>
                   </div>
                   <div class="term-body" id="desk-terminal-body"></div>
                   <button class="term-sleep-veil" id="term-sleep-veil" type="button" hidden aria-label="唤醒终端">
+                    <pre class="term-sleep-ascii" aria-hidden="true">      .:-=++*#%@%#*++=-:.
+   .-+*==--:..  ..:--==+*-.   A1 · DOVE SCAN
+  :=+.    .:-=+*#%@#+=-.  .:  [95-ASCII // 0x42]</pre>
                     <span class="term-sleep-badge"><i></i>STANDBY // SLEEP</span>
-                    <strong class="term-sleep-title">CLOSURE TERMINAL</strong>
+                    <strong class="term-sleep-title">SANCTUARY TERMINAL</strong>
                     <span class="term-sleep-hint">点击任意处或按 − 键唤醒终端</span>
                   </button>
                 </article>
@@ -232,6 +366,7 @@
   <dialog class="music-modal" id="music-modal" aria-label="塞壬唱片播放器与歌单"></dialog>
   <dialog class="terminal-modal" id="terminal-modal" aria-label="居中放大终端浮窗"></dialog>
   <audio id="player-audio" preload="none"></audio>
+  <div class="sanctuary-intro" id="sanctuary-intro" role="dialog" aria-modal="true" aria-label="进入博客序幕" tabindex="0" hidden></div>
   <!-- static-page -->
 </body>
 </html>

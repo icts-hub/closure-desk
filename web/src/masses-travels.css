@@ -59,6 +59,12 @@
 }
 .closure-theme-btn .cg-dot { background: var(--closure-pink); }
 
+/* 扩展第 4 个动作层（run 原地奔跑），供点击小人时从「招手 / 跳跃 / 奔跑」三选一展示 */
+.closure-avatar-btn[data-pose="run"] .closure-sprite.is-run {
+  opacity: 1;
+  visibility: inherit;
+}
+
 /* 双版主题切换瞬间：360ms 极简横向扫描微闪，无卡顿感 */
 body.is-theme-switching::after {
   content: "";

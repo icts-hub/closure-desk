@@ -1,25 +1,35 @@
 import closureIdle from "../assets/closure/closure-idle.webp";
 import closureHover from "../assets/closure/closure-hover.webp";
 import closureWave from "../assets/closure/closure-wave.webp";
+import closureRun from "../assets/closure/closure-run-right.webp";
 import exusiaiIdle from "../assets/exusiai/exusiai-idle.webp";
 import exusiaiHover from "../assets/exusiai/exusiai-hover.webp";
 import exusiaiWave from "../assets/exusiai/exusiai-wave.webp";
+import exusiaiRunPose from "../assets/exusiai/exusiai-run-pose.webp";
 
-// 双主题动态向导精灵槽位：众生行记使用新约能天使 96 帧高帧率动态 WebP，原版保留可露希尔
+// 双主题动态向导精灵槽位：平时常驻舒缓待机，每次点击从「招手 / 跳跃 / 奔跑」三动作中随机展示一项
 const THEME_SPRITES = {
   "masses-travels": {
     idle: exusiaiIdle,
     hover: exusiaiHover,
     wave: exusiaiWave,
+    run: exusiaiRunPose,
     alt: "新约能天使",
   },
   closure: {
     idle: closureIdle,
     hover: closureHover,
     wave: closureWave,
+    run: closureRun,
     alt: "可露希尔",
   },
 };
+
+const CLICK_ACTIONS = [
+  { pose: "wave", duration: 1980, hop: false },
+  { pose: "hover", duration: 1800, hop: true },
+  { pose: "run", duration: 1500, hop: false },
+];
 
 /**
  * 右下角向导小人与阿基米德螺线交互盘：
@@ -59,6 +69,7 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
       <img class="closure-sprite is-idle" id="closure-sprite" src="${closureIdle}" alt="可露希尔" draggable="false" decoding="async">
       <img class="closure-sprite is-hover" src="${closureHover}" alt="" aria-hidden="true" draggable="false" decoding="async">
       <img class="closure-sprite is-wave" src="${closureWave}" alt="" aria-hidden="true" draggable="false" decoding="async">
+      <img class="closure-sprite is-run" src="${closureRun}" alt="" aria-hidden="true" draggable="false" decoding="async">
     </button>`;
 
   const avatarBtn = root.querySelector(".closure-avatar-btn");
@@ -69,11 +80,13 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
   const idleImg = root.querySelector(".closure-sprite.is-idle");
   const hoverImg = root.querySelector(".closure-sprite.is-hover");
   const waveImg = root.querySelector(".closure-sprite.is-wave");
+  const runImg = root.querySelector(".closure-sprite.is-run");
 
   let pinned = false;
   let hovered = false;
   let actionTimer = null;
   let closeTimer = null;
+  let lastClickIdx = -1;
 
   function applyThemeVisual(theme) {
     const isMT = theme !== "closure";
@@ -82,6 +95,7 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
     if (idleImg) idleImg.alt = pack.alt;
     if (hoverImg && hoverImg.getAttribute("src") !== pack.hover) hoverImg.src = pack.hover;
     if (waveImg && waveImg.getAttribute("src") !== pack.wave) waveImg.src = pack.wave;
+    if (runImg && runImg.getAttribute("src") !== pack.run) runImg.src = pack.run;
     if (themeZh) themeZh.textContent = isMT ? "原版书桌" : "众生行记";
     if (themeEn) themeEn.textContent = isMT ? "CLOSURE" : "ACT.42";
     if (themeBtn) {
@@ -96,7 +110,7 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
     avatarBtn.dataset.pose = "idle";
   }
 
-  function playAction(pose, duration = 900, hop = false) {
+  function playAction(pose, duration = 1800, hop = false) {
     clearTimeout(actionTimer);
     avatarBtn.classList.remove("is-hopping");
     if (hop) {
@@ -111,11 +125,21 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
   }
 
   function triggerJump() {
-    playAction("hover", 1920, true);
+    playAction("hover", 1800, true);
   }
 
   function triggerWave() {
-    playAction("wave", 2400, false);
+    playAction("wave", 1980, false);
+  }
+
+  function triggerRandomAction() {
+    let idx = Math.floor(Math.random() * CLICK_ACTIONS.length);
+    if (idx === lastClickIdx) {
+      idx = (idx + 1 + Math.floor(Math.random() * (CLICK_ACTIONS.length - 1))) % CLICK_ACTIONS.length;
+    }
+    lastClickIdx = idx;
+    const act = CLICK_ACTIONS[idx];
+    playAction(act.pose, act.duration, act.hop);
   }
 
   function setMenuOpen(open) {
@@ -123,14 +147,11 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
     avatarBtn.setAttribute("aria-expanded", String(open));
   }
 
+  // 平时与悬停展开菜单时均安静保持待机动作，仅点击时触发三选一互动动作
   const openFromHover = () => {
     clearTimeout(closeTimer);
-    const wasHovered = hovered;
     hovered = true;
     setMenuOpen(true);
-    if (!wasHovered && !actionTimer) {
-      avatarBtn.dataset.pose = "wave";
-    }
   };
 
   avatarBtn.addEventListener("pointerenter", openFromHover);
@@ -140,9 +161,6 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
 
   root.addEventListener("pointerleave", () => {
     hovered = false;
-    if (!actionTimer && avatarBtn.dataset.pose === "wave") {
-      avatarBtn.dataset.pose = "idle";
-    }
     if (!pinned) {
       closeTimer = setTimeout(() => {
         if (!hovered && !pinned) setMenuOpen(false);
@@ -153,7 +171,7 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
   avatarBtn.addEventListener("click", () => {
     pinned = !pinned;
     setMenuOpen(pinned || hovered);
-    triggerJump();
+    triggerRandomAction();
   });
 
   document.addEventListener("pointerdown", (event) => {

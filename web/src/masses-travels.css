@@ -84,14 +84,17 @@ body.is-theme-switching::after {
    1. 众生行记主题令牌（表世界·冷白圣堂几何 | 里世界·EX 黑曜像素解剖）
    ========================================================================== */
 :root[data-theme="masses-travels"] {
-  --font-display: "Cinzel", "Cormorant Garamond", "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
-  --font-serif: "Cormorant Garamond", "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
-  --font-cn-serif: "Cormorant Garamond", "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
-  --font-slab: "Zilla Slab", "PingFang SC", "Microsoft YaHei", serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
-  --font-sans: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  /* 中文标题采用高清晰无衬线黑体，避免 Windows 下 STSong/SimSun 细笔画在 ClearType 中发虚 */
+  --font-cn-serif: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+  --font-slab: "Zilla Slab", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
 
   font-family: var(--font-sans);
+  -webkit-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
   --bar-h: 44px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -126,8 +129,8 @@ body.is-theme-switching::after {
   --sticky-ink: #0c0e13;
 
   --ink: #0c0e13;
-  --muted: #3d4452;
-  --subtle: #656e80;
+  --muted: #2a3140;
+  --subtle: #4b5568;
   --line: rgba(12, 14, 19, 0.16);
   --line-strong: rgba(12, 14, 19, 0.34);
 
@@ -295,16 +298,15 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .brand-btn:hover .brand-crest { transform: rotate(90deg) scale(1.08); border-color: #0038ff; }
 
 :root[data-theme="masses-travels"] .brand-blog-tag {
-  font: 800 9.5px/1 var(--font-mono);
-  letter-spacing: 0.18em;
+  font: 800 10px/1 var(--font-mono);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  background: #0c0e13;
+  background: linear-gradient(112deg, #0c0e13 0 calc(100% - 7px), #0038ff calc(100% - 7px));
   color: #ffffff;
-  padding: 4px 10px 4px 8px;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  padding: 4px 11px 4px 8px;
   border-left: 3px solid #e0123f;
 }
-:root[data-theme="masses-travels"][data-mode="dark"] .brand-blog-tag { background: #1b5cff; border-left-color: #f0145a; }
+:root[data-theme="masses-travels"][data-mode="dark"] .brand-blog-tag { background: linear-gradient(112deg, #1b5cff 0 calc(100% - 7px), #f0145a calc(100% - 7px)); border-left-color: #ffffff; }
 
 :root[data-theme="masses-travels"] .space-nav {
   border-radius: 0;
@@ -660,10 +662,9 @@ body.is-theme-switching::after {
   color: #ffffff;
   box-shadow: 4px 4px 0 #0038ff;
   transform: none;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-  font: 800 9.5px/1 var(--font-mono);
-  letter-spacing: 0.16em;
-  padding: 6px 16px 6px 8px;
+  font: 800 10.5px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  padding: 6px 12px 6px 8px;
 }
 :root[data-theme="masses-travels"] .notes-promo-tag::before {
   content: "";
@@ -701,15 +702,15 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"][data-mode="dark"] .notes-badge { background: #1b5cff; border-color: #ffffff; }
 :root[data-theme="masses-travels"] .notes-all {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 800;
   color: #ffffff;
   background: #0c0e13;
   border-radius: 0;
-  padding: 4px 12px 4px 10px;
+  padding: 5px 11px;
   border: 1.5px solid #0c0e13;
+  border-left: 4px solid #0038ff;
   box-shadow: 3px 3px 0 #0038ff;
-  clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%);
   transition: background 160ms var(--ease-out), color 160ms var(--ease-out), transform 180ms var(--ease-out);
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .notes-all { background: #1b5cff; border-color: #ffffff; box-shadow: 3px 3px 0 #f0145a; }
@@ -799,7 +800,6 @@ body.is-theme-switching::after {
   background: #0038ff !important;
   border-bottom: 3px solid #0c0e13 !important;
   box-shadow: 3px 3px 0 #0c0e13 !important;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
 }
 :root[data-theme="masses-travels"] .notes-item.is-latest .notes-idx::before,
 :root[data-theme="masses-travels"] .notes-item:hover .notes-idx::before {
@@ -818,14 +818,14 @@ body.is-theme-switching::after {
 
 :root[data-theme="masses-travels"] .notes-title {
   font-family: var(--font-cn-serif);
-  font-size: 16px !important;
+  font-size: clamp(15px, 1.05vw, 18px) !important;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--ink);
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .notes-title { font-family: var(--font-sans); color: #ffffff; }
-:root[data-theme="masses-travels"] .notes-desc { font-size: 12px; color: var(--muted); }
-:root[data-theme="masses-travels"] .notes-new-pill { border-radius: 0; background: #e0123f; color: #ffffff; font-family: var(--font-mono); font-weight: 800; letter-spacing: 0.12em; clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%); padding-right: 7px; }
+:root[data-theme="masses-travels"] .notes-desc { font-size: clamp(12px, 0.85vw, 13.5px); color: var(--muted); }
+:root[data-theme="masses-travels"] .notes-new-pill { border-radius: 0; background: #e0123f; color: #ffffff; font-family: var(--font-mono); font-weight: 800; letter-spacing: 0.1em; padding: 2px 6px; }
 :root[data-theme="masses-travels"][data-mode="dark"] .notes-new-pill { background: #f0145a; box-shadow: 0 0 12px rgba(240, 20, 90, 0.65); }
 :root[data-theme="masses-travels"] .notes-mini-tags i {
   border-radius: 0;
@@ -1104,12 +1104,12 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .gh-dot { border-radius: 0 !important; background: #e0123f !important; box-shadow: 0 0 6px rgba(224, 18, 63, 0.55) !important; }
 :root[data-theme="masses-travels"] .gh-total {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 800;
   background: #0c0e13;
   color: #ffffff;
-  padding: 3px 12px 2px 16px;
-  clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%);
+  padding: 4px 12px 3px;
+  border-left: 4px solid #e0123f;
   box-shadow: 4px 4px 0 #0038ff;
   line-height: 1;
 }
@@ -1180,6 +1180,13 @@ body.is-theme-switching::after {
   border: 3px solid #0c0e13 !important;
   box-shadow: var(--shadow-photo) !important;
 }
+/* 顶层画作零倾斜像素对齐（消除旋转带来的双线性模糊与锯齿），背叠卡片保留构成主义错位层次 */
+:root[data-theme="masses-travels"] .photo-card.is-top:not(.is-dragging):not(.is-flying) {
+  transform: none !important;
+}
+:root[data-theme="masses-travels"] .photo-card.is-top:not(.is-dragging):not(.is-flying):hover {
+  transform: translateY(-3px) !important;
+}
 :root[data-theme="masses-travels"][data-mode="dark"] .photo-card {
   background-color: #0b0d14 !important;
   background-image:
@@ -1194,13 +1201,28 @@ body.is-theme-switching::after {
   height: auto !important;
   aspect-ratio: auto !important;
   border-radius: 0 !important;
-  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+  clip-path: none !important;
   overflow: hidden;
+}
+:root[data-theme="masses-travels"] .photo-frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(-135deg, #ffffff 0 15px, #e0123f 15px 19px, transparent 19px);
+  pointer-events: none;
+  z-index: 3;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .photo-frame::after {
+  background: linear-gradient(-135deg, #0b0d14 0 15px, #f0145a 15px 19px, transparent 19px);
 }
 :root[data-theme="masses-travels"] .photo-frame img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
+  image-rendering: auto;
 }
 :root[data-theme="masses-travels"] .photo-caption {
   font-family: var(--font-mono);
@@ -1214,8 +1236,7 @@ body.is-theme-switching::after {
   color: #ffffff !important;
   font-family: var(--font-mono);
   font-weight: 800;
-  padding: 3px 10px 3px 14px !important;
-  clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%);
+  padding: 3px 10px !important;
   border-right: 4px solid #0038ff !important;
 }
 :root[data-theme="masses-travels"] .photo-index-btn:hover { background: #0038ff !important; border-right-color: #e0123f !important; }
@@ -1288,15 +1309,14 @@ body.is-theme-switching::after {
 
 :root[data-theme="masses-travels"] .tear-cal-top {
   width: 100%;
-  padding: 5px 14px 5px 10px !important;
+  padding: 5px 10px !important;
   background: #0c0e13 !important;
   color: #ffffff !important;
   border-left: 6px solid #0038ff !important;
   border-bottom: 3px solid #e0123f !important;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
   font-family: var(--font-mono);
   font-weight: 800;
-  font-size: 10px;
+  font-size: 11px;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .tear-cal-top {
   background: linear-gradient(108deg, #1b5cff 0 58%, #0e1118 58% 100%) !important;
@@ -1305,7 +1325,7 @@ body.is-theme-switching::after {
 }
 :root[data-theme="masses-travels"] .tear-cal-wk { color: #7da8ff !important; }
 
-/* 利西茨基「红蓝楔形穿圆」重构成主义双环钟盘（720p–4K 流畅缩放） */
+/* 利西茨基「红蓝楔形穿圆」重构成主义双环钟盘（实底防 ClearType 模糊，720p–4K 流畅缩放） */
 :root[data-theme="masses-travels"] .tear-cal-center {
   --cal-dial: clamp(132px, 18.4dvh, 184px);
   position: relative;
@@ -1317,15 +1337,15 @@ body.is-theme-switching::after {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: rgba(255, 255, 255, 0.72);
+  background-color: #ffffff;
   background-image: var(--svg-clock-dial) !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
   background-size: 100% 100% !important;
-  backdrop-filter: blur(10px);
+  backdrop-filter: none !important;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .tear-cal-center {
-  background-color: rgba(10, 12, 20, 0.82);
+  background-color: #0c0f18;
 }
 :root[data-theme="masses-travels"] .tear-cal-center::after {
   content: "";
@@ -1423,14 +1443,13 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"][data-mode="dark"] .sticky-head { border-bottom-color: #1b5cff; }
 :root[data-theme="masses-travels"] .sticky-label {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   background: #0c0e13;
   color: #ffffff;
-  padding: 3px 10px 3px 7px;
+  padding: 3px 9px 3px 7px;
   border-left: 4px solid #0038ff;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .sticky-label { background: #1b5cff; border-left-color: #f0145a; color: #ffffff; }
 :root[data-theme="masses-travels"] .sticky-list {
@@ -1451,9 +1470,9 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .sticky-list li {
   counter-increment: mt-note;
   padding-left: 24px !important;
-  font-size: 11.5px;
+  font-size: clamp(12px, 0.85vw, 13.5px);
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.48;
   color: var(--ink);
   transition: color 150ms var(--ease-out);
 }
@@ -1512,6 +1531,7 @@ body.is-theme-switching::after {
   border-color: rgba(255, 255, 255, 0.44) !important;
 }
 :root[data-theme="masses-travels"] .cd-deck-stack > .cd-case.is-deck-top {
+  transform: none !important;
   background-color: #ffffff !important;
   background-image: linear-gradient(-135deg, #e0123f 0 12px, transparent 12px) !important;
   background-size: 18px 18px !important;
@@ -1523,7 +1543,7 @@ body.is-theme-switching::after {
   clip-path: none !important;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .cd-deck-stack > .cd-case.is-deck-top {
-  background-color: rgba(11, 13, 21, 0.96) !important;
+  background-color: #0b0d15 !important;
   background-image: var(--svg-ex-pixels-tr) !important;
   background-repeat: no-repeat !important;
   background-position: right top !important;
@@ -1535,17 +1555,17 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .cd-deck-stack > .cd-case.is-deck-back .cd-disc-stage { opacity: 0.05; }
 :root[data-theme="masses-travels"] .cd-deck-stack > .cd-case.is-deck-deep { opacity: 0.25; }
 
-/* 黑胶重环穿刺 10px 克莱因蓝垂直重梁——纯粹构成主义圆与直线撞击张力！ */
+/* 黑胶重环穿刺 10px 克莱因蓝垂直重梁（去掉 filter 防封面发虚，用纯 box-shadow 保持原生锐度） */
 :root[data-theme="masses-travels"] .cd-disc-stage {
   margin-left: -24px !important;
-  filter: drop-shadow(4px 4px 0 #0c0e13);
+  filter: none !important;
 }
 :root[data-theme="masses-travels"] .cd-sleeve {
   border-radius: 50% !important;
   border: 3px solid #0c0e13 !important;
-  box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 5px #0038ff;
+  box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 5px #0038ff, 4px 4px 0 3px #0c0e13;
 }
-:root[data-theme="masses-travels"][data-mode="dark"] .cd-sleeve { border-color: #ffffff !important; box-shadow: 0 0 0 2.5px #08090c, 0 0 0 5px #f0145a; }
+:root[data-theme="masses-travels"][data-mode="dark"] .cd-sleeve { border-color: #ffffff !important; box-shadow: 0 0 0 2.5px #08090c, 0 0 0 5px #f0145a, 4px 4px 0 3px #000000; }
 :root[data-theme="masses-travels"] .cd-sleeve-fallback {
   background:
     var(--svg-clock-disc),
@@ -1570,8 +1590,7 @@ body.is-theme-switching::after {
   border-left: 4px solid #0038ff !important;
   background: #0c0e13 !important;
   color: #ffffff !important;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-  padding-right: 14px !important;
+  padding-right: 11px !important;
   font-family: var(--font-mono);
 }
 :root[data-theme="masses-travels"] .cd-pl-dot { background: #3b7bff !important; }
@@ -1672,16 +1691,16 @@ body.is-theme-switching::after {
   min-height: 196px !important;
   transform: none !important;
   border-radius: 0 !important;
-  background-color: rgba(255, 255, 255, 0.92) !important;
+  background-color: #ffffff !important;
   background-image: none !important;
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 3px solid #0c0e13 !important;
   box-shadow: 8px 8px 0 #0038ff !important;
   transition: height 260ms var(--ease-out) 60ms, min-height 260ms var(--ease-out) 60ms, border-color 180ms var(--ease-out);
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .desk-terminal.closure-window {
-  background-color: rgba(10, 12, 20, 0.94) !important;
+  background-color: #0b0d14 !important;
   border-color: #ffffff !important;
   box-shadow: 8px 8px 0 #1b5cff !important;
 }
@@ -1720,15 +1739,21 @@ body.is-theme-switching::after {
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .closure-subbar { background: rgba(18, 21, 30, 0.92) !important; border-bottom-color: rgba(255, 255, 255, 0.16) !important; }
 
-/* ICTS 字符画在众生行记主题中收敛为极精密的微缩测绘标头（保持可见兼容 E2E 且不占满视口） */
+/* 终端正文字号在 1080p / 2K 清晰放大，保持原生 ClearType 锐度 */
+:root[data-theme="masses-travels"] .terminal-shell {
+  font-size: clamp(11.5px, 0.88vw, 13.5px) !important;
+  line-height: 1.56 !important;
+}
+
+/* ICTS 字符画在众生行记主题中保持清晰锐利的微缩测绘标头 */
 :root[data-theme="masses-travels"] .terminal-banner {
-  font-size: 6.8px !important;
-  line-height: 1.02 !important;
-  letter-spacing: 0.08em !important;
+  font-size: clamp(7.5px, 0.56vw, 8.8px) !important;
+  line-height: 1.04 !important;
+  letter-spacing: 0.06em !important;
   color: var(--mt-primary) !important;
-  opacity: 0.84;
+  opacity: 0.94;
   padding-bottom: 5px;
-  margin-bottom: 6px !important;
+  margin-bottom: 7px !important;
   border-bottom: 2px solid #0c0e13;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .terminal-banner { border-bottom-color: rgba(27, 92, 255, 0.55); }
@@ -1772,12 +1797,13 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .closure-avatar-btn.is-hopping {
   animation: none !important;
 }
+/* 去掉 filter: drop-shadow 避免 Chromium 在 HiDPI 屏降采样光栅化小人，直接原生 430×556 2x 锐利输出 */
 :root[data-theme="masses-travels"] .closure-sprite {
   object-position: center bottom;
-  filter: drop-shadow(0 10px 18px rgba(0, 56, 255, 0.22));
+  filter: none !important;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .closure-sprite {
-  filter: drop-shadow(0 10px 22px rgba(27, 92, 255, 0.36));
+  filter: none !important;
 }
 :root[data-theme="masses-travels"] .closure-menu {
   position: relative;
@@ -1791,13 +1817,14 @@ body.is-theme-switching::after {
   border: 2.5px solid #0c0e13 !important;
   background: #ffffff !important;
   color: #0c0e13 !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   box-shadow: 4px 4px 0 #0038ff !important;
-  clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%);
-  height: 32px !important;
-  min-width: 146px !important;
-  padding: 0 12px 0 15px !important;
+  clip-path: none !important;
+  border-left: 6px solid #0038ff !important;
+  height: 34px !important;
+  min-width: 148px !important;
+  padding: 0 12px 0 12px !important;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .closure-pill,
 :root[data-theme="masses-travels"][data-mode="dark"] .closure-theme-btn {
@@ -2255,6 +2282,23 @@ body.is-theme-switching::after {
   .si-door { transition: opacity 220ms ease !important; }
   .sanctuary-intro.is-opening .si-door.is-left,
   .sanctuary-intro.is-opening .si-door.is-right { transform: none !important; opacity: 0 !important; }
+}
+
+/* 1080p / 2K / 4K 大屏清晰度字号增强（杜绝高分屏下字小发虚） */
+@media (min-width: 1680px) {
+  :root[data-theme="masses-travels"] .notes-promo-heading { font-size: 23px; }
+  :root[data-theme="masses-travels"] .notes-side time { font-size: 12.5px; }
+  :root[data-theme="masses-travels"] .notes-mini-tags i { font-size: 11px; padding: 2px 6px; }
+  :root[data-theme="masses-travels"] .notes-foot { font-size: 10.5px; }
+  :root[data-theme="masses-travels"] .gh-user,
+  :root[data-theme="masses-travels"] .gh-foot { font-size: 11.5px; }
+  :root[data-theme="masses-travels"] .cd-title { font-size: 16px !important; }
+  :root[data-theme="masses-travels"] .cd-artist { font-size: 12.5px !important; }
+  :root[data-theme="masses-travels"] .tear-cal-lunar,
+  :root[data-theme="masses-travels"] .tear-cal-term { font-size: 12px; }
+  :root[data-theme="masses-travels"] .tear-cal-status { font-size: 12px; }
+  :root[data-theme="masses-travels"] .sticky-foot { font-size: 10px; }
+  :root[data-theme="masses-travels"] .photo-caption { font-size: 12px; }
 }
 
 /* 720p / 13 寸笔记本短屏紧凑保护（防止 4 篇文章与 GitHub 顶置横梁接触） */

@@ -1,13 +1,15 @@
 import { escapeHtml } from "../blog/markup.js";
 import hgZone1East from "../assets/masses-travels/hg-zone1-east.webp";
 import hgZone1Right from "../assets/masses-travels/hg-zone1-right.webp";
+import hgZone2Crimson from "../assets/masses-travels/hg-zone2-crimson.webp";
 import hgZone3Ex from "../assets/masses-travels/hg-zone3-ex.webp";
 import hgArc2 from "../assets/masses-travels/hg-arc-2.webp";
 import hgArc3 from "../assets/masses-travels/hg-arc-3.webp";
 import hgLetterE from "../assets/masses-travels/hg-letter-e.webp";
+import hgLetterS from "../assets/masses-travels/hg-letter-s.webp";
 import hgDoveTelemetry from "../assets/masses-travels/hg-dove-telemetry.webp";
 import hgDoveRight from "../assets/masses-travels/hg-dove-right.webp";
-import hgDoveSolo from "../assets/masses-travels/hg-dove-solo.webp";
+import hgBirdGliding from "../assets/masses-travels/hg-bird-gliding.webp";
 import hgCrowdHalos from "../assets/masses-travels/hg-crowd-halos.webp";
 import hgHalosDec from "../assets/masses-travels/hg-halos-dec.webp";
 import hgAsciiField from "../assets/masses-travels/hg-ascii-field.webp";
@@ -29,8 +31,9 @@ function buildHypergryphStage() {
     <!-- 表世界（圣白几何）：鹰角官方 act42side_zone1 建筑测绘底景（正片叠底柔和融纸） -->
     <img class="si-hg is-zone-left is-light-only" src="${hgZone1East}" alt="" decoding="async" draggable="false">
     <img class="si-hg is-zone-right is-light-only" src="${hgZone1Right}" alt="" decoding="async" draggable="false">
-    <!-- 里世界（Dark EX）：鹰角官方 zone3 去白边构成底景 + 竖向扫描矩阵 + EX 像素侧影 -->
+    <!-- 里世界（Dark EX）：鹰角官方 zone3 去白边构成底景 + zone2 绯红构成 + 竖向扫描矩阵 + EX 像素侧影 -->
     <img class="si-hg is-zone-ex is-dark-only" src="${hgZone3Ex}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-zone-crimson is-dark-only" src="${hgZone2Crimson}" alt="" decoding="async" draggable="false">
     <img class="si-hg is-glow-bars is-dark-only" src="${hgGlowBars}" alt="" decoding="async" draggable="false">
     <img class="si-hg is-ex-mosaic is-dark-only" src="${hgExMosaic}" alt="" decoding="async" draggable="false">
 
@@ -241,8 +244,8 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
       <div class="si-center">
         ${buildGeometrySvg()}
         <div class="si-glass-emblem">
-          <img class="si-emblem-dove" src="${hgDoveSolo}" alt="" decoding="async" draggable="false" aria-hidden="true">
-          <img class="si-emblem-crest" src="${hgLogoLaterano}" alt="" decoding="async" draggable="false" aria-hidden="true">
+          <img class="si-emblem-dove" src="${hgBirdGliding}" alt="" decoding="async" draggable="false" aria-hidden="true">
+          <img class="si-emblem-crest" src="${hgLetterS}" alt="" decoding="async" draggable="false" aria-hidden="true">
           <i class="si-anchor is-tl" aria-hidden="true"></i>
           <i class="si-anchor is-tr" aria-hidden="true"></i>
           <i class="si-anchor is-bl" aria-hidden="true"></i>

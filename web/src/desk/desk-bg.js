@@ -186,31 +186,85 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
         ctx.restore();
       }
 
-      // 浅色点击波纹：克莱因蓝四角选框脉冲 + 极细圆规环
+      // 浅色光标建筑测绘十字准线 + 旋转克莱因蓝菱形靶心（克制不挡阅读，移动极具战术手感）
+      if (pointer.active) {
+        const px = Math.round(pointer.x) + 0.5;
+        const py = Math.round(pointer.y) + 0.5;
+        ctx.save();
+        ctx.strokeStyle = "rgba(0, 56, 255, 0.085)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, py); ctx.lineTo(px - 18, py);
+        ctx.moveTo(px + 18, py); ctx.lineTo(width, py);
+        ctx.moveTo(px, 0); ctx.lineTo(px, py - 18);
+        ctx.moveTo(px, py + 18); ctx.lineTo(px, height);
+        ctx.stroke();
+
+        // 靶心微旋转克莱因蓝菱框 + 猩红象限刻度
+        ctx.translate(pointer.x, pointer.y);
+        ctx.save();
+        ctx.rotate(t * 0.0012);
+        ctx.strokeStyle = "rgba(0, 56, 255, 0.52)";
+        ctx.lineWidth = 1.1;
+        ctx.strokeRect(-7, -7, 14, 14);
+        ctx.restore();
+        ctx.fillStyle = "rgba(224, 18, 63, 0.85)";
+        ctx.fillRect(-1.5, -1.5, 3, 3);
+        ctx.font = '700 8.5px "JetBrains Mono", Consolas, monospace';
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = "rgba(12, 14, 19, 0.48)";
+        ctx.fillText(`X:${String(Math.round(pointer.x)).padStart(4, "0")} Y:${String(Math.round(pointer.y)).padStart(4, "0")}`, 14, 10);
+        ctx.restore();
+      }
+
+      // 浅色点击波纹：构成主义三层几何冲击波（圆规环 + 旋转克莱因蓝菱框 + 猩红四角标靶飞镖）
       for (let i = ripples.length - 1; i >= 0; i--) {
         const r = ripples[i];
-        const age = (t - r.born) / 780;
+        const age = (t - r.born) / 820;
         if (age >= 1) { ripples.splice(i, 1); continue; }
-        const ease = 1 - Math.pow(1 - age, 3);
-        const radius = 14 + ease * 102;
+        const ease = 1 - Math.pow(1 - age, 3.2);
+        const radius = 14 + ease * 116;
         const fade = 1 - age;
 
         ctx.beginPath();
         ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(14, 17, 22, ${fade * 0.34})`;
-        ctx.lineWidth = 0.9;
+        ctx.strokeStyle = `rgba(12, 14, 19, ${fade * 0.36})`;
+        ctx.lineWidth = 1;
         ctx.stroke();
 
-        const half = radius * 0.68;
-        ctx.strokeStyle = `rgba(0, 56, 255, ${fade * 0.58})`;
-        ctx.lineWidth = 1;
+        // 旋转 45° 构成主义菱形脉冲
+        ctx.save();
+        ctx.translate(r.x, r.y);
+        ctx.rotate(Math.PI / 4 + ease * 0.42);
+        const diag = radius * 0.62;
+        ctx.strokeStyle = `rgba(224, 18, 63, ${fade * 0.62})`;
+        ctx.lineWidth = 1.1;
+        ctx.strokeRect(-diag, -diag, diag * 2, diag * 2);
+        ctx.restore();
+
+        // 外扩正交选框 + 四角克莱因蓝锚块 + 四向准星刻线
+        const half = radius * 0.72;
+        ctx.strokeStyle = `rgba(0, 56, 255, ${fade * 0.64})`;
+        ctx.lineWidth = 1.1;
         ctx.strokeRect(r.x - half, r.y - half, half * 2, half * 2);
-        ctx.fillStyle = `rgba(0, 56, 255, ${fade * 0.82})`;
+        ctx.fillStyle = `rgba(0, 56, 255, ${fade * 0.88})`;
         const h = 3;
         ctx.fillRect(r.x - half - h, r.y - half - h, h * 2, h * 2);
         ctx.fillRect(r.x + half - h, r.y - half - h, h * 2, h * 2);
         ctx.fillRect(r.x - half - h, r.y + half - h, h * 2, h * 2);
         ctx.fillRect(r.x + half - h, r.y + half - h, h * 2, h * 2);
+        // 4 cardinal spark darts
+        const d0 = radius * 0.88;
+        const d1 = radius * 1.12;
+        ctx.strokeStyle = `rgba(224, 18, 63, ${fade * 0.76})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(r.x - d1, r.y); ctx.lineTo(r.x - d0, r.y);
+        ctx.moveTo(r.x + d0, r.y); ctx.lineTo(r.x + d1, r.y);
+        ctx.moveTo(r.x, r.y - d1); ctx.lineTo(r.x, r.y - d0);
+        ctx.moveTo(r.x, r.y + d0); ctx.lineTo(r.x, r.y + d1);
+        ctx.stroke();
       }
     } else {
       // === 暗色 EX：过曝纯白 + 阶梯克莱因蓝像素块 + 局域品红 ===
@@ -276,24 +330,70 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
         ctx.restore();
       }
 
+      // 暗色 EX 光标激光狙击十字线 + 品红锁靶微菱
+      if (pointer.active) {
+        const px = Math.round(pointer.x) + 0.5;
+        const py = Math.round(pointer.y) + 0.5;
+        ctx.save();
+        ctx.strokeStyle = "rgba(27, 92, 255, 0.16)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, py); ctx.lineTo(px - 20, py);
+        ctx.moveTo(px + 20, py); ctx.lineTo(width, py);
+        ctx.moveTo(px, 0); ctx.lineTo(px, py - 20);
+        ctx.moveTo(px, py + 20); ctx.lineTo(px, height);
+        ctx.stroke();
+
+        ctx.translate(pointer.x, pointer.y);
+        ctx.save();
+        ctx.rotate(-t * 0.0014);
+        ctx.strokeStyle = "rgba(240, 20, 90, 0.72)";
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-7.5, -7.5, 15, 15);
+        ctx.restore();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(-1.5, -1.5, 3, 3);
+        ctx.font = '700 8.5px "JetBrains Mono", Consolas, monospace';
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = "rgba(168, 198, 255, 0.62)";
+        ctx.fillText(`EX:${String(Math.round(pointer.x)).padStart(4, "0")}//${String(Math.round(pointer.y)).padStart(4, "0")}`, 14, 10);
+        ctx.restore();
+      }
+
       for (let i = ripples.length - 1; i >= 0; i--) {
         const r = ripples[i];
-        const age = (t - r.born) / 760;
+        const age = (t - r.born) / 800;
         if (age >= 1) { ripples.splice(i, 1); continue; }
-        const ease = 1 - Math.pow(1 - age, 3);
-        const radius = 14 + ease * 116;
+        const ease = 1 - Math.pow(1 - age, 3.2);
+        const radius = 14 + ease * 124;
         const fade = 1 - age;
 
         ctx.beginPath();
         ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(27, 92, 255, ${fade * 0.72})`;
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = `rgba(27, 92, 255, ${fade * 0.78})`;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        const box = radius * 0.70;
-        ctx.strokeStyle = `rgba(240, 20, 90, ${fade * 0.58})`;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(r.x - box / 2, r.y - box / 2, box, box);
+        ctx.save();
+        ctx.translate(r.x, r.y);
+        ctx.rotate(Math.PI / 4 - ease * 0.45);
+        const box = radius * 0.64;
+        ctx.strokeStyle = `rgba(240, 20, 90, ${fade * 0.72})`;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-box, -box, box * 2, box * 2);
+        ctx.restore();
+
+        const d0 = radius * 0.9;
+        const d1 = radius * 1.16;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${fade * 0.68})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(r.x - d1, r.y); ctx.lineTo(r.x - d0, r.y);
+        ctx.moveTo(r.x + d0, r.y); ctx.lineTo(r.x + d1, r.y);
+        ctx.moveTo(r.x, r.y - d1); ctx.lineTo(r.x, r.y - d0);
+        ctx.moveTo(r.x, r.y + d0); ctx.lineTo(r.x, r.y + d1);
+        ctx.stroke();
       }
     }
 

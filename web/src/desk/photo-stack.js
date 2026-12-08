@@ -238,9 +238,10 @@ export function mountPhotoStack(root, lightbox, { photos: initialPhotos = [], on
     card.addEventListener("pointerup", (e) => release(e, false));
     card.addEventListener("pointercancel", (e) => release(e, true));
 
-    // 众生行记前景观测窗 CAD 局部取景框指针轻柔追踪（仅在顶层卡激活，60fps 纯 transform 合成）
+    // 众生行记前景观测窗 CAD 局部取景框指针追踪 + 实时测绘坐标遥测（仅顶层卡激活，60fps 纯 transform 合成）
     const frame = card.querySelector(".photo-frame");
     const reticle = card.querySelector(".photo-cad-reticle");
+    const reticleTag = reticle?.querySelector("em");
     if (frame && reticle) {
       frame.addEventListener("pointermove", (event) => {
         if (order[0]?.id !== photoId || moved) return;
@@ -250,6 +251,11 @@ export function mountPhotoStack(root, lightbox, { photos: initialPhotos = [], on
         const ry = Math.max(20, Math.min(r.height - 20, event.clientY - r.top));
         reticle.style.setProperty("--rx", `${rx.toFixed(1)}px`);
         reticle.style.setProperty("--ry", `${ry.toFixed(1)}px`);
+        if (reticleTag) {
+          const px = String(Math.round((rx / r.width) * 99)).padStart(2, "0");
+          const py = String(Math.round((ry / r.height) * 99)).padStart(2, "0");
+          reticleTag.textContent = `N.1 // ${px},${py} ↵`;
+        }
       }, { passive: true });
     }
   }

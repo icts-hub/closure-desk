@@ -4535,6 +4535,50 @@ button.post-tag-pill.is-active {
 .post-body th { background: var(--paper-soft); }
 .post-body tr:last-child td { border-bottom: 0; }
 
+/* LaTeX 数学公式（KaTeX）：防 overflow-wrap 破坏、长式可横向滚动、适配浅暗双态与目录 */
+.post-body .post-math {
+  color: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.post-body .post-math-block,
+.post-body .post-math-display {
+  display: block;
+  max-width: 100%;
+  margin: 16px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.post-body li .post-math-display {
+  margin: 10px 0 8px;
+}
+.post-body .katex {
+  font-size: 1.06em;
+  color: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.post-body h1 .katex,
+.post-body h2 .katex,
+.post-body h3 .katex,
+.post-body h4 .katex,
+.post-body h5 .katex,
+.post-body h6 .katex {
+  font-size: 1em;
+}
+.post-body .katex-display {
+  margin: 0.35em 0;
+  padding: 4px 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.post-body .katex-display > .katex {
+  text-align: center;
+}
+.reader-outline .post-math { display: inline; }
+.reader-outline .katex { font-size: 1em; line-height: 1; }
+
 /* 代码块：克制的可露希尔三色方块微装饰 */
 .post-code { margin: 20px 0; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper-soft); }
 .post-code-bar {

@@ -7,6 +7,7 @@
  */
 import { memo } from "preact/compat";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { renderMathInElement } from "../../blog/math.js";
 import type { Asset } from "../../gen/closuredesk/media/v1/admin_pb.ts";
 import type { EditorialPost } from "../../gen/closuredesk/publishing/v1/editorial_pb.ts";
 import { AdminIcon } from "../components/AdminIcons.tsx";
@@ -101,6 +102,17 @@ const PreviewPane = memo(function PreviewPane({
   previewHtml: string;
   onRefresh: () => void;
 }) {
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  const tocRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (bodyRef.current) void renderMathInElement(bodyRef.current).catch(() => false);
+  }, [previewHtml]);
+
+  useEffect(() => {
+    if (tocRef.current) void renderMathInElement(tocRef.current).catch(() => false);
+  }, [previewHeadings]);
+
   return (
     <aside class="adm-preview-pane" aria-label="阅览室真预览" data-preview-pane>
       <div class="adm-preview-tape" aria-hidden="true" />
@@ -131,13 +143,13 @@ const PreviewPane = memo(function PreviewPane({
       </div>
 
       {previewHeadings.length > 0 && (
-        <div class="adm-alert is-info" style="font-size:12px">
+        <div ref={tocRef} class="adm-alert is-info" style="font-size:12px">
           目录：{previewHeadings.map((h) => h.label).join(" · ")}
         </div>
       )}
 
       {previewHtml ? (
-        <div class="post-body" dangerouslySetInnerHTML={{ __html: previewHtml }} />
+        <div ref={bodyRef} class="post-body" dangerouslySetInnerHTML={{ __html: previewHtml }} />
       ) : (
         <p class="adm-empty">
           {previewLoading ? "正在生成阅览室预览…" : "保存草稿后即可查看与线上一致的排版效果"}

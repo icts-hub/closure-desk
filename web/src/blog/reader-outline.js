@@ -1,4 +1,5 @@
 import { readSetting, writeSetting } from "../shared/settings.js";
+import { renderMathInElement } from "./math.js";
 
 const previewRadius = 1.55;
 const tickSelector = ".reader-outline-tick";
@@ -227,6 +228,9 @@ export function mountReaderOutline(scroll, windowId, onNavigate, { onProgress } 
       sections.push({ id, heading, button });
     }
     listWrap.replaceChildren(list);
+    if (sections.length) {
+      void renderMathInElement(listWrap).catch(() => false);
+    }
     outline.hidden = !sections.length;
     listWrap.scrollTop = 0;
     observer.disconnect();

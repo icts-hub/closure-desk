@@ -1479,6 +1479,27 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .adm-preview-pane .post-body img { max-width: 100%; border-radius: 10px; box-shadow: var(--adm-shadow-sm); }
 .adm-preview-pane .post-body blockquote { margin: 1em 0; padding: 8px 14px; border-left: 3px solid var(--adm-accent); background: var(--adm-surface-soft); border-radius: 0 8px 8px 0; color: var(--adm-muted); }
 .adm-preview-pane .post-table-wrap { overflow-x: auto; margin: 1em 0; }
+.adm-preview-pane .post-body .post-math-block,
+.adm-preview-pane .post-body .post-math-display {
+  display: block;
+  max-width: 100%;
+  margin: 14px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.adm-preview-pane .post-body li .post-math-display { margin: 8px 0 6px; }
+.adm-preview-pane .post-body .katex {
+  font-size: 1.05em;
+  color: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.adm-preview-pane .post-body .katex-display {
+  margin: 0.35em 0;
+  padding: 4px 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 .adm-preview-pane table { border-collapse: collapse; width: 100%; font-size: 13px; }
 .adm-preview-pane th, .adm-preview-pane td { border: 1px solid var(--adm-border); padding: 7px 10px; }
 .adm-preview-pane .post-callout { margin: 1em 0; padding: 12px 15px; border-radius: 11px; border-left: 4px solid var(--adm-accent); background: var(--adm-surface-soft); }

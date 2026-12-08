@@ -1,3 +1,4 @@
+import "katex/dist/katex.min.css";
 import closureIcon from "./assets/closure/closure-icon.webp";
 import exusiaiIcon from "./assets/exusiai/exusiai-icon.webp";
 import {

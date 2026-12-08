@@ -50,7 +50,7 @@ func New() *Renderer {
 	policy.AllowURLSchemes("http", "https", "mailto")
 	return &Renderer{
 		markdown: goldmark.New(
-			goldmark.WithExtensions(extension.GFM, calloutExtension{}),
+			goldmark.WithExtensions(extension.GFM, calloutExtension{}, mathExtension{}),
 			goldmark.WithRendererOptions(goldhtml.WithUnsafe()),
 		),
 		policy: policy,
@@ -186,7 +186,7 @@ func setHeadingID(node *html.Node, used map[string]bool) (publishing.Heading, bo
 		return publishing.Heading{}, false
 	}
 	var text strings.Builder
-	appendText(&text, node, false)
+	appendHeadingText(&text, node)
 	label := strings.TrimSpace(text.String())
 	if label == "" {
 		return publishing.Heading{}, false
@@ -208,6 +208,36 @@ func setHeadingID(node *html.Node, used map[string]bool) (publishing.Heading, bo
 	used[id] = true
 	node.Attr = append(node.Attr, html.Attribute{Key: "id", Val: id})
 	return publishing.Heading{ID: id, Label: label, Level: uint32(node.Data[1] - '0')}, true
+}
+
+// appendHeadingText 提取标题显示文本，为行内公式保留定界符以便目录同样渲染 LaTeX。
+func appendHeadingText(buffer *strings.Builder, node *html.Node) {
+	if node.Type == html.ElementNode && node.DataAtom == atom.Code {
+		cls := attribute(node, "class")
+		if cls == "language-math-inline" || cls == "language-math-display" {
+			var raw strings.Builder
+			appendText(&raw, node, false)
+			tex := strings.TrimSpace(raw.String())
+			if tex != "" {
+				if cls == "language-math-display" {
+					buffer.WriteString("$$")
+					buffer.WriteString(tex)
+					buffer.WriteString("$$")
+				} else {
+					buffer.WriteByte('$')
+					buffer.WriteString(tex)
+					buffer.WriteByte('$')
+				}
+			}
+			return
+		}
+	}
+	if node.Type == html.TextNode {
+		buffer.WriteString(node.Data)
+	}
+	for child := node.FirstChild; child != nil; child = child.NextSibling {
+		appendHeadingText(buffer, child)
+	}
 }
 
 // appendText 收集正文显示文本，统计模式下跳过代码块并隔开文本节点。
@@ -240,8 +270,36 @@ func stats(text string) (uint32, uint32) {
 	return cjk + latin, max(1, minutes)
 }
 
-// decorate 为正文图片、代码与表格补充阅览室使用的结构。
+// decorate 为正文图片、代码、数学公式与表格补充阅览室使用的结构。
 func decorate(node *html.Node, resolve publishing.ResolveImage) error {
+	if node.DataAtom == atom.Code && node.Parent != nil && node.Parent.DataAtom != atom.Pre {
+		cls := attribute(node, "class")
+		if cls == "language-math-inline" || cls == "language-math-display" {
+			var raw strings.Builder
+			appendText(&raw, node, false)
+			mode := "inline"
+			spanClass := "post-math"
+			if cls == "language-math-display" {
+				mode = "display"
+				spanClass = "post-math post-math-display"
+			}
+			span := newElement("span", "class", spanClass, "data-math", mode)
+			span.AppendChild(&html.Node{Type: html.TextNode, Data: strings.TrimSpace(raw.String())})
+			replaceNode(node, span)
+			return nil
+		}
+	}
+	if node.DataAtom == atom.Pre {
+		if code := node.FirstChild; code != nil && code.DataAtom == atom.Code &&
+			strings.TrimPrefix(attribute(code, "class"), "language-") == "math" {
+			var raw strings.Builder
+			appendText(&raw, code, false)
+			block := newElement("div", "class", "post-math-block", "data-math", "display")
+			block.AppendChild(&html.Node{Type: html.TextNode, Data: strings.TrimSpace(raw.String())})
+			replaceNode(node, block)
+			return nil
+		}
+	}
 	for child := node.FirstChild; child != nil; {
 		next := child.NextSibling
 		if err := decorate(child, resolve); err != nil {
@@ -426,6 +484,13 @@ func wrap(node, wrapper *html.Node) {
 	parent.InsertBefore(wrapper, node)
 	parent.RemoveChild(node)
 	wrapper.AppendChild(node)
+}
+
+// replaceNode 在父节点中原地替换为新的受控元素。
+func replaceNode(node, replacement *html.Node) {
+	parent := node.Parent
+	parent.InsertBefore(replacement, node)
+	parent.RemoveChild(node)
 }
 
 // newElement 构造服务端固定的 HTML 元素和属性。

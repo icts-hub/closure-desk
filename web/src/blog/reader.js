@@ -4,6 +4,7 @@ import { mountDeskCanvas } from "../desk/desk-bg.js";
 import { isAbortError } from "../api/client.ts";
 import { postHref, siteBase } from "./content.ts";
 import { articleMarkup, escapeHtml, postStats } from "./markup.js";
+import { renderMathInElement } from "./math.js";
 import { mountReaderOutline } from "./reader-outline.js";
 
 const SIDEBAR_ICON = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg>`;
@@ -806,6 +807,11 @@ export function mountReadingRoom({
       const { words, minutes } = postStats(post);
       if (footDoc) footDoc.textContent = `DOC // ${docNum}`;
       if (footMeta) footMeta.textContent = `${words.toLocaleString("zh-CN")} 字 · 约 ${minutes} 分钟`;
+      const postEl = scrollEl.querySelector(".post");
+      if (postEl) {
+        await renderMathInElement(postEl).catch(() => false);
+        if (reqId !== postSeq) return currentPost;
+      }
     } else {
       scrollEl.innerHTML = `<p class="reader-empty">找不到这篇文章</p>`;
       if (footDoc) footDoc.textContent = "DOC // --";

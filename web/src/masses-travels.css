@@ -95,7 +95,7 @@ body.is-theme-switching::after {
   font-family: var(--font-sans);
   -webkit-font-smoothing: auto;
   text-rendering: optimizeLegibility;
-  --bar-h: 44px;
+  --bar-h: clamp(44px, 3.6dvh, 54px);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease: var(--ease-out);
@@ -407,6 +407,21 @@ body.is-theme-switching::after {
   box-shadow: 4px 4px 0 #f0145a;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .bar-chip kbd { color: #cbd5e1; border-color: rgba(255, 255, 255, 0.26); }
+:root[data-theme="masses-travels"] .bar-music {
+  max-width: min(42vw, 560px);
+  overflow: hidden;
+}
+:root[data-theme="masses-travels"] .bar-music-open {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+:root[data-theme="masses-travels"] .bar-music-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 :root[data-theme="masses-travels"] .bar-music-beacon { background: var(--mt-primary); }
 :root[data-theme="masses-travels"] .bar-music.is-playing .bar-music-beacon { background: var(--mt-alert); box-shadow: 0 0 8px var(--mt-alert); }
 
@@ -453,6 +468,10 @@ body.is-theme-switching::after {
 }
 
 :root[data-theme="masses-travels"] .sanctuary-backdrop-svg {
+  --sc-tl-w: clamp(180px, 11.5vw, 290px);
+  --sc-tr-w: clamp(150px, 9.6vw, 236px);
+  --sc-bl-w: clamp(150px, 9.6vw, 236px);
+  --sc-br-w: clamp(244px, 16vw, 392px);
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -463,11 +482,12 @@ body.is-theme-switching::after {
   position: absolute;
   display: block;
   pointer-events: none;
+  height: auto;
 }
-:root[data-theme="masses-travels"] .sanctuary-corner.is-tl { top: 0; left: 0; width: 220px; height: 205px; }
-:root[data-theme="masses-travels"] .sanctuary-corner.is-tr { top: 0; right: 0; width: 180px; height: 130px; }
-:root[data-theme="masses-travels"] .sanctuary-corner.is-bl { bottom: 0; left: 0; width: 176px; height: 24px; }
-:root[data-theme="masses-travels"] .sanctuary-corner.is-br { bottom: 0; right: 0; width: 280px; height: 310px; }
+:root[data-theme="masses-travels"] .sanctuary-corner.is-tl { top: 0; left: 0; width: var(--sc-tl-w); aspect-ratio: 220 / 205; }
+:root[data-theme="masses-travels"] .sanctuary-corner.is-tr { top: 0; right: 0; width: var(--sc-tr-w); aspect-ratio: 180 / 130; }
+:root[data-theme="masses-travels"] .sanctuary-corner.is-bl { bottom: 0; left: 0; width: var(--sc-bl-w); aspect-ratio: 176 / 24; }
+:root[data-theme="masses-travels"] .sanctuary-corner.is-br { bottom: 0; right: 0; width: var(--sc-br-w); aspect-ratio: 280 / 310; }
 :root[data-theme="masses-travels"] .sanctuary-corner.is-br .sb-orbit-ring {
   transform-origin: 178px 180px;
   animation: mt-slow-orbit 78s linear infinite;
@@ -497,13 +517,13 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"][data-mode="dark"] .mat-corner.is-tl { border-color: #1b5cff; }
 :root[data-theme="masses-travels"][data-mode="dark"] .mat-corner.is-br { border-color: #f0145a; }
 :root[data-theme="masses-travels"] .mat-label-tl,
-:root[data-theme="masses-travels"] .mat-label-bl { font-family: var(--font-mono); font-weight: 700; font-size: 9px; letter-spacing: 0.2em; color: var(--muted); }
-:root[data-theme="masses-travels"] .mat-label-tl { left: 228px !important; top: 5px !important; }
-:root[data-theme="masses-travels"] .mat-label-bl { left: 174px !important; bottom: 5px !important; }
+:root[data-theme="masses-travels"] .mat-label-bl { font-family: var(--font-mono); font-weight: 700; font-size: clamp(9px, 0.58vw, 11px); letter-spacing: 0.2em; color: var(--muted); }
+:root[data-theme="masses-travels"] .mat-label-tl { left: clamp(190px, calc(11.5vw + 10px), 304px) !important; top: 5px !important; }
+:root[data-theme="masses-travels"] .mat-label-bl { left: clamp(160px, calc(9.6vw + 10px), 248px) !important; bottom: 5px !important; }
 :root[data-theme="masses-travels"] .mat-coord-tr,
-:root[data-theme="masses-travels"] .mat-coord-br { position: absolute; font: 700 9px/1 var(--font-mono); letter-spacing: 0.16em; color: var(--muted); opacity: 0.92; }
-:root[data-theme="masses-travels"] .mat-coord-tr { top: 4px; right: 184px; color: var(--mt-primary); }
-:root[data-theme="masses-travels"] .mat-coord-br { bottom: 5px; right: 184px; }
+:root[data-theme="masses-travels"] .mat-coord-br { position: absolute; font: 700 clamp(9px, 0.58vw, 11px)/1 var(--font-mono); letter-spacing: 0.16em; color: var(--muted); opacity: 0.92; }
+:root[data-theme="masses-travels"] .mat-coord-tr { top: 4px; right: clamp(160px, calc(9.6vw + 10px), 248px); color: var(--mt-primary); }
+:root[data-theme="masses-travels"] .mat-coord-br { bottom: 5px; right: clamp(200px, calc(12vw + 10px), 300px); }
 
 /* 线索细线极度克制，仅悬停模块时轻亮引导 */
 :root[data-theme="masses-travels"] .clue-thread-shadow { stroke: transparent; }
@@ -528,9 +548,9 @@ body.is-theme-switching::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(12px, 1.8dvh, 22px) clamp(18px, 2vw, 32px) clamp(20px, 2.4dvh, 30px);
+    padding: clamp(18px, 2.2dvh, 26px) clamp(14px, 1.6vw, 32px) clamp(20px, 2.4dvh, 28px);
   }
-  /* 用 display: contents 释放原两列 8 盒容器，重排为 4列 × 3行 非对称观测台 */
+  /* 用 display: contents 释放原两列 8 盒容器，重排为 4列 × 3行 全屏等比观测台（消除 2K/4K 周边大留白） */
   :root[data-theme="masses-travels"] .desk-col-left,
   :root[data-theme="masses-travels"] .desk-left-upper,
   :root[data-theme="masses-travels"] .desk-col-right,
@@ -541,17 +561,17 @@ body.is-theme-switching::after {
   }
 
   :root[data-theme="masses-travels"] .desk-island {
-    --desk-col-gap: clamp(22px, 2.2vw, 38px);
-    --desk-row-gap: clamp(12px, 1.8dvh, 24px);
+    --desk-col-gap: clamp(22px, 2.1vw, 44px);
+    --desk-row-gap: clamp(12px, 1.7dvh, 26px);
     position: relative;
     display: grid !important;
-    width: min(1780px, calc(100vw - 44px)) !important;
-    height: clamp(612px, calc(100dvh - var(--bar-h) - 44px), 1060px) !important;
+    width: min(2640px, calc(100vw - clamp(28px, 2.8vw, 68px))) !important;
+    height: clamp(612px, calc(100dvh - var(--bar-h) - clamp(38px, 4.2dvh, 52px)), 1400px) !important;
     max-width: none !important;
     margin: 0 auto !important;
     padding: 4px 8px !important;
-    grid-template-columns: 52px minmax(0, 1.08fr) minmax(0, 0.94fr) clamp(196px, 15.2vw, 246px) !important;
-    grid-template-rows: minmax(198px, 1.08fr) minmax(126px, 0.44fr) minmax(198px, 0.96fr) !important;
+    grid-template-columns: clamp(54px, 3.2vw, 74px) minmax(0, 1.06fr) minmax(0, 1.00fr) clamp(216px, 16vw, 352px) !important;
+    grid-template-rows: minmax(198px, 1.08fr) minmax(134px, 0.44fr) minmax(198px, 0.96fr) !important;
     grid-template-areas:
       "social notes  photo  cal"
       "social notes  cd     sticky"
@@ -564,13 +584,13 @@ body.is-theme-switching::after {
   :root[data-theme="masses-travels"] #desk-notes-slot { grid-area: notes !important; min-height: 0; }
   :root[data-theme="masses-travels"] #desk-github-slot { grid-area: github !important; align-self: end; }
   :root[data-theme="masses-travels"] #desk-photo-slot { grid-area: photo !important; min-height: 0; }
-  :root[data-theme="masses-travels"] #desk-cd-slot { grid-area: cd !important; align-self: center; }
+  :root[data-theme="masses-travels"] #desk-cd-slot { grid-area: cd !important; align-self: center; min-width: 0; }
   :root[data-theme="masses-travels"] .closure-window-wrap { grid-area: term !important; min-height: 0; align-self: stretch; }
   :root[data-theme="masses-travels"] #desk-calendar-slot { grid-area: cal !important; align-self: start; justify-self: center; }
   :root[data-theme="masses-travels"] #desk-sticky-slot {
     grid-area: sticky !important;
     align-self: start;
-    margin-top: clamp(-112px, calc(268px - 38dvh), -18px);
+    margin-top: clamp(-148px, calc(100px - 17dvh), -18px);
   }
 
   /* 网格级联构成主义纵向主脊（锁死在 Col 2 与 Col 3 真实列缝中心，任何分辨率永不错位！） */
@@ -807,8 +827,9 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .notes-all:hover { background: #0038ff; border-color: #0038ff; color: #ffffff; box-shadow: 3px 3px 0 #e0123f; transform: translateX(2px); }
 
 :root[data-theme="masses-travels"] .notes-list {
-  padding: 4px 0 !important;
-  gap: 5px;
+  padding: clamp(6px, 1dvh, 14px) 0 !important;
+  align-content: start !important;
+  gap: clamp(8px, 1.3dvh, 18px) !important;
 }
 :root[data-theme="masses-travels"] .notes-list li + li {
   border-top: 2px solid #0c0e13 !important;
@@ -820,9 +841,9 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .notes-item {
   position: relative;
   overflow: hidden;
-  grid-template-columns: 60px minmax(0, 1fr) auto !important;
-  gap: 14px !important;
-  padding: clamp(7px, 1.2dvh, 13px) 12px clamp(7px, 1.2dvh, 13px) 8px !important;
+  grid-template-columns: clamp(60px, 4vw, 80px) minmax(0, 1fr) auto !important;
+  gap: clamp(12px, 1vw, 18px) !important;
+  padding: clamp(8px, 1.4dvh, 18px) clamp(12px, 1vw, 18px) clamp(8px, 1.4dvh, 18px) 10px !important;
   border-radius: 0 !important;
   border: 1.5px solid rgba(12, 14, 19, 0.14);
   border-left: 4px solid #0c0e13;
@@ -939,13 +960,13 @@ body.is-theme-switching::after {
 
 :root[data-theme="masses-travels"] .notes-title {
   font-family: var(--font-cn-serif);
-  font-size: clamp(15px, 1.05vw, 18px) !important;
+  font-size: clamp(15px, 1.05vw, 22px) !important;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--ink);
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .notes-title { font-family: var(--font-sans); color: #ffffff; }
-:root[data-theme="masses-travels"] .notes-desc { font-size: clamp(12px, 0.85vw, 13.5px); color: var(--muted); }
+:root[data-theme="masses-travels"] .notes-desc { font-size: clamp(12px, 0.84vw, 15.5px); color: var(--muted); }
 :root[data-theme="masses-travels"] .notes-new-pill { border-radius: 0; background: #e0123f; color: #ffffff; font-family: var(--font-mono); font-weight: 800; letter-spacing: 0.1em; padding: 2px 6px; }
 :root[data-theme="masses-travels"][data-mode="dark"] .notes-new-pill { background: #f0145a; box-shadow: 0 0 12px rgba(240, 20, 90, 0.65); }
 :root[data-theme="masses-travels"] .notes-mini-tags i {
@@ -1071,8 +1092,8 @@ body.is-theme-switching::after {
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    width: 42px !important;
-    height: 46px !important;
+    width: clamp(42px, 2.5vw, 56px) !important;
+    height: clamp(46px, 2.9vw, 60px) !important;
     padding: 4px !important;
     gap: 3px !important;
     border-radius: 0 !important;
@@ -1477,12 +1498,12 @@ body.is-theme-switching::after {
   backdrop-filter: none !important;
   transform: none !important;
   width: 100% !important;
-  max-width: 224px !important;
+  max-width: clamp(210px, 15.2vw, 316px) !important;
   padding: 0 !important;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(5px, 0.9dvh, 9px);
+  gap: clamp(5px, 1dvh, 12px);
   overflow: visible !important;
 }
 :root[data-theme="masses-travels"] .tear-calendar:hover { transform: translateY(-2px) !important; }
@@ -1507,7 +1528,7 @@ body.is-theme-switching::after {
 
 /* 利西茨基「红蓝楔形穿圆」动态双环天文钟盘：外环 ::before 64s 匀速公转，中心日期 0° 绝对锐利，::after 红蓝楔弧悬停弹射锁靶 */
 :root[data-theme="masses-travels"] .tear-cal-center {
-  --cal-dial: clamp(132px, 18.4dvh, 184px);
+  --cal-dial: clamp(134px, 20.4dvh, 252px);
   position: relative;
   width: var(--cal-dial) !important;
   height: var(--cal-dial) !important;
@@ -1558,7 +1579,7 @@ body.is-theme-switching::after {
   position: relative;
   z-index: 2;
   font-family: var(--font-display) !important;
-  font-size: clamp(36px, 5.4dvh, 54px) !important;
+  font-size: clamp(38px, 6dvh, 72px) !important;
   font-weight: 800 !important;
   line-height: 0.96 !important;
   color: #0c0e13 !important;
@@ -1668,9 +1689,9 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .sticky-list li {
   counter-increment: mt-note;
   padding-left: 24px !important;
-  font-size: clamp(12px, 0.85vw, 13.5px);
+  font-size: clamp(12.5px, 0.9vw, 15.5px);
   font-weight: 600;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--ink);
   transition: color 150ms var(--ease-out), transform 180ms cubic-bezier(0.22, 1.2, 0.36, 1);
 }
@@ -1729,9 +1750,34 @@ body.is-theme-switching::after {
   overflow: visible !important;
 }
 :root[data-theme="masses-travels"] .cd-deck-stack > .cd-case {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   border-radius: 0 !important;
   border: 3px solid #0c0e13 !important;
   overflow: visible !important;
+}
+/* 严防超长 SMTC / B站标题在 display:grid 下撑破右边框溢出到第 4 列 */
+:root[data-theme="masses-travels"] .cd-meta,
+:root[data-theme="masses-travels"] .smtc-panel {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  overflow: hidden !important;
+}
+:root[data-theme="masses-travels"] .cd-head,
+:root[data-theme="masses-travels"] .cd-controls,
+:root[data-theme="masses-travels"] .cd-deck-bar {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+:root[data-theme="masses-travels"] .cd-title,
+:root[data-theme="masses-travels"] .cd-lyric-line {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .cd-deck-stack > .cd-case {
   border-color: rgba(255, 255, 255, 0.44) !important;
@@ -2052,15 +2098,15 @@ body.is-theme-switching::after {
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .closure-subbar { background: rgba(18, 21, 30, 0.92) !important; border-bottom-color: rgba(255, 255, 255, 0.16) !important; }
 
-/* 终端正文字号在 1080p / 2K 清晰放大，保持原生 ClearType 锐度 */
+/* 终端正文字号在 1080p / 2K / 4K 清晰等比放大，保持原生 ClearType 锐度 */
 :root[data-theme="masses-travels"] .terminal-shell {
-  font-size: clamp(11.5px, 0.88vw, 13.5px) !important;
+  font-size: clamp(11.5px, 0.88vw, 15.5px) !important;
   line-height: 1.56 !important;
 }
 
 /* ICTS 字符画在众生行记主题中保持清晰锐利的微缩测绘标头 */
 :root[data-theme="masses-travels"] .terminal-banner {
-  font-size: clamp(7.5px, 0.56vw, 8.8px) !important;
+  font-size: clamp(7.5px, 0.6vw, 11px) !important;
   line-height: 1.04 !important;
   letter-spacing: 0.06em !important;
   color: var(--mt-primary) !important;
@@ -2105,11 +2151,11 @@ body.is-theme-switching::after {
 /* ==========================================================================
    13. 右下角向导小人交互盘（新约能天使 96 帧高帧率动态精灵 + 斜切 5 弹巢弧轨）
    ========================================================================== */
-/* 统一画布包含上方跳跃净空（224×290），负上边距让净空透明悬浮且不推高菜单 */
+/* 统一画布包含上方跳跃净空，随 1080p / 2K / 4K 等比呼吸，严密坐落在第 4 列右下圣堂圆环中 */
 :root[data-theme="masses-travels"] .closure-avatar-btn {
-  width: clamp(192px, 14.8vw, 224px) !important;
-  height: clamp(238px, 18.6vw, 278px) !important;
-  margin-top: -54px;
+  width: clamp(192px, 13.6vw, 296px) !important;
+  height: clamp(238px, 16.9vw, 368px) !important;
+  margin-top: clamp(-78px, -4vw, -52px);
 }
 /* 众生行记主题的新约能天使自带 24 帧完整蓄力-起跳-落地动画，取消额外整体位移避免双跳漂浮 */
 :root[data-theme="masses-travels"] .closure-avatar-btn.is-hopping {
@@ -2669,25 +2715,29 @@ body.is-theme-switching::after {
   .sanctuary-intro.is-opening .si-door.is-right { transform: none !important; opacity: 0 !important; }
 }
 
-/* 1080p / 2K / 4K 大屏清晰度字号增强（杜绝高分屏下字小发虚） */
+/* 1080p / 2K / 4K 大屏清晰度字号与比例增强（杜绝高分屏下字小发虚与周边留白空荡） */
 @media (min-width: 1680px) {
-  :root[data-theme="masses-travels"] .notes-promo-heading { font-size: 23px; }
-  :root[data-theme="masses-travels"] .notes-side time { font-size: 12.5px; }
-  :root[data-theme="masses-travels"] .notes-mini-tags i { font-size: 11px; padding: 2px 6px; }
-  :root[data-theme="masses-travels"] .notes-foot { font-size: 10.5px; }
+  :root[data-theme="masses-travels"] .notes-promo-heading { font-size: clamp(22px, 1.35vw, 28px); }
+  :root[data-theme="masses-travels"] .notes-side time { font-size: clamp(12.5px, 0.78vw, 15px); }
+  :root[data-theme="masses-travels"] .notes-mini-tags i { font-size: clamp(11px, 0.7vw, 13px); padding: 2px 7px; }
+  :root[data-theme="masses-travels"] .notes-foot { font-size: clamp(10.5px, 0.68vw, 13px); }
   :root[data-theme="masses-travels"] .gh-user,
-  :root[data-theme="masses-travels"] .gh-foot { font-size: 11.5px; }
-  :root[data-theme="masses-travels"] .cd-title { font-size: 16px !important; }
-  :root[data-theme="masses-travels"] .cd-artist { font-size: 12.5px !important; }
+  :root[data-theme="masses-travels"] .gh-foot { font-size: clamp(11.5px, 0.74vw, 14px); }
+  :root[data-theme="masses-travels"] .gh-total { font-size: clamp(23px, 1.45vw, 30px); }
+  :root[data-theme="masses-travels"] .cd-title { font-size: clamp(15.5px, 0.96vw, 19px) !important; }
+  :root[data-theme="masses-travels"] .cd-lyric-line { font-size: clamp(12.5px, 0.78vw, 14.5px) !important; }
+  :root[data-theme="masses-travels"] .tear-cal-top { font-size: clamp(11.5px, 0.72vw, 14px); padding: 7px 12px !important; }
   :root[data-theme="masses-travels"] .tear-cal-lunar,
-  :root[data-theme="masses-travels"] .tear-cal-term { font-size: 12px; }
-  :root[data-theme="masses-travels"] .tear-cal-status { font-size: 12px; }
-  :root[data-theme="masses-travels"] .sticky-foot { font-size: 10px; }
-  :root[data-theme="masses-travels"] .photo-caption { font-size: 12px; }
+  :root[data-theme="masses-travels"] .tear-cal-term { font-size: clamp(12px, 0.78vw, 15px); }
+  :root[data-theme="masses-travels"] .tear-cal-status { font-size: clamp(12px, 0.76vw, 14.5px); padding: 6px 10px; }
+  :root[data-theme="masses-travels"] .sticky-label { font-size: clamp(11px, 0.72vw, 13.5px); }
+  :root[data-theme="masses-travels"] .sticky-foot { font-size: clamp(10px, 0.66vw, 12.5px); }
+  :root[data-theme="masses-travels"] .photo-caption { font-size: clamp(12px, 0.76vw, 14.5px); }
 }
 
-/* 720p / 13 寸笔记本短屏紧凑保护（防止 4 篇文章与 GitHub 顶置横梁接触） */
+/* 720p / 13 寸笔记本短屏紧凑保护（防止 4 篇文章与 GitHub 顶置横梁及底边标尺文字接触） */
 @media (min-width: 981px) and (max-height: 780px) {
+  :root[data-theme="masses-travels"] .desk-island { height: calc(100dvh - var(--bar-h) - 48px) !important; }
   :root[data-theme="masses-travels"] .notes-head { padding: 0 0 7px !important; margin-bottom: 3px; }
   :root[data-theme="masses-travels"] .notes-promo-heading { font-size: 18px; }
   :root[data-theme="masses-travels"] .notes-list { padding: 2px 0 !important; gap: 3px; }

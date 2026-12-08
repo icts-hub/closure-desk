@@ -95,7 +95,7 @@ body.is-theme-switching::after {
   font-family: var(--font-sans);
   -webkit-font-smoothing: auto;
   text-rendering: optimizeLegibility;
-  --bar-h: clamp(44px, 3.6dvh, 54px);
+  --bar-h: clamp(44px, 3.3dvh, 50px);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease: var(--ease-out);
@@ -468,10 +468,10 @@ body.is-theme-switching::after {
 }
 
 :root[data-theme="masses-travels"] .sanctuary-backdrop-svg {
-  --sc-tl-w: clamp(180px, 11.5vw, 290px);
-  --sc-tr-w: clamp(150px, 9.6vw, 236px);
-  --sc-bl-w: clamp(150px, 9.6vw, 236px);
-  --sc-br-w: clamp(244px, 16vw, 392px);
+  --sc-tl-w: clamp(180px, 10.5vw, 252px);
+  --sc-tr-w: clamp(150px, 8.8vw, 212px);
+  --sc-bl-w: clamp(150px, 8.8vw, 212px);
+  --sc-br-w: clamp(236px, 14.2vw, 336px);
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -518,12 +518,12 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"][data-mode="dark"] .mat-corner.is-br { border-color: #f0145a; }
 :root[data-theme="masses-travels"] .mat-label-tl,
 :root[data-theme="masses-travels"] .mat-label-bl { font-family: var(--font-mono); font-weight: 700; font-size: clamp(9px, 0.58vw, 11px); letter-spacing: 0.2em; color: var(--muted); }
-:root[data-theme="masses-travels"] .mat-label-tl { left: clamp(190px, calc(11.5vw + 10px), 304px) !important; top: 5px !important; }
-:root[data-theme="masses-travels"] .mat-label-bl { left: clamp(160px, calc(9.6vw + 10px), 248px) !important; bottom: 5px !important; }
+:root[data-theme="masses-travels"] .mat-label-tl { left: clamp(190px, calc(10.5vw + 10px), 264px) !important; top: 5px !important; }
+:root[data-theme="masses-travels"] .mat-label-bl { left: clamp(160px, calc(8.8vw + 10px), 224px) !important; bottom: 5px !important; }
 :root[data-theme="masses-travels"] .mat-coord-tr,
-:root[data-theme="masses-travels"] .mat-coord-br { position: absolute; font: 700 clamp(9px, 0.58vw, 11px)/1 var(--font-mono); letter-spacing: 0.16em; color: var(--muted); opacity: 0.92; }
-:root[data-theme="masses-travels"] .mat-coord-tr { top: 4px; right: clamp(160px, calc(9.6vw + 10px), 248px); color: var(--mt-primary); }
-:root[data-theme="masses-travels"] .mat-coord-br { bottom: 5px; right: clamp(200px, calc(12vw + 10px), 300px); }
+:root[data-theme="masses-travels"] .mat-coord-br { position: absolute; font: 700 clamp(9px, 0.56vw, 10.5px)/1 var(--font-mono); letter-spacing: 0.16em; color: var(--muted); opacity: 0.92; }
+:root[data-theme="masses-travels"] .mat-coord-tr { top: 4px; right: clamp(160px, calc(8.8vw + 10px), 224px); color: var(--mt-primary); }
+:root[data-theme="masses-travels"] .mat-coord-br { bottom: 5px; right: clamp(192px, calc(11vw + 10px), 268px); }
 
 /* 线索细线极度克制，仅悬停模块时轻亮引导 */
 :root[data-theme="masses-travels"] .clue-thread-shadow { stroke: transparent; }
@@ -548,9 +548,9 @@ body.is-theme-switching::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(18px, 2.2dvh, 26px) clamp(14px, 1.6vw, 32px) clamp(20px, 2.4dvh, 28px);
+    padding: clamp(18px, 2.6dvh, 36px) clamp(24px, 3.5vw, 72px) clamp(20px, 2.8dvh, 38px);
   }
-  /* 用 display: contents 释放原两列 8 盒容器，重排为 4列 × 3行 全屏等比观测台（消除 2K/4K 周边大留白） */
+  /* 用 display: contents 释放原两列 8 盒容器，重排为 4列 × 3行 黄金比例观测台（720p–4K 饱满而不撑满） */
   :root[data-theme="masses-travels"] .desk-col-left,
   :root[data-theme="masses-travels"] .desk-left-upper,
   :root[data-theme="masses-travels"] .desk-col-right,
@@ -561,17 +561,17 @@ body.is-theme-switching::after {
   }
 
   :root[data-theme="masses-travels"] .desk-island {
-    --desk-col-gap: clamp(22px, 2.1vw, 44px);
-    --desk-row-gap: clamp(12px, 1.7dvh, 26px);
+    --desk-col-gap: clamp(22px, 2.1vw, 40px);
+    --desk-row-gap: clamp(12px, 1.7dvh, 24px);
     position: relative;
     display: grid !important;
-    width: min(2640px, calc(100vw - clamp(28px, 2.8vw, 68px))) !important;
-    height: clamp(612px, calc(100dvh - var(--bar-h) - clamp(38px, 4.2dvh, 52px)), 1400px) !important;
+    width: min(2140px, calc(100vw - clamp(44px, 6.5vw, 180px))) !important;
+    height: clamp(612px, calc(100dvh - var(--bar-h) - clamp(44px, 6.2dvh, 92px)), 1200px) !important;
     max-width: none !important;
     margin: 0 auto !important;
     padding: 4px 8px !important;
-    grid-template-columns: clamp(54px, 3.2vw, 74px) minmax(0, 1.06fr) minmax(0, 1.00fr) clamp(216px, 16vw, 352px) !important;
-    grid-template-rows: minmax(198px, 1.08fr) minmax(134px, 0.44fr) minmax(198px, 0.96fr) !important;
+    grid-template-columns: clamp(54px, 3vw, 66px) minmax(0, 1.06fr) minmax(0, 0.98fr) clamp(210px, 15vw, 294px) !important;
+    grid-template-rows: minmax(198px, 1.08fr) minmax(132px, 0.44fr) minmax(198px, 0.96fr) !important;
     grid-template-areas:
       "social notes  photo  cal"
       "social notes  cd     sticky"
@@ -590,7 +590,7 @@ body.is-theme-switching::after {
   :root[data-theme="masses-travels"] #desk-sticky-slot {
     grid-area: sticky !important;
     align-self: start;
-    margin-top: clamp(-148px, calc(100px - 17dvh), -18px);
+    margin-top: clamp(-120px, calc(112px - 17dvh), -18px);
   }
 
   /* 网格级联构成主义纵向主脊（锁死在 Col 2 与 Col 3 真实列缝中心，任何分辨率永不错位！） */
@@ -960,13 +960,13 @@ body.is-theme-switching::after {
 
 :root[data-theme="masses-travels"] .notes-title {
   font-family: var(--font-cn-serif);
-  font-size: clamp(15px, 1.05vw, 22px) !important;
+  font-size: clamp(15px, 1vw, 19.5px) !important;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--ink);
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .notes-title { font-family: var(--font-sans); color: #ffffff; }
-:root[data-theme="masses-travels"] .notes-desc { font-size: clamp(12px, 0.84vw, 15.5px); color: var(--muted); }
+:root[data-theme="masses-travels"] .notes-desc { font-size: clamp(12px, 0.8vw, 14.5px); color: var(--muted); }
 :root[data-theme="masses-travels"] .notes-new-pill { border-radius: 0; background: #e0123f; color: #ffffff; font-family: var(--font-mono); font-weight: 800; letter-spacing: 0.1em; padding: 2px 6px; }
 :root[data-theme="masses-travels"][data-mode="dark"] .notes-new-pill { background: #f0145a; box-shadow: 0 0 12px rgba(240, 20, 90, 0.65); }
 :root[data-theme="masses-travels"] .notes-mini-tags i {
@@ -1092,8 +1092,8 @@ body.is-theme-switching::after {
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    width: clamp(42px, 2.5vw, 56px) !important;
-    height: clamp(46px, 2.9vw, 60px) !important;
+    width: clamp(42px, 2.3vw, 50px) !important;
+    height: clamp(46px, 2.6vw, 54px) !important;
     padding: 4px !important;
     gap: 3px !important;
     border-radius: 0 !important;
@@ -1498,7 +1498,7 @@ body.is-theme-switching::after {
   backdrop-filter: none !important;
   transform: none !important;
   width: 100% !important;
-  max-width: clamp(210px, 15.2vw, 316px) !important;
+  max-width: clamp(204px, 14.2vw, 270px) !important;
   padding: 0 !important;
   display: flex;
   flex-direction: column;
@@ -1528,7 +1528,7 @@ body.is-theme-switching::after {
 
 /* 利西茨基「红蓝楔形穿圆」动态双环天文钟盘：外环 ::before 64s 匀速公转，中心日期 0° 绝对锐利，::after 红蓝楔弧悬停弹射锁靶 */
 :root[data-theme="masses-travels"] .tear-cal-center {
-  --cal-dial: clamp(134px, 20.4dvh, 252px);
+  --cal-dial: clamp(134px, 18.8dvh, 218px);
   position: relative;
   width: var(--cal-dial) !important;
   height: var(--cal-dial) !important;
@@ -1579,7 +1579,7 @@ body.is-theme-switching::after {
   position: relative;
   z-index: 2;
   font-family: var(--font-display) !important;
-  font-size: clamp(38px, 6dvh, 72px) !important;
+  font-size: clamp(38px, 5.4dvh, 62px) !important;
   font-weight: 800 !important;
   line-height: 0.96 !important;
   color: #0c0e13 !important;
@@ -1689,7 +1689,7 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .sticky-list li {
   counter-increment: mt-note;
   padding-left: 24px !important;
-  font-size: clamp(12.5px, 0.9vw, 15.5px);
+  font-size: clamp(12px, 0.84vw, 14.5px);
   font-weight: 600;
   line-height: 1.5;
   color: var(--ink);
@@ -2100,13 +2100,13 @@ body.is-theme-switching::after {
 
 /* 终端正文字号在 1080p / 2K / 4K 清晰等比放大，保持原生 ClearType 锐度 */
 :root[data-theme="masses-travels"] .terminal-shell {
-  font-size: clamp(11.5px, 0.88vw, 15.5px) !important;
+  font-size: clamp(11.5px, 0.84vw, 14.2px) !important;
   line-height: 1.56 !important;
 }
 
 /* ICTS 字符画在众生行记主题中保持清晰锐利的微缩测绘标头 */
 :root[data-theme="masses-travels"] .terminal-banner {
-  font-size: clamp(7.5px, 0.6vw, 11px) !important;
+  font-size: clamp(7.5px, 0.56vw, 9.8px) !important;
   line-height: 1.04 !important;
   letter-spacing: 0.06em !important;
   color: var(--mt-primary) !important;
@@ -2153,9 +2153,9 @@ body.is-theme-switching::after {
    ========================================================================== */
 /* 统一画布包含上方跳跃净空，随 1080p / 2K / 4K 等比呼吸，严密坐落在第 4 列右下圣堂圆环中 */
 :root[data-theme="masses-travels"] .closure-avatar-btn {
-  width: clamp(192px, 13.6vw, 296px) !important;
-  height: clamp(238px, 16.9vw, 368px) !important;
-  margin-top: clamp(-78px, -4vw, -52px);
+  width: clamp(188px, 12.2vw, 256px) !important;
+  height: clamp(234px, 15.2vw, 318px) !important;
+  margin-top: clamp(-68px, -3.4vw, -50px);
 }
 /* 众生行记主题的新约能天使自带 24 帧完整蓄力-起跳-落地动画，取消额外整体位移避免双跳漂浮 */
 :root[data-theme="masses-travels"] .closure-avatar-btn.is-hopping {
@@ -2717,22 +2717,22 @@ body.is-theme-switching::after {
 
 /* 1080p / 2K / 4K 大屏清晰度字号与比例增强（杜绝高分屏下字小发虚与周边留白空荡） */
 @media (min-width: 1680px) {
-  :root[data-theme="masses-travels"] .notes-promo-heading { font-size: clamp(22px, 1.35vw, 28px); }
-  :root[data-theme="masses-travels"] .notes-side time { font-size: clamp(12.5px, 0.78vw, 15px); }
-  :root[data-theme="masses-travels"] .notes-mini-tags i { font-size: clamp(11px, 0.7vw, 13px); padding: 2px 7px; }
-  :root[data-theme="masses-travels"] .notes-foot { font-size: clamp(10.5px, 0.68vw, 13px); }
+  :root[data-theme="masses-travels"] .notes-promo-heading { font-size: clamp(21px, 1.2vw, 25px); }
+  :root[data-theme="masses-travels"] .notes-side time { font-size: clamp(12px, 0.72vw, 13.5px); }
+  :root[data-theme="masses-travels"] .notes-mini-tags i { font-size: clamp(10.5px, 0.65vw, 12px); padding: 2px 6px; }
+  :root[data-theme="masses-travels"] .notes-foot { font-size: clamp(10px, 0.64vw, 12px); }
   :root[data-theme="masses-travels"] .gh-user,
-  :root[data-theme="masses-travels"] .gh-foot { font-size: clamp(11.5px, 0.74vw, 14px); }
-  :root[data-theme="masses-travels"] .gh-total { font-size: clamp(23px, 1.45vw, 30px); }
-  :root[data-theme="masses-travels"] .cd-title { font-size: clamp(15.5px, 0.96vw, 19px) !important; }
-  :root[data-theme="masses-travels"] .cd-lyric-line { font-size: clamp(12.5px, 0.78vw, 14.5px) !important; }
-  :root[data-theme="masses-travels"] .tear-cal-top { font-size: clamp(11.5px, 0.72vw, 14px); padding: 7px 12px !important; }
+  :root[data-theme="masses-travels"] .gh-foot { font-size: clamp(11px, 0.68vw, 13px); }
+  :root[data-theme="masses-travels"] .gh-total { font-size: clamp(22px, 1.3vw, 27px); }
+  :root[data-theme="masses-travels"] .cd-title { font-size: clamp(15px, 0.88vw, 17.5px) !important; }
+  :root[data-theme="masses-travels"] .cd-lyric-line { font-size: clamp(12px, 0.72vw, 13.5px) !important; }
+  :root[data-theme="masses-travels"] .tear-cal-top { font-size: clamp(11px, 0.68vw, 13px); padding: 6px 11px !important; }
   :root[data-theme="masses-travels"] .tear-cal-lunar,
-  :root[data-theme="masses-travels"] .tear-cal-term { font-size: clamp(12px, 0.78vw, 15px); }
-  :root[data-theme="masses-travels"] .tear-cal-status { font-size: clamp(12px, 0.76vw, 14.5px); padding: 6px 10px; }
-  :root[data-theme="masses-travels"] .sticky-label { font-size: clamp(11px, 0.72vw, 13.5px); }
-  :root[data-theme="masses-travels"] .sticky-foot { font-size: clamp(10px, 0.66vw, 12.5px); }
-  :root[data-theme="masses-travels"] .photo-caption { font-size: clamp(12px, 0.76vw, 14.5px); }
+  :root[data-theme="masses-travels"] .tear-cal-term { font-size: clamp(11.5px, 0.72vw, 13.5px); }
+  :root[data-theme="masses-travels"] .tear-cal-status { font-size: clamp(11.5px, 0.7vw, 13.5px); padding: 5px 9px; }
+  :root[data-theme="masses-travels"] .sticky-label { font-size: clamp(10.5px, 0.66vw, 12.5px); }
+  :root[data-theme="masses-travels"] .sticky-foot { font-size: clamp(9.5px, 0.62vw, 11.5px); }
+  :root[data-theme="masses-travels"] .photo-caption { font-size: clamp(11.5px, 0.7vw, 13.5px); }
 }
 
 /* 720p / 13 寸笔记本短屏紧凑保护（防止 4 篇文章与 GitHub 顶置横梁及底边标尺文字接触） */

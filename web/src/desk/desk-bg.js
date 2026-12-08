@@ -27,7 +27,7 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
     r: 2.1 + (i % 4) * 0.8,
     rot: Math.random() * Math.PI * 2,
     vrot: (Math.random() - 0.5) * 0.007,
-    kind: i % 7 === 0 ? "dove" : i % 6 === 0 ? "cylinder" : i % 5 === 0 ? "diamond" : i % 4 === 0 ? "glyph" : i % 3 === 0 ? "crosshair" : "box",
+    kind: i % 5 === 0 ? "diamond" : i % 4 === 0 ? "glyph" : i % 3 === 0 ? "crosshair" : "box",
     lightGlyph: LIGHT_GLYPHS[i % LIGHT_GLYPHS.length],
     darkGlyph: DARK_GLYPHS[i % DARK_GLYPHS.length],
     tone: i % 5 === 0 ? 0 : i % 3 === 0 ? 1 : 2,
@@ -155,40 +155,8 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
 
         ctx.save();
         ctx.translate(px, py);
-        if (n.kind === "dove") {
-          // 构成主义折面白鸽微剪影
-          ctx.rotate(-0.32 + Math.sin(t * 0.0018 + n.phase) * 0.14);
-          const s = n.r * 3.1;
-          ctx.beginPath();
-          ctx.moveTo(-s, s * 0.25);
-          ctx.lineTo(-s * 0.12, -s * 0.8);
-          ctx.lineTo(s * 0.28, -s * 0.06);
-          ctx.lineTo(s, -s * 0.22);
-          ctx.lineTo(s * 0.22, s * 0.34);
-          ctx.closePath();
-          ctx.fillStyle = `rgba(255, 255, 255, ${0.84 * pulse})`;
-          ctx.fill();
-          ctx.strokeStyle = `rgba(0, 56, 255, ${0.52 * pulse})`;
-          ctx.lineWidth = 0.9;
-          ctx.stroke();
-        } else if (n.kind === "cylinder") {
-          // 六弹巢左轮微标（慢速自转 + 1 枚猩红实弹）
-          ctx.rotate(n.rot * 0.8);
-          const r = n.r * 2.4;
-          ctx.strokeStyle = `rgba(12, 14, 19, ${0.32 * pulse})`;
-          ctx.lineWidth = 0.85;
-          ctx.beginPath();
-          ctx.arc(0, 0, r, 0, Math.PI * 2);
-          ctx.stroke();
-          for (let k = 0; k < 6; k++) {
-            const ang = (k * Math.PI) / 3;
-            ctx.beginPath();
-            ctx.arc(Math.cos(ang) * r * 0.54, Math.sin(ang) * r * 0.54, r * 0.17, 0, Math.PI * 2);
-            ctx.fillStyle = k === 0 ? `rgba(224, 18, 63, ${0.68 * pulse})` : `rgba(0, 56, 255, ${0.42 * pulse})`;
-            ctx.fill();
-          }
-        } else if (n.kind === "diamond") {
-          // 视频 1 标志性克莱因蓝菱形星点
+        if (n.kind === "diamond") {
+          // 标志性克莱因蓝菱形星点
           const s = n.r * 2.1;
           ctx.beginPath();
           ctx.moveTo(0, -s);
@@ -334,37 +302,7 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
 
         ctx.save();
         ctx.translate(px, py);
-        if (n.kind === "dove") {
-          ctx.rotate(-0.32 + Math.sin(t * 0.002 + n.phase) * 0.14);
-          const s = n.r * 3.1;
-          ctx.beginPath();
-          ctx.moveTo(-s, s * 0.25);
-          ctx.lineTo(-s * 0.12, -s * 0.8);
-          ctx.lineTo(s * 0.28, -s * 0.06);
-          ctx.lineTo(s, -s * 0.22);
-          ctx.lineTo(s * 0.22, s * 0.34);
-          ctx.closePath();
-          ctx.fillStyle = `rgba(255, 255, 255, ${0.32 * pulse})`;
-          ctx.fill();
-          ctx.strokeStyle = `rgba(27, 92, 255, ${0.68 * pulse})`;
-          ctx.lineWidth = 0.95;
-          ctx.stroke();
-        } else if (n.kind === "cylinder") {
-          ctx.rotate(-n.rot * 0.9);
-          const r = n.r * 2.4;
-          ctx.strokeStyle = `rgba(27, 92, 255, ${0.56 * pulse})`;
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          ctx.arc(0, 0, r, 0, Math.PI * 2);
-          ctx.stroke();
-          for (let k = 0; k < 6; k++) {
-            const ang = (k * Math.PI) / 3;
-            ctx.beginPath();
-            ctx.arc(Math.cos(ang) * r * 0.54, Math.sin(ang) * r * 0.54, r * 0.17, 0, Math.PI * 2);
-            ctx.fillStyle = k === 0 ? `rgba(240, 20, 90, ${0.84 * pulse})` : `rgba(255, 255, 255, ${0.42 * pulse})`;
-            ctx.fill();
-          }
-        } else if (n.kind === "diamond") {
+        if (n.kind === "diamond") {
           const s = Math.round(n.r * 2.5);
           ctx.fillStyle = `rgba(${color}, ${0.42 * pulse})`;
           ctx.fillRect(-s / 2, -s / 2, s, s);

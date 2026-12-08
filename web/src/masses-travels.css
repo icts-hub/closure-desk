@@ -13,7 +13,7 @@
 
 /* ---------- 0. 跨主题隔离与原生第 5 按钮（双版切换）兼容 ---------- */
 :root[data-theme="closure"] .sanctuary-backdrop-svg,
-:root[data-theme="closure"] .sanctuary-motif,
+:root[data-theme="closure"] .sanctuary-hg,
 :root[data-theme="closure"] .desk-construct-spine,
 :root[data-theme="closure"] .mat-coord-tr,
 :root[data-theme="closure"] .mat-coord-br,
@@ -497,40 +497,128 @@ body.is-theme-switching::after {
   transform-origin: 108px 162px;
   animation: mt-wedge-breathe 5.6s ease-in-out infinite;
 }
-/* 书桌背景内嵌构成主义几何原件：白鸽（左上光瀑）× 拉特兰左轮铳线稿（右中空隙） */
-:root[data-theme="masses-travels"] .sanctuary-motif {
+/* 鹰角网络官方《众生行记》客户端美术原件（严格锁定无卡片留白区，按明暗双态无缝切换） */
+:root[data-theme="masses-travels"] .sanctuary-hg {
   position: absolute;
   display: block;
   pointer-events: none;
-  color: #0c0e13;
-  height: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: opacity 280ms var(--ease-out);
 }
-:root[data-theme="masses-travels"][data-mode="dark"] .sanctuary-motif {
-  color: #ffffff;
+/* 左侧宽屏留白：鹰角手绘群鸽 + 官方 -333↵/ 蓝色测绘印章（仅 >=1760px 显示，绝不触碰社媒侧栏） */
+:root[data-theme="masses-travels"] .sanctuary-hg.is-dove-left {
+  display: none;
+  left: clamp(10px, 1.4vw, 38px);
+  top: 39%;
+  width: clamp(92px, 5.6vw, 134px);
+  aspect-ratio: 152 / 239;
+  background-image: url("./assets/masses-travels/hg-dove-left.webp");
+  opacity: 0.78;
+  animation: mt-motif-glide 10s ease-in-out infinite;
 }
-:root[data-theme="masses-travels"] .sanctuary-motif.is-dove {
-  top: 43%;
-  left: clamp(6px, 0.9vw, 22px);
-  width: clamp(156px, 11vw, 218px);
-  opacity: 0.62;
-  animation: mt-motif-glide 9.5s ease-in-out infinite;
+:root[data-theme="masses-travels"][data-mode="dark"] .sanctuary-hg.is-dove-left {
+  opacity: 0.64;
+  filter: brightness(1.16) contrast(1.06);
 }
-:root[data-theme="masses-travels"][data-mode="dark"] .sanctuary-motif.is-dove {
-  opacity: 0.56;
+:root[data-theme="masses-travels"] .sanctuary-hg.is-tag-left {
+  display: none;
+  left: clamp(18px, 1.9vw, 48px);
+  top: 67%;
+  width: 54px;
+  height: 18px;
+  background-image: url("./assets/masses-travels/hg-tag-333.webp");
+  opacity: 0.84;
 }
-:root[data-theme="masses-travels"] .sanctuary-motif.is-gun {
-  right: clamp(18px, 6.2vw, 198px);
+/* 右侧宽屏留白：鹰角手绘群鸽与 -1002 / -248 / -7 测绘编号（仅 >=1760px 显示，绝不触碰日历） */
+:root[data-theme="masses-travels"] .sanctuary-hg.is-dove-right {
+  display: none;
+  right: clamp(10px, 1.3vw, 34px);
+  top: 25%;
+  width: clamp(104px, 6.2vw, 148px);
+  aspect-ratio: 173 / 222;
+  background-image: url("./assets/masses-travels/hg-dove-telemetry.webp");
+  opacity: 0.78;
+  animation: mt-motif-glide 11.5s ease-in-out 1.4s infinite;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .sanctuary-hg.is-dove-right {
+  opacity: 0.66;
+  filter: brightness(1.18) contrast(1.08);
+}
+@media (min-width: 2260px) {
+  :root[data-theme="masses-travels"] .sanctuary-hg.is-dove-left,
+  :root[data-theme="masses-travels"] .sanctuary-hg.is-tag-left,
+  :root[data-theme="masses-travels"] .sanctuary-hg.is-dove-right {
+    display: block;
+  }
+}
+
+/* 右下「NOW 近况」与新约能天使之间的开放留白视窗（纯平构图：蓝色光环浮标 × 手绘白鸽 × 淡影 ASCII 字符云 / Dark EX 像素与极细轨道弧，彻底零蚀刻章） */
+:root[data-theme="masses-travels"] .sanctuary-hg.is-pocket-halos {
+  right: clamp(24px, 5.4vw, 152px);
+  top: 59.5%;
+  width: clamp(142px, 9vw, 214px);
+  aspect-ratio: 306 / 78;
+  background-image: url("./assets/masses-travels/hg-halos-dec.webp");
+  opacity: 0.74;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .sanctuary-hg.is-pocket-halos {
+  aspect-ratio: 258 / 167;
+  width: clamp(128px, 8.2vw, 190px);
+  top: 56%;
+  background-image: url("./assets/masses-travels/hg-glow-bars.webp");
+  opacity: 0.22;
+}
+:root[data-theme="masses-travels"] .sanctuary-hg.is-pocket-main {
+  right: clamp(78px, 8.6vw, 224px);
+  top: 66%;
+  width: clamp(122px, 7.6vw, 180px);
+  aspect-ratio: 262 / 282;
+  background-image: url("./assets/masses-travels/hg-dove-right.webp");
+  opacity: 0.84;
+  animation: mt-motif-glide 10.5s ease-in-out 0.8s infinite;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .sanctuary-hg.is-pocket-main {
+  right: clamp(108px, 10vw, 258px);
   top: 63%;
-  width: clamp(184px, 13vw, 276px);
-  opacity: 0.52;
-  transform: translate3d(0, -50%, 0);
+  width: clamp(118px, 7.4vw, 170px);
+  aspect-ratio: 262 / 282;
+  background-image: url("./assets/masses-travels/hg-dove-right.webp");
+  opacity: 0.76;
+  filter: brightness(1.18) contrast(1.06);
 }
-:root[data-theme="masses-travels"][data-mode="dark"] .sanctuary-motif.is-gun {
-  opacity: 0.54;
+:root[data-theme="masses-travels"] .sanctuary-hg.is-pocket-ascii {
+  right: clamp(16px, 3.2vw, 92px);
+  top: 62%;
+  width: clamp(126px, 7.8vw, 176px);
+  aspect-ratio: 243 / 245;
+  background-image: url("./assets/masses-travels/hg-ascii-field.webp");
+  opacity: 0.48;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .sanctuary-hg.is-pocket-ascii {
+  right: clamp(22px, 4.2vw, 118px);
+  top: 54%;
+  width: clamp(84px, 5.2vw, 122px);
+  aspect-ratio: 205 / 400;
+  background-image: url("./assets/masses-travels/hg-ex-mosaic.webp");
+  opacity: 0.62;
+}
+@media (max-width: 1180px), (max-height: 760px) {
+  :root[data-theme="masses-travels"] .sanctuary-hg.is-pocket-halos,
+  :root[data-theme="masses-travels"] .sanctuary-hg.is-pocket-main,
+  :root[data-theme="masses-travels"] .sanctuary-hg.is-pocket-ascii {
+    opacity: 0.46;
+    transform: scale(0.84);
+    transform-origin: right center;
+  }
+}
+@media (max-width: 980px) {
+  :root[data-theme="masses-travels"] .sanctuary-hg { display: none !important; }
 }
 @keyframes mt-motif-glide {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(8px, -6px, 0); }
+  50% { transform: translate3d(6px, -7px, 0); }
 }
 @keyframes mt-wedge-breathe {
   0%, 100% { transform: scale(1); opacity: 0.94; }
@@ -785,6 +873,23 @@ body.is-theme-switching::after {
   background: transparent !important;
   position: relative;
 }
+/* 停驻在文章账单标题横梁上的鹰角手绘单鸽（破框停驻，与「全部 4 篇」按钮形成呼吸对位） */
+:root[data-theme="masses-travels"] .notes-head::before {
+  content: "";
+  position: absolute;
+  right: 98px;
+  top: -18px;
+  width: 68px;
+  height: 52px;
+  background: url("./assets/masses-travels/hg-dove-solo.webp") center/contain no-repeat;
+  pointer-events: none;
+  opacity: 0.88;
+  z-index: 2;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .notes-head::before {
+  opacity: 0.78;
+  filter: brightness(1.18) contrast(1.06);
+}
 :root[data-theme="masses-travels"] .notes-head::after {
   content: "";
   position: absolute;
@@ -891,13 +996,54 @@ body.is-theme-switching::after {
   border-left-color: rgba(255, 255, 255, 0.42);
   background: rgba(14, 18, 30, 0.58);
 }
-:root[data-theme="masses-travels"] .notes-item::before { display: none !important; }
+/* 直接复刻鹰角 act42side 任务条目卡片底纹：维特鲁威圆方测绘图纸 + 网格圆点直融卡片肌理，最新篇升级天青 ASCII 箭头云纹 */
+:root[data-theme="masses-travels"] .notes-item > * {
+  position: relative;
+  z-index: 1;
+}
+:root[data-theme="masses-travels"] .notes-item::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  pointer-events: none;
+  z-index: 0;
+  background-color: transparent !important;
+  background-image: url("./assets/masses-travels/hg-card-plate.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-size: auto 100% !important;
+  opacity: 0.56;
+  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out);
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .notes-item::before {
+  filter: invert(1) hue-rotate(180deg) brightness(1.15);
+  opacity: 0.2;
+}
+:root[data-theme="masses-travels"] .notes-item.is-latest::before,
+:root[data-theme="masses-travels"] .notes-item:hover::before {
+  background-image: url("./assets/masses-travels/hg-card-azure.webp") !important;
+  opacity: 0.42;
+}
+:root[data-theme="masses-travels"] .notes-item:hover::before {
+  opacity: 0.54;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .notes-item.is-latest::before,
+:root[data-theme="masses-travels"][data-mode="dark"] .notes-item:hover::before {
+  background-image: url("./assets/masses-travels/hg-card-azure.webp") !important;
+  filter: saturate(1.25) brightness(0.95);
+  opacity: 0.28;
+}
 /* 悬停瞬间高速掠过的斜切光学扫光（纯 GPU transform，零模糊） */
 :root[data-theme="masses-travels"] .notes-item::after {
   content: "";
   position: absolute;
   inset: -4px auto -4px 0;
   width: 38%;
+  z-index: 2;
   pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(0, 56, 255, 0.14) 50%, rgba(255, 255, 255, 0.72) 64%, transparent);
   transform: translate3d(-145%, 0, 0) skewX(-24deg);
@@ -1051,7 +1197,7 @@ body.is-theme-switching::after {
 }
 :root[data-theme="masses-travels"] .notes-foot {
   margin-top: auto !important;
-  background: transparent !important;
+  background: url("./assets/masses-travels/hg-tag-333.webp") 54% center / 44px auto no-repeat !important;
   border-top: 1px solid rgba(14, 17, 22, 0.22) !important;
   border-radius: 0 !important;
   padding: 7px 2px 0 !important;
@@ -1274,6 +1420,26 @@ body.is-theme-switching::after {
   border-bottom: 4px solid #0c0e13 !important;
   position: relative;
 }
+/* GitHub 热力图标题栏中段空域直接融入鹰角光环测绘 / Dark EX 竖条扫描矩阵 */
+:root[data-theme="masses-travels"] .gh-head::before {
+  content: "";
+  position: absolute;
+  right: 88px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 112px;
+  height: 28px;
+  background: url("./assets/masses-travels/hg-halos-dec.webp") center/contain no-repeat;
+  pointer-events: none;
+  opacity: 0.62;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .gh-head::before {
+  width: 108px;
+  height: 26px;
+  background-image: url("./assets/masses-travels/hg-glow-bars.webp");
+  background-size: cover;
+  opacity: 0.34;
+}
 :root[data-theme="masses-travels"] .gh-head::after {
   content: "";
   position: absolute;
@@ -1353,12 +1519,42 @@ body.is-theme-switching::after {
    8. 板块 4：相片叠 → 升格为中右上「绝对无遮挡 · 官方原画 CAD 观测取景窗」
    ========================================================================== */
 :root[data-theme="masses-travels"] .photo-stack {
+  position: relative;
   height: 100% !important;
   min-height: 224px !important;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 4px 6px 10px 4px;
+  overflow: visible !important;
+}
+/* 破框停驻在相片叠左上角的鹰角手绘单鸽 + 右上蓝标坐标微戳（2.5D 物理咬合相框，不旋转画作零模糊） */
+:root[data-theme="masses-travels"] .photo-stack::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: -18px;
+  width: 72px;
+  height: 56px;
+  background: url("./assets/masses-travels/hg-dove-solo.webp") center/contain no-repeat;
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0.94;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .photo-stack::before {
+  filter: brightness(1.18) contrast(1.06);
+}
+:root[data-theme="masses-travels"] .photo-stack::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  right: 22px;
+  width: 74px;
+  height: 14px;
+  background: url("./assets/masses-travels/hg-tag-hash.webp") center/contain no-repeat;
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0.92;
 }
 :root[data-theme="masses-travels"] .photo-deck {
   width: 100% !important;
@@ -1527,6 +1723,7 @@ body.is-theme-switching::after {
    9. 板块 5：今日日历 → 无外框「维特鲁威双环天文钟盘」（最右上独立圆形仪器）
    ========================================================================== */
 :root[data-theme="masses-travels"] .tear-calendar {
+  position: relative;
   background: transparent !important;
   border: none !important;
   border-radius: 0 !important;
@@ -1541,6 +1738,37 @@ body.is-theme-switching::after {
   align-items: center;
   gap: clamp(5px, 1dvh, 12px);
   overflow: visible !important;
+}
+/* 鹰角官方拉特兰翼环徽印直接作为天文钟盘背后的圣堂双翼展开 */
+:root[data-theme="masses-travels"] .tear-calendar::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: clamp(192px, 15.2vw, 272px);
+  height: clamp(192px, 15.2vw, 272px);
+  transform: translateX(-50%);
+  background: url("./assets/masses-travels/hg-logo-laterano.webp") center/contain no-repeat;
+  filter: brightness(0);
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 280ms var(--ease-out), transform 360ms var(--ease-out);
+}
+:root[data-theme="masses-travels"] .tear-calendar:hover::before {
+  opacity: 0.16;
+  transform: translateX(-50%) scale(1.04);
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .tear-calendar::before {
+  filter: none;
+  opacity: 0.17;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .tear-calendar:hover::before {
+  opacity: 0.25;
+}
+:root[data-theme="masses-travels"] .tear-calendar > * {
+  position: relative;
+  z-index: 1;
 }
 :root[data-theme="masses-travels"] .tear-calendar:hover { transform: translateY(-2px) !important; }
 
@@ -1688,12 +1916,27 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"][data-mode="dark"] .sticky-note::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 216 16' preserveAspectRatio='none'%3E%3Crect x='0' y='7' width='202' height='4' fill='%23ffffff' fill-opacity='0.78'/%3E%3Cpolygon points='0,0 72,0 62,11 0,11' fill='%231b5cff'/%3E%3Cpolygon points='196,1 216,9 196,16' fill='%23f0145a'/%3E%3C/svg%3E") !important;
 }
-:root[data-theme="masses-travels"] .sticky-note::after { display: none !important; }
+:root[data-theme="masses-travels"] .sticky-note::after {
+  content: "" !important;
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 34px !important;
+  margin-top: 5px !important;
+  background: url("./assets/masses-travels/hg-crowd-halos.webp") left bottom / auto 32px no-repeat !important;
+  pointer-events: none;
+  opacity: 0.56;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .sticky-note::after {
+  opacity: 0.44;
+  filter: brightness(0.95) contrast(1.15) drop-shadow(0 0 8px rgba(27, 92, 255, 0.35));
+}
 :root[data-theme="masses-travels"] .sticky-note:hover { transform: none !important; }
 :root[data-theme="masses-travels"] .sticky-head {
   padding-bottom: 6px;
   margin-bottom: 8px;
   border-bottom: 4px solid #0c0e13;
+  background: url("./assets/masses-travels/hg-tag-111.webp") right 46px center / 42px auto no-repeat;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .sticky-head { border-bottom-color: #1b5cff; }
 :root[data-theme="masses-travels"] .sticky-label {
@@ -1831,6 +2074,41 @@ body.is-theme-switching::after {
   padding-left: 10px !important;
   clip-path: none !important;
   transition: transform 220ms cubic-bezier(0.22, 1.2, 0.36, 1), box-shadow 200ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+/* 唱片机卡面直融鹰角轨道弧线 + 维特鲁威图纸 + 蓝色光环浮标（Dark EX 切换竖条频谱扫描矩阵与白弧） */
+:root[data-theme="masses-travels"] .cd-deck-stack > .cd-case.is-deck-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  border-right: none;
+  border-radius: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-color: transparent;
+  background-image:
+    url("./assets/masses-travels/hg-halos-dec.webp"),
+    url("./assets/masses-travels/hg-card-plate.webp"),
+    url("./assets/masses-travels/hg-arc-1.webp");
+  background-repeat: no-repeat;
+  background-position: right 22px bottom 30px, right center, 34px -26px;
+  background-size: 118px auto, auto 100%, 168px auto;
+  opacity: 0.44;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .cd-deck-stack > .cd-case.is-deck-top::before {
+  background-image:
+    url("./assets/masses-travels/hg-glow-bars.webp"),
+    url("./assets/masses-travels/hg-arc-1.webp");
+  background-position: right 10px center, 34px -26px;
+  background-size: 136px auto, 174px auto;
+  opacity: 0.3;
+}
+:root[data-theme="masses-travels"] .cd-deck-stack > .cd-case.is-deck-top > * {
+  position: relative;
+  z-index: 1;
+}
+:root[data-theme="masses-travels"] .cd-deck-stack > .cd-case.is-deck-top > .cd-disc-stage {
+  z-index: 2;
 }
 :root[data-theme="masses-travels"] .cd-deck-stack > .cd-case.is-deck-top:hover {
   transform: translate3d(0, -2px, 0) !important;
@@ -2034,6 +2312,7 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"][data-mode="dark"] .cw-bc-fm { color: #ffffff; }
 
 :root[data-theme="masses-travels"] .desk-terminal.closure-window {
+  position: relative;
   height: 100% !important;
   min-height: 196px !important;
   transform: none !important;
@@ -2045,6 +2324,37 @@ body.is-theme-switching::after {
   border: 3px solid #0c0e13 !important;
   box-shadow: 8px 8px 0 #0038ff !important;
   transition: height 260ms var(--ease-out) 60ms, min-height 260ms var(--ease-out) 60ms, border-color 180ms var(--ease-out);
+}
+/* 终端窗体内右下留白直融鹰角官方 ASCII 矩阵云（Dark EX 自动切换 EX 像素侧影 + 扫描栏，绝不影响休眠高度测试） */
+:root[data-theme="masses-travels"] .desk-terminal.closure-window::before {
+  content: "";
+  position: absolute;
+  inset: 54px 0 0 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    url("./assets/masses-travels/hg-ascii-field.webp"),
+    url("./assets/masses-travels/hg-tag-333.webp");
+  background-repeat: no-repeat;
+  background-position: right 14px bottom 10px, right 16px top 10px;
+  background-size: 136px auto, 44px auto;
+  opacity: 0.34;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .desk-terminal.closure-window::before {
+  background-image:
+    url("./assets/masses-travels/hg-ex-mosaic.webp"),
+    url("./assets/masses-travels/hg-glow-bars.webp");
+  background-position: right 18px bottom 10px, right 104px top 12px;
+  background-size: 68px auto, 118px auto;
+  opacity: 0.28;
+}
+:root[data-theme="masses-travels"] .desk-terminal.closure-window.is-sleeping::before {
+  opacity: 0;
+}
+:root[data-theme="masses-travels"] .desk-terminal.closure-window .term-body {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .desk-terminal.closure-window {
   background-color: #0b0d14 !important;
@@ -2337,7 +2647,7 @@ body.is-theme-switching::after {
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.034) 0 1px, transparent 1px 40px),
     var(--reading-bg) !important;
 }
-/* 阅览室背景角落：右上折面白鸽 + 右下六弹巢左轮构成线稿（不遮挡正文阅读区） */
+/* 阅览室背景留白区：遵循鹰角平面呼吸语法——右上飞鸽 + 蓝色光环浮标 + 轻盈 ASCII 字符云 + 左侧归档空域单鸽与极细字符（零蚀刻章） */
 :root[data-theme="masses-travels"] .reading-room::before {
   content: "";
   position: fixed;
@@ -2345,20 +2655,28 @@ body.is-theme-switching::after {
   pointer-events: none;
   z-index: 0;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='none'%3E%3Ccircle cx='164' cy='132' r='88' stroke='%230c0e13' stroke-opacity='0.14' stroke-dasharray='7 6'/%3E%3Cline x1='16' y1='212' x2='304' y2='48' stroke='%230038ff' stroke-opacity='0.28' stroke-dasharray='5 5'/%3E%3Cpolygon points='136,120 84,38 164,74 184,108' fill='%230038ff' fill-opacity='0.12' stroke='%230c0e13' stroke-opacity='0.26'/%3E%3Cpolygon points='112,154 176,110 232,92 204,138 144,164' fill='%23ffffff' fill-opacity='0.6' stroke='%230c0e13' stroke-opacity='0.34' stroke-width='1.5'/%3E%3Cpolygon points='172,146 222,116 198,142' fill='%23e0123f' fill-opacity='0.64'/%3E%3Cpolygon points='234,90 262,82 232,102' fill='%23e0123f' fill-opacity='0.78'/%3E%3Cellipse cx='226' cy='70' rx='20' ry='6' transform='rotate(-14 226 70)' stroke='%230038ff' stroke-opacity='0.68' stroke-width='1.6'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260' fill='none'%3E%3Ccircle cx='130' cy='130' r='92' stroke='%230c0e13' stroke-opacity='0.18' stroke-width='2'/%3E%3Ccircle cx='130' cy='130' r='78' stroke='%230038ff' stroke-opacity='0.28' stroke-dasharray='8 6'/%3E%3Ccircle cx='130' cy='78' r='16' fill='%23e0123f' fill-opacity='0.18' stroke='%23e0123f' stroke-opacity='0.65' stroke-width='1.6'/%3E%3Ccircle cx='175' cy='104' r='16' stroke='%230c0e13' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='175' cy='156' r='16' stroke='%230038ff' stroke-opacity='0.34' stroke-width='1.4'/%3E%3Ccircle cx='130' cy='182' r='16' stroke='%230c0e13' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='85' cy='156' r='16' stroke='%230038ff' stroke-opacity='0.34' stroke-width='1.4'/%3E%3Ccircle cx='85' cy='104' r='16' stroke='%230c0e13' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='130' cy='130' r='12' stroke='%230c0e13' stroke-opacity='0.28' stroke-width='1.5'/%3E%3C/svg%3E");
+    url("./assets/masses-travels/hg-dove-right.webp"),
+    url("./assets/masses-travels/hg-halos-dec.webp"),
+    url("./assets/masses-travels/hg-ascii-field.webp"),
+    url("./assets/masses-travels/hg-dove-solo.webp"),
+    url("./assets/masses-travels/hg-tag-hash.webp");
   background-repeat: no-repeat;
-  background-position: right 28px top 24px, right 24px bottom 34px;
-  background-size: clamp(220px, 18vw, 320px) auto, clamp(190px, 15vw, 270px) auto;
-  opacity: 0.72;
+  background-position: right 38px top 34px, right 46px top 276px, right 42px top 382px, left 348px bottom 74px, right 58px top 354px;
+  background-size: clamp(160px, 11.5vw, 224px) auto, clamp(150px, 11vw, 214px) auto, clamp(158px, 10.5vw, 212px) auto, clamp(86px, 5.5vw, 114px) auto, 74px auto;
+  opacity: 0.78;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .reading-room::before {
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='none'%3E%3Ccircle cx='164' cy='132' r='88' stroke='%23ffffff' stroke-opacity='0.14' stroke-dasharray='7 6'/%3E%3Cline x1='16' y1='212' x2='304' y2='48' stroke='%231b5cff' stroke-opacity='0.44' stroke-dasharray='5 5'/%3E%3Cpolygon points='136,120 84,38 164,74 184,108' fill='%231b5cff' fill-opacity='0.18' stroke='%23ffffff' stroke-opacity='0.28'/%3E%3Cpolygon points='112,154 176,110 232,92 204,138 144,164' fill='%230e1322' fill-opacity='0.78' stroke='%23ffffff' stroke-opacity='0.36' stroke-width='1.5'/%3E%3Cpolygon points='172,146 222,116 198,142' fill='%23f0145a' fill-opacity='0.76'/%3E%3Cpolygon points='234,90 262,82 232,102' fill='%23f0145a' fill-opacity='0.88'/%3E%3Cellipse cx='226' cy='70' rx='20' ry='6' transform='rotate(-14 226 70)' stroke='%231b5cff' stroke-opacity='0.88' stroke-width='1.6'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260' fill='none'%3E%3Ccircle cx='130' cy='130' r='92' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='2'/%3E%3Ccircle cx='130' cy='130' r='78' stroke='%231b5cff' stroke-opacity='0.48' stroke-dasharray='8 6'/%3E%3Ccircle cx='130' cy='78' r='16' fill='%23f0145a' fill-opacity='0.22' stroke='%23f0145a' stroke-opacity='0.82' stroke-width='1.6'/%3E%3Ccircle cx='175' cy='104' r='16' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='175' cy='156' r='16' stroke='%231b5cff' stroke-opacity='0.52' stroke-width='1.4'/%3E%3Ccircle cx='130' cy='182' r='16' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='85' cy='156' r='16' stroke='%231b5cff' stroke-opacity='0.52' stroke-width='1.4'/%3E%3Ccircle cx='85' cy='104' r='16' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='130' cy='130' r='12' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='1.5'/%3E%3C/svg%3E");
-  opacity: 0.78;
+    url("./assets/masses-travels/hg-dove-right.webp"),
+    url("./assets/masses-travels/hg-glow-bars.webp"),
+    url("./assets/masses-travels/hg-ex-mosaic.webp"),
+    url("./assets/masses-travels/hg-ascii-field.webp"),
+    url("./assets/masses-travels/hg-tag-111.webp");
+  background-position: right 38px top 30px, left 328px top 48px, right 58px top 296px, left 334px bottom 54px, left 344px top 230px;
+  background-size: clamp(160px, 11.5vw, 224px) auto, clamp(150px, 11vw, 210px) auto, clamp(108px, 7.6vw, 152px) auto, clamp(154px, 10vw, 204px) auto, 52px auto;
+  opacity: 0.66;
 }
-/* 项目页背景角落：右上拉特兰左轮铳 CAD 蓝图 + 左下折面白鸽构成暗纹 */
+/* 项目页背景开放留白区：右侧空域置鹰角群鸽测绘 + 轻盈 ASCII 字符云 + 蓝色光环浮标（彻底避开右上筛选栏与卡片），底栏下方平铺贴地众生光环剪影地平线（零蚀刻章） */
 :root[data-theme="masses-travels"] .projects-surface::before {
   content: "";
   position: fixed;
@@ -2366,18 +2684,32 @@ body.is-theme-switching::after {
   pointer-events: none;
   z-index: 0;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 220' fill='none'%3E%3Cline x1='10' y1='68' x2='408' y2='68' stroke='%230038ff' stroke-opacity='0.34' stroke-dasharray='6 5'/%3E%3Cpolygon points='8,68 32,61 32,75' fill='%23e0123f' fill-opacity='0.78'/%3E%3Crect x='48' y='46' width='148' height='6' fill='%230038ff' fill-opacity='0.64'/%3E%3Cpolygon points='44,52 196,52 196,86 54,86 44,76' fill='%23ffffff' fill-opacity='0.58' stroke='%230c0e13' stroke-opacity='0.36' stroke-width='1.6'/%3E%3Cpolygon points='196,50 304,50 308,74 294,118 196,118' fill='%23ffffff' fill-opacity='0.62' stroke='%230c0e13' stroke-opacity='0.4' stroke-width='1.6'/%3E%3Crect x='204' y='58' width='64' height='50' fill='%230038ff' fill-opacity='0.14' stroke='%230c0e13' stroke-opacity='0.38' stroke-width='1.4'/%3E%3Cpolygon points='302,52 326,40 330,48 314,64 304,68' fill='%23e0123f' fill-opacity='0.8'/%3E%3Cpolygon points='222,118 290,118 282,152 236,152' fill='none' stroke='%230c0e13' stroke-opacity='0.38' stroke-width='1.6'/%3E%3Cpolygon points='294,94 326,90 378,184 336,196 286,126' fill='%230c0e13' fill-opacity='0.28' stroke='%230c0e13' stroke-opacity='0.42' stroke-width='1.6'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='none'%3E%3Ccircle cx='164' cy='132' r='88' stroke='%230c0e13' stroke-opacity='0.14' stroke-dasharray='7 6'/%3E%3Cpolygon points='136,120 84,38 164,74 184,108' fill='%230038ff' fill-opacity='0.14' stroke='%230c0e13' stroke-opacity='0.26'/%3E%3Cpolygon points='112,154 176,110 232,92 204,138 144,164' fill='%23ffffff' fill-opacity='0.6' stroke='%230c0e13' stroke-opacity='0.34' stroke-width='1.5'/%3E%3Cpolygon points='172,146 222,116 198,142' fill='%23e0123f' fill-opacity='0.64'/%3E%3Cellipse cx='226' cy='70' rx='20' ry='6' transform='rotate(-14 226 70)' stroke='%230038ff' stroke-opacity='0.68' stroke-width='1.6'/%3E%3C/svg%3E");
+    url("./assets/masses-travels/hg-dove-telemetry.webp"),
+    url("./assets/masses-travels/hg-ascii-field.webp"),
+    url("./assets/masses-travels/hg-halos-dec.webp"),
+    url("./assets/masses-travels/hg-crowd-halos.webp"),
+    url("./assets/masses-travels/hg-tag-333.webp");
   background-repeat: no-repeat;
-  background-position: right 28px top 24px, left 28px bottom 24px;
-  background-size: clamp(260px, 22vw, 390px) auto, clamp(210px, 17vw, 300px) auto;
-  opacity: 0.72;
+  background-position: right clamp(48px, 5vw, 126px) top 142px, right clamp(42px, 4.6vw, 118px) top 368px, right clamp(46px, 5vw, 120px) top 556px, left 52px bottom 12px, left 52px bottom 118px;
+  background-size: clamp(134px, 9.2vw, 178px) auto, clamp(158px, 10.6vw, 216px) auto, clamp(156px, 10.8vw, 216px) auto, clamp(280px, 23vw, 410px) auto, 54px auto;
+  opacity: 0.78;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .projects-surface::before {
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 220' fill='none'%3E%3Cline x1='10' y1='68' x2='408' y2='68' stroke='%231b5cff' stroke-opacity='0.48' stroke-dasharray='6 5'/%3E%3Cpolygon points='8,68 32,61 32,75' fill='%23f0145a' fill-opacity='0.85'/%3E%3Crect x='48' y='46' width='148' height='6' fill='%231b5cff' fill-opacity='0.78'/%3E%3Cpolygon points='44,52 196,52 196,86 54,86 44,76' fill='%230e1322' fill-opacity='0.72' stroke='%23ffffff' stroke-opacity='0.34' stroke-width='1.6'/%3E%3Cpolygon points='196,50 304,50 308,74 294,118 196,118' fill='%230e1322' fill-opacity='0.76' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1.6'/%3E%3Crect x='204' y='58' width='64' height='50' fill='%231b5cff' fill-opacity='0.22' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1.4'/%3E%3Cpolygon points='302,52 326,40 330,48 314,64 304,68' fill='%23f0145a' fill-opacity='0.88'/%3E%3Cpolygon points='222,118 290,118 282,152 236,152' fill='none' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1.6'/%3E%3Cpolygon points='294,94 326,90 378,184 336,196 286,126' fill='%231b5cff' fill-opacity='0.26' stroke='%23ffffff' stroke-opacity='0.42' stroke-width='1.6'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='none'%3E%3Ccircle cx='164' cy='132' r='88' stroke='%23ffffff' stroke-opacity='0.14' stroke-dasharray='7 6'/%3E%3Cpolygon points='136,120 84,38 164,74 184,108' fill='%231b5cff' fill-opacity='0.2' stroke='%23ffffff' stroke-opacity='0.28'/%3E%3Cpolygon points='112,154 176,110 232,92 204,138 144,164' fill='%230e1322' fill-opacity='0.78' stroke='%23ffffff' stroke-opacity='0.36' stroke-width='1.5'/%3E%3Cpolygon points='172,146 222,116 198,142' fill='%23f0145a' fill-opacity='0.78'/%3E%3Cellipse cx='226' cy='70' rx='20' ry='6' transform='rotate(-14 226 70)' stroke='%231b5cff' stroke-opacity='0.88' stroke-width='1.6'/%3E%3C/svg%3E");
-  opacity: 0.78;
+    url("./assets/masses-travels/hg-dove-telemetry.webp"),
+    url("./assets/masses-travels/hg-ex-mosaic.webp"),
+    url("./assets/masses-travels/hg-glow-bars.webp"),
+    url("./assets/masses-travels/hg-crowd-halos.webp"),
+    url("./assets/masses-travels/hg-tag-111.webp");
+  background-position: right clamp(148px, 12vw, 240px) top 154px, right clamp(38px, 4.2vw, 102px) top 176px, right clamp(154px, 12.6vw, 256px) top 404px, left 52px bottom 12px, left 52px bottom 118px;
+  background-size: clamp(128px, 8.8vw, 170px) auto, clamp(114px, 8vw, 156px) auto, clamp(146px, 9.6vw, 198px) auto, clamp(280px, 23vw, 410px) auto, 52px auto;
+  opacity: 0.66;
+}
+@media (max-width: 1320px) {
+  :root[data-theme="masses-travels"] .reading-room::before,
+  :root[data-theme="masses-travels"] .projects-surface::before {
+    opacity: 0.34;
+  }
 }
 :root[data-theme="masses-travels"] .reading-room > *,
 :root[data-theme="masses-travels"] .projects-surface > :not(.desk-canvas):not(.desk-mat-marks) {
@@ -2447,6 +2779,8 @@ body.is-theme-switching::after {
   border-radius: 0 !important;
 }
 :root[data-theme="masses-travels"] .archive-entry[aria-current="page"] {
+  position: relative;
+  overflow: hidden;
   background-color: #ffffff !important;
   background-image: var(--cad-handles-blue) !important;
   background-size: 5px 5px !important;
@@ -2456,16 +2790,64 @@ body.is-theme-switching::after {
   border-left: 5px solid #0038ff !important;
   box-shadow: 4px 4px 0 #0e1116 !important;
 }
+:root[data-theme="masses-travels"] .archive-entry[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: url("./assets/masses-travels/hg-card-azure.webp") right center / auto 100% no-repeat;
+  opacity: 0.3;
+}
+:root[data-theme="masses-travels"] .archive-entry[aria-current="page"] > * {
+  position: relative;
+  z-index: 1;
+}
 :root[data-theme="masses-travels"][data-mode="dark"] .archive-entry[aria-current="page"] {
   background-color: rgba(13, 21, 46, 0.94) !important;
   border-color: #1b5cff !important;
   border-left-color: #f0145a !important;
   box-shadow: 4px 4px 0 #1b5cff !important;
 }
+:root[data-theme="masses-travels"][data-mode="dark"] .archive-entry[aria-current="page"]::before {
+  background: url("./assets/masses-travels/hg-glow-bars.webp") right 6px center / 96px auto no-repeat;
+  opacity: 0.16;
+}
 :root[data-theme="masses-travels"] .post {
+  position: relative;
   border: 3px solid #0c0e13 !important;
   background-color: #ffffff !important;
   box-shadow: 10px 10px 0 #0c0e13, 16px 16px 0 #0038ff !important;
+}
+/* 阅览室文章手稿抬头直融鹰角维特鲁威图纸 + 拉特兰翼环淡印（与正文阅读零干扰） */
+:root[data-theme="masses-travels"] .post::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 164px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    url("./assets/masses-travels/hg-card-plate.webp"),
+    url("./assets/masses-travels/hg-halos-dec.webp");
+  background-repeat: no-repeat;
+  background-position: right top 8px, right 28px top 108px;
+  background-size: auto 108px, 142px auto;
+  opacity: 0.42;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .post::before {
+  background-image:
+    url("./assets/masses-travels/hg-glow-bars.webp"),
+    url("./assets/masses-travels/hg-logo-laterano.webp");
+  background-position: right 22px top 14px, right 28px top 16px;
+  background-size: 168px auto, 128px auto;
+  opacity: 0.14;
+}
+:root[data-theme="masses-travels"] .post > * {
+  position: relative;
+  z-index: 1;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .post {
   border-color: rgba(255, 255, 255, 0.36) !important;
@@ -2510,9 +2892,66 @@ body.is-theme-switching::after {
 
 :root[data-theme="masses-travels"] .project-card.shop-card,
 :root[data-theme="masses-travels"] .tl-card {
+  position: relative;
   background: var(--glass-bg-strong) !important;
   border: 1.5px solid #0e1116 !important;
   box-shadow: 6px 6px 0 #0e1116 !important;
+}
+/* 项目展卡信息区与履历时间轴卡面直融鹰角维特鲁威图纸 & 天青云纹 */
+:root[data-theme="masses-travels"] .project-card.shop-card .shop-card-body {
+  position: relative;
+}
+:root[data-theme="masses-travels"] .project-card.shop-card .shop-card-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: url("./assets/masses-travels/hg-card-plate.webp") right bottom / auto 86px no-repeat;
+  opacity: 0.44;
+}
+:root[data-theme="masses-travels"] .project-card.shop-card:first-child .shop-card-body::before {
+  background-image:
+    url("./assets/masses-travels/hg-dove-solo.webp"),
+    url("./assets/masses-travels/hg-card-azure.webp");
+  background-position: right 10px top 6px, right bottom;
+  background-size: 56px auto, auto 88px;
+  opacity: 0.5;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .project-card.shop-card .shop-card-body::before {
+  background-image: url("./assets/masses-travels/hg-glow-bars.webp");
+  background-position: right 8px bottom 10px;
+  background-size: 112px auto;
+  opacity: 0.18;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .project-card.shop-card:first-child .shop-card-body::before {
+  background-image:
+    url("./assets/masses-travels/hg-dove-solo.webp"),
+    url("./assets/masses-travels/hg-card-azure.webp");
+  background-position: right 10px top 6px, right bottom;
+  background-size: 56px auto, auto 88px;
+  opacity: 0.3;
+}
+:root[data-theme="masses-travels"] .project-card.shop-card .shop-card-body > * {
+  position: relative;
+  z-index: 1;
+}
+:root[data-theme="masses-travels"] .tl-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: url("./assets/masses-travels/hg-card-plate.webp") right center / auto 92% no-repeat;
+  opacity: 0.38;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .tl-card::before {
+  filter: invert(1) hue-rotate(180deg);
+  opacity: 0.14;
+}
+:root[data-theme="masses-travels"] .tl-card > * {
+  position: relative;
+  z-index: 1;
 }
 :root[data-theme="masses-travels"][data-mode="dark"] .project-card.shop-card,
 :root[data-theme="masses-travels"][data-mode="dark"] .tl-card {
@@ -2596,14 +3035,14 @@ body.is-theme-switching::after {
 .si-door {
   position: absolute;
   inset: 0;
-  background: linear-gradient(132deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 243, 248, 0.94) 50%, rgba(231, 236, 244, 0.93) 100%);
+  background: linear-gradient(132deg, rgba(252, 253, 255, 0.992) 0%, rgba(242, 245, 250, 0.988) 50%, rgba(235, 239, 246, 0.988) 100%);
   backdrop-filter: blur(44px) saturate(135%);
   -webkit-backdrop-filter: blur(44px) saturate(135%);
   will-change: transform, opacity;
   transition: transform 760ms var(--ease-out), opacity 540ms var(--ease-out);
 }
 :root[data-mode="dark"] .si-door {
-  background: linear-gradient(132deg, rgba(10, 11, 16, 0.96) 0%, rgba(6, 7, 11, 0.95) 55%, rgba(11, 13, 20, 0.95) 100%);
+  background: linear-gradient(132deg, rgba(10, 11, 16, 0.992) 0%, rgba(6, 7, 11, 0.99) 55%, rgba(11, 13, 20, 0.99) 100%);
 }
 .si-door::before {
   content: "";
@@ -2622,7 +3061,7 @@ body.is-theme-switching::after {
 .si-door.is-left { clip-path: polygon(0 0, 56% 0, 44% 100%, 0 100%); box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.95); }
 .si-door.is-right { clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%); box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.95); }
 
-/* 纯构成主义几何舞台（白鸽 × 六弹巢左轮 × 拉特兰铳机械蓝图，彻底替代广告风立绘与 Logo 贴图） */
+/* 鹰角网络官方《众生行记》客户端美术构成舞台（纯官方白鸽/圣堂建筑测绘/徽标/铳与羽翼蚀刻/EX 像素构成，零商业广告感） */
 .si-construct-stage {
   position: absolute;
   inset: 0;
@@ -2631,51 +3070,208 @@ body.is-theme-switching::after {
   overflow: hidden;
   transition: opacity 320ms var(--ease-out), transform 420ms var(--ease-out);
 }
-.si-motif {
+.si-hg {
   position: absolute;
   display: block;
   height: auto;
   pointer-events: none;
+  user-select: none;
   will-change: transform;
   transition: transform 280ms var(--ease-out), opacity 320ms var(--ease-out);
 }
-.si-motif.is-dove {
-  left: clamp(24px, 4.5vw, 96px);
-  top: clamp(72px, 13dvh, 152px);
-  width: clamp(280px, 28vw, 480px);
+.si-hg.is-dark-only { display: none; }
+:root[data-mode="dark"] .si-hg.is-light-only { display: none; }
+:root[data-mode="dark"] .si-hg.is-dark-only { display: block; }
+
+/* 表世界背景建筑测绘底景：柔和融纸，彻底零硬边框 */
+.si-hg.is-zone-left {
+  left: -4vw;
+  top: 50%;
+  width: clamp(460px, 44vw, 760px);
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 42%, transparent 94%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 42%, transparent 94%);
+  transform: translate3d(calc(var(--px, 0px) * -0.4), calc(-50% + var(--py, 0px) * -0.3), 0);
+}
+.si-hg.is-zone-right {
+  right: -5vw;
+  top: 52%;
+  width: clamp(500px, 48vw, 840px);
+  opacity: 0.44;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 44%, transparent 94%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 44%, transparent 94%);
+  transform: translate3d(calc(var(--px, 0px) * 0.4), calc(-50% + var(--py, 0px) * 0.3), 0);
+}
+/* 里世界 Dark EX 底景：已去白边 alpha 抠图的 zone3 构成拼贴 + 竖向扫描栏 + 右侧像素侧影 */
+.si-hg.is-zone-ex {
+  left: 50%;
+  top: 50%;
+  width: clamp(680px, 64vw, 1060px);
+  opacity: 0.52;
+  transform: translate3d(calc(-50% + var(--px, 0px) * -0.35), calc(-50% + var(--py, 0px) * -0.3), 0);
+}
+.si-hg.is-glow-bars {
+  left: clamp(238px, 19.5vw, 374px);
+  top: clamp(78px, 11dvh, 132px);
+  width: clamp(190px, 16.5vw, 286px);
+  opacity: 0.22;
+  transform: translate3d(calc(var(--px, 0px) * -0.5), calc(var(--py, 0px) * -0.4), 0);
+}
+.si-hg.is-ex-mosaic {
+  right: clamp(50px, 5.4vw, 120px);
+  top: 52%;
+  width: clamp(128px, 10.6vw, 192px);
+  opacity: 0.66;
+  transform: translate3d(calc(var(--px, 0px) * 0.7), calc(-50% + var(--py, 0px) * 0.5), 0);
+}
+
+/* 鹰角原版平面统合线：左侧大尺度极细轨道弧 + 底部横向地平弧 + 古典衬线巨型字母 E + 拉特兰翼环淡印 */
+.si-hg.is-arc-left {
+  left: clamp(12px, 2.2vw, 64px);
+  top: 50%;
+  width: clamp(180px, 15vw, 270px);
+  filter: brightness(0);
+  opacity: 0.16;
+  transform: translate3d(calc(var(--px, 0px) * -0.45), calc(-50% + var(--py, 0px) * -0.35), 0);
+}
+:root[data-mode="dark"] .si-hg.is-arc-left {
+  filter: none;
+  opacity: 0.28;
+}
+.si-hg.is-arc-bottom {
+  left: 50%;
+  bottom: clamp(10px, 2dvh, 32px);
+  width: clamp(520px, 50vw, 860px);
+  filter: brightness(0);
+  opacity: 0.14;
+  transform: translate3d(calc(-50% + var(--px, 0px) * 0.3), calc(var(--py, 0px) * 0.25), 0);
+}
+:root[data-mode="dark"] .si-hg.is-arc-bottom {
+  filter: none;
+  opacity: 0.24;
+}
+.si-hg.is-letter-e {
+  left: clamp(238px, 19vw, 356px);
+  top: clamp(296px, 38dvh, 416px);
+  width: clamp(118px, 9.5vw, 172px);
+  filter: brightness(0);
+  opacity: 0.055;
+  transform: translate3d(calc(var(--px, 0px) * -0.4), calc(var(--py, 0px) * 0.3), 0);
+}
+:root[data-mode="dark"] .si-hg.is-letter-e {
+  filter: none;
+  opacity: 0.085;
+}
+
+/* 拉特兰官方翼环徽标水印（浅色纯墨克制透印，暗色冷白圣光透印） */
+.si-hg.is-laterano {
+  right: clamp(52px, 6.5vw, 148px);
+  top: clamp(64px, 9.5dvh, 118px);
+  width: clamp(150px, 13.5vw, 236px);
+  filter: brightness(0);
+  opacity: 0.075;
+  transform: translate3d(calc(var(--px, 0px) * 0.55), calc(var(--py, 0px) * -0.45), 0);
+}
+:root[data-mode="dark"] .si-hg.is-laterano {
+  filter: none;
+  opacity: 0.13;
+}
+
+/* 左上飞鸽群与蓝色坐标测绘 (-1002 / -248 / -7) */
+.si-hg.is-dove-tl {
+  left: clamp(68px, 7.6vw, 162px);
+  top: clamp(104px, 15.5dvh, 182px);
+  width: clamp(150px, 12.6vw, 230px);
   opacity: 0.92;
-  transform: translate3d(calc(var(--px, 0px) * -0.9), calc(var(--py, 0px) * -0.8), 0);
-  animation: si-dove-soar 8.5s ease-in-out infinite;
+  transform: translate3d(calc(var(--px, 0px) * -0.9), calc(var(--py, 0px) * -0.75), 0);
+  animation: si-dove-soar 9s ease-in-out infinite;
 }
-.si-motif.is-cylinder {
-  right: clamp(32px, 6.5vw, 132px);
-  top: clamp(64px, 10dvh, 118px);
-  width: clamp(200px, 17vw, 300px);
-  opacity: 0.88;
-  transform: translate3d(calc(var(--px, 0px) * 0.7), calc(var(--py, 0px) * -0.6), 0);
+:root[data-mode="dark"] .si-hg.is-dove-tl {
+  opacity: 0.84;
+  filter: brightness(1.18) contrast(1.06);
 }
-.si-motif.is-gun {
-  right: clamp(56px, 5.2vw, 128px);
-  bottom: clamp(86px, 12.5dvh, 148px);
-  width: clamp(300px, 29vw, 490px);
+
+/* 右下振翅三鸽群（纯自由飞翔，不堆砌硬框徽章） */
+.si-hg.is-dove-br {
+  right: clamp(62px, 6.8vw, 152px);
+  bottom: clamp(188px, 22.5dvh, 272px);
+  width: clamp(174px, 14.5vw, 258px);
   opacity: 0.92;
-  transform: translate3d(calc(var(--px, 0px) * 1.1), calc(var(--py, 0px) * 0.9), 0);
+  transform: translate3d(calc(var(--px, 0px) * 0.95), calc(var(--py, 0px) * 0.8), 0);
+  animation: si-dove-soar 10.5s ease-in-out 1.6s infinite;
 }
-.si-cyl-spin {
-  transform-origin: 160px 160px;
-  animation: mt-slow-orbit 42s linear infinite;
+:root[data-mode="dark"] .si-hg.is-dove-br {
+  opacity: 0.82;
+  filter: brightness(1.18) contrast(1.08);
 }
-.sanctuary-intro.is-locking .si-cyl-spin {
-  animation-duration: 3s;
+
+/* 右上克莱因蓝光环测绘浮标 (87 ○ 560 ○ 9 ○ 23 ○) */
+.si-hg.is-halos-tr {
+  right: clamp(192px, 15.5vw, 310px);
+  top: clamp(232px, 29dvh, 326px);
+  width: clamp(168px, 14vw, 248px);
+  opacity: 0.84;
+  transform: translate3d(calc(var(--px, 0px) * 0.65), calc(var(--py, 0px) * -0.5), 0);
 }
+:root[data-mode="dark"] .si-hg.is-halos-tr {
+  opacity: 0.74;
+  filter: brightness(1.24);
+}
+
+/* 左下贴地众生光环剪影地平线 + 官方 -333↵/ 标贴 */
+.si-hg.is-crowd-bl {
+  left: clamp(36px, 4.4vw, 94px);
+  bottom: clamp(54px, 7dvh, 88px);
+  width: clamp(280px, 24.5vw, 430px);
+  opacity: 0.84;
+  transform: translate3d(calc(var(--px, 0px) * -0.6), calc(var(--py, 0px) * 0.45), 0);
+}
+:root[data-mode="dark"] .si-hg.is-crowd-bl {
+  opacity: 0.62;
+  filter: brightness(0.95) contrast(1.15) drop-shadow(0 0 12px rgba(27, 92, 255, 0.35));
+}
+.si-hg.is-tag-bl {
+  left: clamp(40px, 4.6vw, 98px);
+  bottom: clamp(158px, 20dvh, 218px);
+  width: 58px;
+  opacity: 0.9;
+}
+.si-hg.is-tag-tr {
+  right: clamp(198px, 16vw, 316px);
+  top: clamp(198px, 25dvh, 282px);
+  width: 82px;
+  opacity: 0.86;
+}
+
+/* 右下轻盈 ASCII 字符云矩阵（取代金属蚀刻章，纯平面排印呼吸感） */
+.si-hg.is-ascii-br {
+  right: clamp(196px, 16vw, 320px);
+  bottom: clamp(58px, 7.6dvh, 98px);
+  width: clamp(148px, 12vw, 214px);
+  opacity: 0.56;
+  transform: translate3d(calc(var(--px, 0px) * 0.5), calc(var(--py, 0px) * 0.45), 0);
+}
+:root[data-mode="dark"] .si-hg.is-ascii-br {
+  opacity: 0.44;
+  filter: brightness(1.3);
+}
+
 @keyframes si-dove-soar {
   0%, 100% { translate: 0 0; }
-  50% { translate: 8px -10px; }
+  50% { translate: 7px -9px; }
 }
-@media (max-width: 980px) {
-  .si-motif.is-dove { width: 220px; left: 10px; top: 64px; opacity: 0.62; }
-  .si-motif.is-cylinder { width: 150px; right: 12px; top: 64px; opacity: 0.56; }
-  .si-motif.is-gun { width: 240px; right: 10px; bottom: 54px; opacity: 0.56; }
+@media (max-width: 1120px) {
+  .si-hg.is-arc-left,
+  .si-hg.is-letter-e,
+  .si-hg.is-ascii-br,
+  .si-hg.is-tag-bl,
+  .si-hg.is-tag-tr { display: none !important; }
+  .si-hg.is-dove-tl { width: 126px; left: 22px; top: 82px; opacity: 0.68; }
+  .si-hg.is-dove-br { width: 144px; right: 20px; bottom: 118px; opacity: 0.68; }
+  .si-hg.is-crowd-bl { width: 220px; left: 16px; bottom: 48px; opacity: 0.56; }
+  .si-hg.is-halos-tr { width: 134px; right: 24px; top: 176px; opacity: 0.62; }
 }
 
 .si-const-frame { position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity 280ms var(--ease-out); }
@@ -2741,9 +3337,56 @@ body.is-theme-switching::after {
 
 .si-glass-emblem {
   position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
-  padding: 40px 50px 30px; border-radius: 0; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(26px) saturate(140%);
+  padding: 40px 50px 30px; border-radius: 0; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(26px) saturate(140%);
   border: 1.5px solid #0038ff; box-shadow: 10px 10px 0 #0e1116, 0 24px 64px rgba(14, 17, 22, 0.16);
   animation: si-card-rise 900ms var(--ease-out) 180ms both;
+}
+/* 序幕中央牌面直融鹰角维特鲁威图纸底纹 + 破框飞鸽 + 淡印拉特兰圣印 */
+.si-glass-emblem::before {
+  content: "";
+  position: absolute;
+  inset: 22px 0 0 0;
+  pointer-events: none;
+  z-index: 0;
+  background: url("./assets/masses-travels/hg-card-plate.webp") right bottom / auto 104px no-repeat;
+  opacity: 0.34;
+}
+:root[data-mode="dark"] .si-glass-emblem::before {
+  background: url("./assets/masses-travels/hg-glow-bars.webp") right 8px bottom 10px / 138px auto no-repeat;
+  opacity: 0.14;
+}
+.si-glass-emblem > *:not(.si-anchor):not(.si-op-bar):not(.si-emblem-dove):not(.si-emblem-crest) {
+  position: relative;
+  z-index: 2;
+}
+.si-emblem-crest {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 176px;
+  height: 176px;
+  transform: translate(-50%, -50%);
+  filter: brightness(0);
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 0;
+}
+:root[data-mode="dark"] .si-emblem-crest {
+  filter: none;
+  opacity: 0.085;
+}
+.si-emblem-dove {
+  position: absolute;
+  top: -38px;
+  right: -32px;
+  width: 72px;
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.94;
+}
+:root[data-mode="dark"] .si-emblem-dove {
+  filter: brightness(1.18) contrast(1.06);
 }
 :root[data-mode="dark"] .si-glass-emblem { background: rgba(10, 12, 19, 0.92); border-color: #1b5cff; box-shadow: 10px 10px 0 #1b5cff, 0 26px 70px rgba(0, 0, 0, 0.78); }
 .si-anchor { position: absolute; width: 8px; height: 8px; background: #0038ff; border: 1px solid #ffffff; pointer-events: none; }
@@ -2821,14 +3464,16 @@ body.is-theme-switching::after {
 
 @media (prefers-reduced-motion: reduce) {
   .si-orbit-outer,
-  .si-cyl-spin,
-  .si-motif.is-dove,
+  .si-hg.is-dove-tl,
+  .si-hg.is-dove-br,
   .si-prompt,
   .si-hud-dot,
   :root[data-theme="masses-travels"] .top-bar::before,
   :root[data-theme="masses-travels"] .sanctuary-corner.is-br .sb-orbit-ring,
   :root[data-theme="masses-travels"] .sanctuary-corner.is-br .sb-wedge-pulse,
-  :root[data-theme="masses-travels"] .sanctuary-motif.is-dove,
+  :root[data-theme="masses-travels"] .sanctuary-hg.is-dove-left,
+  :root[data-theme="masses-travels"] .sanctuary-hg.is-dove-right,
+  :root[data-theme="masses-travels"] .sanctuary-hg.is-pocket-main,
   :root[data-theme="masses-travels"] .desk-construct-spine.is-main::after,
   :root[data-theme="masses-travels"] .dcs-block.is-red-dot,
   :root[data-theme="masses-travels"] .tear-cal-center::before,

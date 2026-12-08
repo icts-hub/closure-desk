@@ -1,4 +1,21 @@
 import { escapeHtml } from "../blog/markup.js";
+import hgZone1East from "../assets/masses-travels/hg-zone1-east.webp";
+import hgZone1Right from "../assets/masses-travels/hg-zone1-right.webp";
+import hgZone3Ex from "../assets/masses-travels/hg-zone3-ex.webp";
+import hgArc2 from "../assets/masses-travels/hg-arc-2.webp";
+import hgArc3 from "../assets/masses-travels/hg-arc-3.webp";
+import hgLetterE from "../assets/masses-travels/hg-letter-e.webp";
+import hgDoveTelemetry from "../assets/masses-travels/hg-dove-telemetry.webp";
+import hgDoveRight from "../assets/masses-travels/hg-dove-right.webp";
+import hgDoveSolo from "../assets/masses-travels/hg-dove-solo.webp";
+import hgCrowdHalos from "../assets/masses-travels/hg-crowd-halos.webp";
+import hgHalosDec from "../assets/masses-travels/hg-halos-dec.webp";
+import hgAsciiField from "../assets/masses-travels/hg-ascii-field.webp";
+import hgGlowBars from "../assets/masses-travels/hg-glow-bars.webp";
+import hgExMosaic from "../assets/masses-travels/hg-ex-mosaic.webp";
+import hgLogoLaterano from "../assets/masses-travels/hg-logo-laterano.webp";
+import hgTag333 from "../assets/masses-travels/hg-tag-333.webp";
+import hgTagHash from "../assets/masses-travels/hg-tag-hash.webp";
 
 const SESSION_KEY = "mt-sanctuary:entered";
 const IGNORED_KEYS = new Set([
@@ -6,166 +23,32 @@ const IGNORED_KEYS = new Set([
   "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12",
 ]);
 
-/** 构成主义几何白鸽 SVG（折面三角羽翼 + 维特鲁威轨迹环 + 拉特兰光环 + 猩红楔切） */
-function buildDoveSvg() {
-  return `<svg class="si-motif is-dove" viewBox="0 0 440 360" fill="none" aria-hidden="true">
-    <!-- 构图辅助圆规环与 28° 飞行轴线 -->
-    <circle cx="216" cy="176" r="134" stroke="var(--ink)" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="10 6"/>
-    <circle cx="216" cy="176" r="96" stroke="var(--mt-primary)" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 5"/>
-    <line x1="26" y1="292" x2="412" y2="74" stroke="var(--mt-primary)" stroke-opacity="0.34" stroke-width="1.1" stroke-dasharray="6 6"/>
-    <line x1="216" y1="24" x2="216" y2="330" stroke="var(--ink)" stroke-opacity="0.1" stroke-width="0.9"/>
+/** 鹰角网络《众生行记》官方原始平面构图层（遵循官方留白排版语言：建筑测绘底景 × 极细弧线 × 巨幅衬线字母 × 手绘飞鸽 × ASCII 矩阵 × 光环剪影，绝不硬贴蚀刻章/立绘/活动 Logo） */
+function buildHypergryphStage() {
+  return `
+    <!-- 表世界（圣白几何）：鹰角官方 act42side_zone1 建筑测绘底景（正片叠底柔和融纸） -->
+    <img class="si-hg is-zone-left is-light-only" src="${hgZone1East}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-zone-right is-light-only" src="${hgZone1Right}" alt="" decoding="async" draggable="false">
+    <!-- 里世界（Dark EX）：鹰角官方 zone3 去白边构成底景 + 竖向扫描矩阵 + EX 像素侧影 -->
+    <img class="si-hg is-zone-ex is-dark-only" src="${hgZone3Ex}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-glow-bars is-dark-only" src="${hgGlowBars}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-ex-mosaic is-dark-only" src="${hgExMosaic}" alt="" decoding="async" draggable="false">
 
-    <!-- 后展折面主翼（深墨底面 + 克莱因蓝前缘 + 4 枚锐切飞羽） -->
-    <polygon points="184,162 114,48 214,98 242,146" fill="var(--ink)" fill-opacity="0.11" stroke="var(--ink)" stroke-opacity="0.45" stroke-width="1.3"/>
-    <polygon points="114,48 156,68 184,162 152,136" fill="var(--mt-primary)" fill-opacity="0.22" stroke="var(--mt-primary)" stroke-width="1.3"/>
-    <polygon points="114,48 76,34 128,84" fill="var(--mt-primary)" fill-opacity="0.82"/>
-    <polygon points="134,82 88,68 144,112" fill="var(--paper)" fill-opacity="0.92" stroke="var(--ink)" stroke-width="1.2"/>
-    <polygon points="148,108 104,102 158,136" fill="var(--paper)" fill-opacity="0.86" stroke="var(--ink)" stroke-width="1.1"/>
-    <polygon points="160,132 124,132 168,154" fill="var(--mt-crimson)" fill-opacity="0.86"/>
+    <!-- 鹰角原版平面统合线：大尺度极细轨道弧线 + 巨幅古典衬线 E + 拉特兰翼环淡印 -->
+    <img class="si-hg is-arc-left" src="${hgArc2}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-arc-bottom" src="${hgArc3}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-letter-e" src="${hgLetterE}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-laterano" src="${hgLogoLaterano}" alt="" decoding="async" draggable="false">
 
-    <!-- 展开几何尾羽 -->
-    <polygon points="154,210 56,246 112,250" fill="var(--paper)" fill-opacity="0.94" stroke="var(--ink)" stroke-width="1.4"/>
-    <polygon points="164,218 76,274 140,256" fill="var(--mt-primary)" fill-opacity="0.26" stroke="var(--mt-primary)" stroke-width="1.2"/>
-    <polygon points="170,224 108,284 156,256" fill="var(--ink)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"/>
-
-    <!-- 鸽身核心菱形构成主体 -->
-    <polygon points="150,208 232,150 304,126 266,184 190,220" fill="var(--paper)" fill-opacity="0.96" stroke="var(--ink)" stroke-width="1.8"/>
-    <polygon points="190,220 266,184 246,162 174,198" fill="var(--ink)" fill-opacity="0.09"/>
-    <!-- 利西茨基猩红楔切胸翼 -->
-    <polygon points="222,196 290,156 262,188" fill="var(--mt-crimson)" fill-opacity="0.9"/>
-
-    <!-- 鸽首、锐喙与悬空拉特兰几何光环 -->
-    <polygon points="282,134 316,118 308,144 276,154" fill="var(--paper)" fill-opacity="0.98" stroke="var(--ink)" stroke-width="1.6"/>
-    <polygon points="314,120 348,112 312,134" fill="var(--mt-crimson)"/>
-    <rect x="299" y="125" width="4.5" height="4.5" transform="rotate(45 301.25 127.25)" fill="var(--ink)"/>
-    <ellipse cx="304" cy="96" rx="28" ry="8" transform="rotate(-14 304 96)" stroke="var(--mt-primary)" stroke-width="2.2"/>
-    <ellipse cx="304" cy="96" rx="20" ry="5" transform="rotate(-14 304 96)" stroke="var(--mt-crimson)" stroke-opacity="0.72" stroke-width="1" stroke-dasharray="4 4"/>
-
-    <!-- 前景折面俯冲长翼 -->
-    <polygon points="204,174 148,108 258,128 236,166" fill="var(--paper)" fill-opacity="0.96" stroke="var(--ink)" stroke-width="1.6"/>
-    <line x1="148" y1="108" x2="236" y2="166" stroke="var(--mt-primary)" stroke-width="1.4"/>
-    <polygon points="148,108 176,112 204,174" fill="var(--mt-primary)" fill-opacity="0.16"/>
-
-    <!-- 滑流剥离的 3 枚几何白羽片 -->
-    <polygon points="94,174 122,162 108,184" fill="var(--paper)" stroke="var(--mt-primary)" stroke-width="1.1"/>
-    <polygon points="58,202 82,194 70,212" fill="var(--mt-primary)" fill-opacity="0.75"/>
-    <polygon points="134,296 158,284 146,304" fill="var(--mt-crimson)" fill-opacity="0.82"/>
-
-    <!-- 建筑测绘标注（与折面翼尖错开，零文字重叠） -->
-    <g font-family="var(--font-mono)" font-size="9" font-weight="700" letter-spacing="1.8">
-      <text x="20" y="20" fill="var(--mt-primary)">DOVE // V-01</text>
-      <text x="20" y="34" fill="var(--muted)" opacity="0.82">FACETED WING · 28.4°</text>
-      <text x="326" y="78" fill="var(--mt-crimson)">HALO LOCK</text>
-    </g>
-    <path d="M12 8 H36 M12 8 V28 M410 332 H386 M410 332 V312" stroke="var(--ink)" stroke-opacity="0.45" stroke-width="1.5"/>
-  </svg>`;
-}
-
-/** 构成主义六弹巢左轮弹轮机械剖面 SVG（持续慢速公转 + 12 点猩红实弹锁靶） */
-function buildCylinderSvg() {
-  const cx = 160;
-  const cy = 160;
-  const chambers = [];
-  for (let i = 0; i < 6; i++) {
-    const rad = ((i * 60 - 90) * Math.PI) / 180;
-    const x = (cx + Math.cos(rad) * 58).toFixed(1);
-    const y = (cy + Math.sin(rad) * 58).toFixed(1);
-    const fluteRad = ((i * 60 - 60) * Math.PI) / 180;
-    const fx = (cx + Math.cos(fluteRad) * 108).toFixed(1);
-    const fy = (cy + Math.sin(fluteRad) * 108).toFixed(1);
-    const isLoaded = i === 0;
-    chambers.push(`
-      <circle cx="${fx}" cy="${fy}" r="14" fill="var(--desk-bg)" stroke="var(--ink)" stroke-opacity="0.34" stroke-width="1.2"/>
-      <circle cx="${x}" cy="${y}" r="22" fill="${isLoaded ? "var(--mt-crimson)" : "var(--ink)"}" fill-opacity="${isLoaded ? "0.18" : "0.1"}" stroke="${isLoaded ? "var(--mt-crimson)" : "var(--ink)"}" stroke-width="${isLoaded ? "2.2" : "1.5"}"/>
-      <circle cx="${x}" cy="${y}" r="13.5" fill="none" stroke="${isLoaded ? "var(--mt-crimson)" : "var(--mt-primary)"}" stroke-opacity="${isLoaded ? "0.9" : "0.52"}" stroke-width="1.2" ${isLoaded ? "" : 'stroke-dasharray="3 3"'}/>
-      ${isLoaded ? `<circle cx="${x}" cy="${y}" r="5.5" fill="var(--mt-crimson)"/>` : `<circle cx="${x}" cy="${y}" r="3" fill="var(--mt-primary)" fill-opacity="0.72"/>`}
-    `);
-  }
-
-  return `<svg class="si-motif is-cylinder" viewBox="0 0 320 320" fill="none" aria-hidden="true">
-    <!-- 外围狙击刻度弧 + 猩红锁靶楔 -->
-    <path d="M 160 22 A 138 138 0 0 1 298 160" stroke="var(--mt-primary)" stroke-width="4"/>
-    <path d="M 160 298 A 138 138 0 0 1 22 160" stroke="var(--ink)" stroke-opacity="0.45" stroke-width="2.5"/>
-    <polygon points="160,8 170,28 150,28" fill="var(--mt-crimson)"/>
-    <line x1="160" y1="28" x2="160" y2="306" stroke="var(--ink)" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="5 5"/>
-    <line x1="14" y1="160" x2="306" y2="160" stroke="var(--ink)" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="5 5"/>
-
-    <!-- 自转六弹巢主体 -->
-    <g class="si-cyl-spin">
-      <circle cx="160" cy="160" r="106" fill="var(--paper)" fill-opacity="0.52" stroke="var(--ink)" stroke-width="2.2"/>
-      <circle cx="160" cy="160" r="96" stroke="var(--mt-primary)" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="8 6"/>
-      ${chambers.join("")}
-      <!-- 中心退壳棘轮六芒星 -->
-      <polygon points="160,138 167,149 179,149 172,160 179,171 167,171 160,182 153,171 141,171 148,160 141,149 153,149" fill="var(--ink)" fill-opacity="0.22" stroke="var(--ink)" stroke-width="1.4"/>
-      <circle cx="160" cy="160" r="8" fill="var(--paper)" stroke="var(--mt-primary)" stroke-width="2"/>
-    </g>
-
-    <g font-family="var(--font-mono)" font-size="8.5" font-weight="700" letter-spacing="1.6">
-      <text x="182" y="24" fill="var(--mt-crimson)">CHAMBER // 01</text>
-      <text x="18" y="308" fill="var(--mt-primary)">6-CH REVOLVER · 60°</text>
-    </g>
-  </svg>`;
-}
-
-/** 拉特兰重型左轮铳侧视机械构成蓝图 SVG（朝左瞄准主轴，零商业Logo感） */
-function buildFirearmSvg() {
-  return `<svg class="si-motif is-gun" viewBox="0 0 560 280" fill="none" aria-hidden="true">
-    <!-- 射击轴线与 CAD 尺寸引线 -->
-    <line x1="12" y1="82" x2="546" y2="82" stroke="var(--mt-primary)" stroke-opacity="0.38" stroke-width="1.1" stroke-dasharray="8 5"/>
-    <line x1="56" y1="24" x2="56" y2="146" stroke="var(--ink)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <line x1="398" y1="24" x2="398" y2="146" stroke="var(--ink)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <line x1="56" y1="30" x2="398" y2="30" stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1"/>
-    <polygon points="10,82 40,73 40,91" fill="var(--mt-crimson)"/>
-
-    <!-- 构成主义克莱因蓝底块衬影 -->
-    <polygon points="246,66 394,66 378,150 246,150" fill="var(--mt-primary)" fill-opacity="0.14"/>
-
-    <!-- 八角重型枪管 + 顶部克莱因蓝散热瞄准肋条 + 枪口制退槽 -->
-    <rect x="64" y="54" width="194" height="8" fill="var(--mt-primary)"/>
-    <rect x="92" y="56" width="22" height="4" fill="var(--paper)"/>
-    <rect x="130" y="56" width="22" height="4" fill="var(--paper)"/>
-    <rect x="168" y="56" width="22" height="4" fill="var(--paper)"/>
-    <rect x="206" y="56" width="22" height="4" fill="var(--paper)"/>
-    <!-- 猩红准星片 -->
-    <polygon points="62,54 76,44 82,54" fill="var(--mt-crimson)"/>
-
-    <!-- 枪管主体与下护木 -->
-    <polygon points="56,62 258,62 258,104 68,104 56,92" fill="var(--paper)" fill-opacity="0.92" stroke="var(--ink)" stroke-width="2"/>
-    <line x1="56" y1="82" x2="258" y2="82" stroke="var(--ink)" stroke-opacity="0.4" stroke-width="1.2"/>
-    <rect x="70" y="68" width="5" height="18" fill="var(--ink)"/>
-    <rect x="82" y="68" width="5" height="18" fill="var(--ink)"/>
-    <polygon points="94,104 258,104 258,120 110,120" fill="var(--ink)" fill-opacity="0.82"/>
-    <line x1="126" y1="112" x2="246" y2="112" stroke="var(--paper)" stroke-opacity="0.72" stroke-width="1.6"/>
-
-    <!-- 机匣框体 + 侧视铣槽左轮弹巢 -->
-    <polygon points="258,60 398,60 404,90 384,148 258,148" fill="var(--paper)" fill-opacity="0.94" stroke="var(--ink)" stroke-width="2.1"/>
-    <rect x="268" y="70" width="84" height="66" fill="var(--ink)" fill-opacity="0.12" stroke="var(--ink)" stroke-width="1.8"/>
-    <rect x="276" y="78" width="68" height="11" rx="4" fill="var(--mt-primary)" fill-opacity="0.28" stroke="var(--mt-primary)" stroke-width="1.2"/>
-    <rect x="276" y="97" width="68" height="12" rx="4" fill="var(--ink)" fill-opacity="0.18" stroke="var(--ink)" stroke-width="1.2"/>
-    <rect x="276" y="117" width="68" height="11" rx="4" fill="var(--mt-primary)" fill-opacity="0.28" stroke="var(--mt-primary)" stroke-width="1.2"/>
-    <line x1="352" y1="70" x2="352" y2="136" stroke="var(--mt-crimson)" stroke-width="2.4"/>
-
-    <!-- 击锤（猩红构成尖角）与后照门 -->
-    <polygon points="374,60 392,52 398,60" fill="var(--ink)"/>
-    <polygon points="396,62 426,48 432,58 412,78 398,82" fill="var(--mt-crimson)" stroke="var(--ink)" stroke-width="1.5"/>
-
-    <!-- 切角扳机护圈与几何扳机 -->
-    <polygon points="292,148 380,148 370,192 308,192" fill="none" stroke="var(--ink)" stroke-width="2"/>
-    <polygon points="348,150 360,150 352,178 338,184 344,168" fill="var(--mt-crimson)"/>
-
-    <!-- 拉特兰折面握把（纯黑护片 + 克莱因蓝饰条 + 圣堂菱形镂空） -->
-    <polygon points="384,116 426,110 492,232 438,248 374,158" fill="var(--ink)" fill-opacity="0.9" stroke="var(--ink)" stroke-width="2"/>
-    <polygon points="396,132 422,128 472,222 444,230" fill="var(--paper)" fill-opacity="0.16" stroke="var(--mt-primary)" stroke-width="1.4"/>
-    <polygon points="434,174 446,184 436,196 424,186" fill="var(--mt-primary)"/>
-    <polygon points="444,238 486,226 492,236 446,250" fill="var(--mt-crimson)"/>
-
-    <!-- 技术制图标注 -->
-    <g font-family="var(--font-mono)" font-size="9" font-weight="700" letter-spacing="1.6">
-      <text x="168" y="24" fill="var(--ink)" opacity="0.72">L: 288MM // LATERANO ARM-01</text>
-      <text x="64" y="142" fill="var(--mt-primary)">CAL .45 · SANKTA REVOLVER</text>
-      <text x="16" y="70" fill="var(--mt-crimson)">AXIS 00°</text>
-    </g>
-  </svg>`;
+    <!-- 呼吸感前景点缀：飞鸽群测绘 · 振翅三鸽 · 蓝色光环浮标 · 贴地众生剪影 · ASCII 字符云 · 蓝标微戳 -->
+    <img class="si-hg is-dove-tl" src="${hgDoveTelemetry}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-dove-br" src="${hgDoveRight}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-halos-tr" src="${hgHalosDec}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-crowd-bl" src="${hgCrowdHalos}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-ascii-br" src="${hgAsciiField}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-tag-bl" src="${hgTag333}" alt="" decoding="async" draggable="false">
+    <img class="si-hg is-tag-tr" src="${hgTagHash}" alt="" decoding="async" draggable="false">
+  `;
 }
 
 /** 生成 36 刻度维特鲁威罗盘外圈 + 六弹巢圆环 + 阿基米德螺线 + 电光蓝狙击镜弧线 SVG。 */
@@ -323,11 +206,9 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
     el.innerHTML = `
       <div class="si-door is-left" aria-hidden="true"></div>
       <div class="si-door is-right" aria-hidden="true"></div>
-      <!-- 纯构成主义几何原型舞台：白鸽（左）× 六弹巢左轮（右上）× 拉特兰铳蓝图（右下） -->
+      <!-- 鹰角网络官方《众生行记》原始美术构成舞台 -->
       <div class="si-construct-stage" aria-hidden="true">
-        ${buildDoveSvg()}
-        ${buildCylinderSvg()}
-        ${buildFirearmSvg()}
+        ${buildHypergryphStage()}
       </div>
       <!-- 构成主义高反差斜切黑蓝平行四边形块 + 01.02.03.04. 标定柱 -->
       <div class="si-const-frame" aria-hidden="true">
@@ -339,27 +220,29 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
       </div>
       <div class="si-holy-glow" aria-hidden="true"></div>
       <div class="si-seam-beam" aria-hidden="true"></div>
-      <span class="si-comp-ribbon is-left" aria-hidden="true">DOVE · REVOLVER · SANCTUM</span>
-      <span class="si-comp-ribbon is-right" aria-hidden="true">CONSTRUCTIVISM · CAL.45 · N.1</span>
+      <span class="si-comp-ribbon is-left" aria-hidden="true">LATERANO · ACT.42 · SANCTUM</span>
+      <span class="si-comp-ribbon is-right" aria-hidden="true">GEOMETRY · CONSTRUCT · N.1</span>
       <canvas class="si-canvas" id="si-canvas" aria-hidden="true"></canvas>
 
       <div class="si-hud">
         <div class="si-hud-row">
-          <span class="si-hud-tag"><i class="si-hud-dot"></i>${isDark ? "EX // CONSTRUCT BLUEPRINT" : "OPERATION · GEOMETRY // N.1"}</span>
+          <span class="si-hud-tag"><i class="si-hud-dot"></i>${isDark ? "EX // ZONE-03 ARCHIVE" : "SANCTUARY ARCHIVE // N.1"}</span>
           <div class="si-hud-right-group">
             ${onToggleTheme ? `<button class="si-theme-switch" type="button" id="si-theme-switch" data-si-ignore>${escapeHtml(themeLabel())}</button>` : ""}
             <span id="si-clock">${escapeHtml(formatClockText())}</span>
           </div>
         </div>
         <div class="si-hud-row">
-          <span id="si-hud-bl">${isDark ? "6-CH CYLINDER · SANKTA ARM-01" : "DOVE × REVOLVER · PERSONAL DESK"}</span>
-          <span class="si-hud-ascii">01001001 01000011 01010100 01010011\n&lt;&lt;&lt;&lt;&lt;&lt; CONSTRUCT // CAL.45</span>
+          <span id="si-hud-bl">${isDark ? "LATERANO EX · Z-AXIS TELEMETRY" : "LATERANO · PERSONAL DESK"}</span>
+          <span class="si-hud-ascii">01001001 01000011 01010100 01010011\n&lt;&lt;&lt;&lt;&lt;&lt; ACT.42 // -333 ↵</span>
         </div>
       </div>
 
       <div class="si-center">
         ${buildGeometrySvg()}
         <div class="si-glass-emblem">
+          <img class="si-emblem-dove" src="${hgDoveSolo}" alt="" decoding="async" draggable="false" aria-hidden="true">
+          <img class="si-emblem-crest" src="${hgLogoLaterano}" alt="" decoding="async" draggable="false" aria-hidden="true">
           <i class="si-anchor is-tl" aria-hidden="true"></i>
           <i class="si-anchor is-tr" aria-hidden="true"></i>
           <i class="si-anchor is-bl" aria-hidden="true"></i>
@@ -368,7 +251,7 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
             <span>ARCHIVE // 01</span>
             <em>ICTS · DESK</em>
           </div>
-          <span class="si-eyebrow">${isDark ? "EX CODEX // 6-CH LOCK" : "GEOMETRY &amp; BALLISTICS // N.1"}</span>
+          <span class="si-eyebrow">${isDark ? "EX CODEX // Z-AXIS" : "SANCTUARY &amp; GEOMETRY // N.1"}</span>
           <h1 class="si-title" id="si-site-title">${escapeHtml(currentSiteName())}</h1>
           <p class="si-subtitle">Constructivist Study · Personal Desk</p>
           <span class="si-divider" aria-hidden="true">◆</span>
@@ -401,11 +284,11 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
     const sw = el.querySelector("#si-theme-switch");
     if (sw) sw.textContent = themeLabel();
     const eyebrow = el.querySelector(".si-eyebrow");
-    if (eyebrow) eyebrow.textContent = isDark ? "EX CODEX // 6-CH LOCK" : "GEOMETRY & BALLISTICS // N.1";
+    if (eyebrow) eyebrow.textContent = isDark ? "EX CODEX // Z-AXIS" : "SANCTUARY & GEOMETRY // N.1";
     const hudTag = el.querySelector(".si-hud-tag");
-    if (hudTag) hudTag.innerHTML = `<i class="si-hud-dot"></i>${isDark ? "EX // CONSTRUCT BLUEPRINT" : "OPERATION · GEOMETRY // N.1"}`;
+    if (hudTag) hudTag.innerHTML = `<i class="si-hud-dot"></i>${isDark ? "EX // ZONE-03 ARCHIVE" : "SANCTUARY ARCHIVE // N.1"}`;
     const hudBl = el.querySelector("#si-hud-bl");
-    if (hudBl) hudBl.textContent = isDark ? "6-CH CYLINDER · SANKTA ARM-01" : "DOVE × REVOLVER · PERSONAL DESK";
+    if (hudBl) hudBl.textContent = isDark ? "LATERANO EX · Z-AXIS TELEMETRY" : "LATERANO · PERSONAL DESK";
   }
 
   function startAmbientCanvas() {
@@ -429,88 +312,35 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    // 漂浮折面白鸽剪影、圣洁羽片、六弹巢微靶与克莱因蓝菱形微尘
-    const particles = Array.from({ length: 36 }, (_, i) => ({
+    // 极简漂浮微羽与克莱因蓝菱形微尘（克制退居鹰角官方原画之后）
+    const particles = Array.from({ length: 28 }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
-      vx: 0.0001 + Math.random() * 0.00018,
-      vy: -(0.00011 + Math.random() * 0.0002),
-      size: 7 + (i % 5) * 3.2,
+      vx: 0.00008 + Math.random() * 0.00014,
+      vy: -(0.00009 + Math.random() * 0.00016),
+      size: 6 + (i % 4) * 2.6,
       rot: Math.random() * Math.PI * 2,
-      vrot: (Math.random() - 0.5) * 0.008,
+      vrot: (Math.random() - 0.5) * 0.006,
       phase: Math.random() * Math.PI * 2,
-      kind: i % 5 === 0 ? "dove" : i % 4 === 0 ? "cylinder" : i % 2 === 0 ? "feather" : "diamond",
+      kind: i % 3 === 0 ? "feather" : "diamond",
     }));
 
     function drawFeather(size, alpha, dark) {
       ctx.beginPath();
       ctx.moveTo(-size, 0);
-      ctx.lineTo(-size * 0.15, -size * 0.36);
+      ctx.lineTo(-size * 0.15, -size * 0.34);
       ctx.lineTo(size, -size * 0.06);
-      ctx.lineTo(size * 0.1, size * 0.28);
+      ctx.lineTo(size * 0.1, size * 0.26);
       ctx.closePath();
       ctx.fillStyle = dark
-        ? `rgba(226, 238, 255, ${alpha * 0.34})`
-        : `rgba(255, 255, 255, ${alpha * 0.92})`;
+        ? `rgba(226, 238, 255, ${alpha * 0.3})`
+        : `rgba(255, 255, 255, ${alpha * 0.88})`;
       ctx.fill();
       ctx.strokeStyle = dark
-        ? `rgba(27, 92, 255, ${alpha * 0.68})`
-        : `rgba(0, 56, 255, ${alpha * 0.48})`;
-      ctx.lineWidth = 0.95;
+        ? `rgba(27, 92, 255, ${alpha * 0.56})`
+        : `rgba(0, 56, 255, ${alpha * 0.38})`;
+      ctx.lineWidth = 0.85;
       ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(-size * 0.88, 0);
-      ctx.lineTo(size * 0.85, -size * 0.05);
-      ctx.strokeStyle = dark
-        ? `rgba(240, 20, 90, ${alpha * 0.55})`
-        : `rgba(12, 14, 19, ${alpha * 0.36})`;
-      ctx.lineWidth = 0.65;
-      ctx.stroke();
-    }
-
-    function drawMiniDove(size, alpha, dark) {
-      const s = size * 0.72;
-      ctx.beginPath();
-      ctx.moveTo(-s, s * 0.25);
-      ctx.lineTo(-s * 0.12, -s * 0.82);
-      ctx.lineTo(s * 0.28, -s * 0.08);
-      ctx.lineTo(s, -s * 0.24);
-      ctx.lineTo(s * 0.22, s * 0.32);
-      ctx.closePath();
-      ctx.fillStyle = dark
-        ? `rgba(255, 255, 255, ${alpha * 0.38})`
-        : `rgba(255, 255, 255, ${alpha * 0.94})`;
-      ctx.fill();
-      ctx.strokeStyle = dark
-        ? `rgba(27, 92, 255, ${alpha * 0.78})`
-        : `rgba(12, 14, 19, ${alpha * 0.58})`;
-      ctx.lineWidth = 1.05;
-      ctx.stroke();
-      // 猩红翼尖微点
-      ctx.fillStyle = dark
-        ? `rgba(240, 20, 90, ${alpha * 0.85})`
-        : `rgba(224, 18, 63, ${alpha * 0.82})`;
-      ctx.fillRect(s * 0.55, -s * 0.24, 3, 3);
-    }
-
-    function drawMiniCylinder(size, alpha, dark) {
-      const r = size * 0.62;
-      ctx.strokeStyle = dark
-        ? `rgba(27, 92, 255, ${alpha * 0.68})`
-        : `rgba(12, 14, 19, ${alpha * 0.42})`;
-      ctx.lineWidth = 0.95;
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.stroke();
-      for (let k = 0; k < 6; k++) {
-        const ang = (k * Math.PI) / 3;
-        ctx.beginPath();
-        ctx.arc(Math.cos(ang) * r * 0.54, Math.sin(ang) * r * 0.54, r * 0.18, 0, Math.PI * 2);
-        ctx.fillStyle = k === 0
-          ? (dark ? `rgba(240, 20, 90, ${alpha * 0.85})` : `rgba(224, 18, 63, ${alpha * 0.82})`)
-          : (dark ? `rgba(255, 255, 255, ${alpha * 0.42})` : `rgba(0, 56, 255, ${alpha * 0.52})`);
-        ctx.fill();
-      }
     }
 
     function frame(t) {
@@ -556,22 +386,16 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
 
         ctx.save();
         ctx.translate(x, y);
-        if (p.kind === "dove") {
-          ctx.rotate(-0.34 + Math.sin(t * 0.002 + p.phase) * 0.14);
-          drawMiniDove(p.size, alpha, dark);
-        } else if (p.kind === "cylinder") {
-          ctx.rotate(p.rot * 0.7);
-          drawMiniCylinder(p.size, alpha, dark);
-        } else if (p.kind === "feather") {
+        if (p.kind === "feather") {
           ctx.rotate(p.rot);
           drawFeather(p.size * 0.85, alpha, dark);
         } else {
           ctx.rotate(p.rot);
-          const s = p.size * 0.52;
+          const s = p.size * 0.48;
           ctx.beginPath();
           ctx.moveTo(0, -s); ctx.lineTo(s * 0.55, 0); ctx.lineTo(0, s); ctx.lineTo(-s * 0.55, 0);
           ctx.closePath();
-          ctx.fillStyle = `rgba(${primary}, ${alpha * 0.48})`;
+          ctx.fillStyle = `rgba(${primary}, ${alpha * 0.44})`;
           ctx.fill();
         }
         ctx.restore();

@@ -13,6 +13,7 @@
 
 /* ---------- 0. 跨主题隔离与原生第 5 按钮（双版切换）兼容 ---------- */
 :root[data-theme="closure"] .sanctuary-backdrop-svg,
+:root[data-theme="closure"] .sanctuary-motif,
 :root[data-theme="closure"] .desk-construct-spine,
 :root[data-theme="closure"] .mat-coord-tr,
 :root[data-theme="closure"] .mat-coord-br,
@@ -495,6 +496,41 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .sanctuary-corner.is-br .sb-wedge-pulse {
   transform-origin: 108px 162px;
   animation: mt-wedge-breathe 5.6s ease-in-out infinite;
+}
+/* 书桌背景内嵌构成主义几何原件：白鸽（左上光瀑）× 拉特兰左轮铳线稿（右中空隙） */
+:root[data-theme="masses-travels"] .sanctuary-motif {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  color: #0c0e13;
+  height: auto;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .sanctuary-motif {
+  color: #ffffff;
+}
+:root[data-theme="masses-travels"] .sanctuary-motif.is-dove {
+  top: 43%;
+  left: clamp(6px, 0.9vw, 22px);
+  width: clamp(156px, 11vw, 218px);
+  opacity: 0.62;
+  animation: mt-motif-glide 9.5s ease-in-out infinite;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .sanctuary-motif.is-dove {
+  opacity: 0.56;
+}
+:root[data-theme="masses-travels"] .sanctuary-motif.is-gun {
+  right: clamp(18px, 6.2vw, 198px);
+  top: 63%;
+  width: clamp(184px, 13vw, 276px);
+  opacity: 0.52;
+  transform: translate3d(0, -50%, 0);
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .sanctuary-motif.is-gun {
+  opacity: 0.54;
+}
+@keyframes mt-motif-glide {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(8px, -6px, 0); }
 }
 @keyframes mt-wedge-breathe {
   0%, 100% { transform: scale(1); opacity: 0.94; }
@@ -2284,10 +2320,11 @@ body.is-theme-switching::after {
 :root[data-theme="masses-travels"] .cg-en { font-family: var(--font-mono); letter-spacing: 0.14em; }
 
 /* ==========================================================================
-   14. 阅览室 & 项目橱窗（零被遮挡背景图 + 0px 锐利构成主义；友链 /friends/ 严守零改动！）
+   14. 阅览室 & 项目橱窗（白鸽 × 左轮 × 铳构成主义矢量暗纹 + 0px 锐利构成；友链 /friends/ 严守零改动！）
    ========================================================================== */
 :root[data-theme="masses-travels"] .reading-room,
 :root[data-theme="masses-travels"] .projects-surface {
+  position: relative;
   background:
     repeating-linear-gradient(90deg, rgba(14, 17, 22, 0.036) 0 1px, transparent 1px 48px),
     repeating-linear-gradient(0deg, rgba(14, 17, 22, 0.036) 0 1px, transparent 1px 48px),
@@ -2299,6 +2336,53 @@ body.is-theme-switching::after {
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.034) 0 1px, transparent 1px 40px),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.034) 0 1px, transparent 1px 40px),
     var(--reading-bg) !important;
+}
+/* 阅览室背景角落：右上折面白鸽 + 右下六弹巢左轮构成线稿（不遮挡正文阅读区） */
+:root[data-theme="masses-travels"] .reading-room::before {
+  content: "";
+  position: fixed;
+  inset: var(--bar-h) 0 0 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='none'%3E%3Ccircle cx='164' cy='132' r='88' stroke='%230c0e13' stroke-opacity='0.14' stroke-dasharray='7 6'/%3E%3Cline x1='16' y1='212' x2='304' y2='48' stroke='%230038ff' stroke-opacity='0.28' stroke-dasharray='5 5'/%3E%3Cpolygon points='136,120 84,38 164,74 184,108' fill='%230038ff' fill-opacity='0.12' stroke='%230c0e13' stroke-opacity='0.26'/%3E%3Cpolygon points='112,154 176,110 232,92 204,138 144,164' fill='%23ffffff' fill-opacity='0.6' stroke='%230c0e13' stroke-opacity='0.34' stroke-width='1.5'/%3E%3Cpolygon points='172,146 222,116 198,142' fill='%23e0123f' fill-opacity='0.64'/%3E%3Cpolygon points='234,90 262,82 232,102' fill='%23e0123f' fill-opacity='0.78'/%3E%3Cellipse cx='226' cy='70' rx='20' ry='6' transform='rotate(-14 226 70)' stroke='%230038ff' stroke-opacity='0.68' stroke-width='1.6'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260' fill='none'%3E%3Ccircle cx='130' cy='130' r='92' stroke='%230c0e13' stroke-opacity='0.18' stroke-width='2'/%3E%3Ccircle cx='130' cy='130' r='78' stroke='%230038ff' stroke-opacity='0.28' stroke-dasharray='8 6'/%3E%3Ccircle cx='130' cy='78' r='16' fill='%23e0123f' fill-opacity='0.18' stroke='%23e0123f' stroke-opacity='0.65' stroke-width='1.6'/%3E%3Ccircle cx='175' cy='104' r='16' stroke='%230c0e13' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='175' cy='156' r='16' stroke='%230038ff' stroke-opacity='0.34' stroke-width='1.4'/%3E%3Ccircle cx='130' cy='182' r='16' stroke='%230c0e13' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='85' cy='156' r='16' stroke='%230038ff' stroke-opacity='0.34' stroke-width='1.4'/%3E%3Ccircle cx='85' cy='104' r='16' stroke='%230c0e13' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='130' cy='130' r='12' stroke='%230c0e13' stroke-opacity='0.28' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 28px top 24px, right 24px bottom 34px;
+  background-size: clamp(220px, 18vw, 320px) auto, clamp(190px, 15vw, 270px) auto;
+  opacity: 0.72;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .reading-room::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='none'%3E%3Ccircle cx='164' cy='132' r='88' stroke='%23ffffff' stroke-opacity='0.14' stroke-dasharray='7 6'/%3E%3Cline x1='16' y1='212' x2='304' y2='48' stroke='%231b5cff' stroke-opacity='0.44' stroke-dasharray='5 5'/%3E%3Cpolygon points='136,120 84,38 164,74 184,108' fill='%231b5cff' fill-opacity='0.18' stroke='%23ffffff' stroke-opacity='0.28'/%3E%3Cpolygon points='112,154 176,110 232,92 204,138 144,164' fill='%230e1322' fill-opacity='0.78' stroke='%23ffffff' stroke-opacity='0.36' stroke-width='1.5'/%3E%3Cpolygon points='172,146 222,116 198,142' fill='%23f0145a' fill-opacity='0.76'/%3E%3Cpolygon points='234,90 262,82 232,102' fill='%23f0145a' fill-opacity='0.88'/%3E%3Cellipse cx='226' cy='70' rx='20' ry='6' transform='rotate(-14 226 70)' stroke='%231b5cff' stroke-opacity='0.88' stroke-width='1.6'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260' fill='none'%3E%3Ccircle cx='130' cy='130' r='92' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='2'/%3E%3Ccircle cx='130' cy='130' r='78' stroke='%231b5cff' stroke-opacity='0.48' stroke-dasharray='8 6'/%3E%3Ccircle cx='130' cy='78' r='16' fill='%23f0145a' fill-opacity='0.22' stroke='%23f0145a' stroke-opacity='0.82' stroke-width='1.6'/%3E%3Ccircle cx='175' cy='104' r='16' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='175' cy='156' r='16' stroke='%231b5cff' stroke-opacity='0.52' stroke-width='1.4'/%3E%3Ccircle cx='130' cy='182' r='16' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='85' cy='156' r='16' stroke='%231b5cff' stroke-opacity='0.52' stroke-width='1.4'/%3E%3Ccircle cx='85' cy='104' r='16' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Ccircle cx='130' cy='130' r='12' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='1.5'/%3E%3C/svg%3E");
+  opacity: 0.78;
+}
+/* 项目页背景角落：右上拉特兰左轮铳 CAD 蓝图 + 左下折面白鸽构成暗纹 */
+:root[data-theme="masses-travels"] .projects-surface::before {
+  content: "";
+  position: fixed;
+  inset: var(--bar-h) 0 0 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 220' fill='none'%3E%3Cline x1='10' y1='68' x2='408' y2='68' stroke='%230038ff' stroke-opacity='0.34' stroke-dasharray='6 5'/%3E%3Cpolygon points='8,68 32,61 32,75' fill='%23e0123f' fill-opacity='0.78'/%3E%3Crect x='48' y='46' width='148' height='6' fill='%230038ff' fill-opacity='0.64'/%3E%3Cpolygon points='44,52 196,52 196,86 54,86 44,76' fill='%23ffffff' fill-opacity='0.58' stroke='%230c0e13' stroke-opacity='0.36' stroke-width='1.6'/%3E%3Cpolygon points='196,50 304,50 308,74 294,118 196,118' fill='%23ffffff' fill-opacity='0.62' stroke='%230c0e13' stroke-opacity='0.4' stroke-width='1.6'/%3E%3Crect x='204' y='58' width='64' height='50' fill='%230038ff' fill-opacity='0.14' stroke='%230c0e13' stroke-opacity='0.38' stroke-width='1.4'/%3E%3Cpolygon points='302,52 326,40 330,48 314,64 304,68' fill='%23e0123f' fill-opacity='0.8'/%3E%3Cpolygon points='222,118 290,118 282,152 236,152' fill='none' stroke='%230c0e13' stroke-opacity='0.38' stroke-width='1.6'/%3E%3Cpolygon points='294,94 326,90 378,184 336,196 286,126' fill='%230c0e13' fill-opacity='0.28' stroke='%230c0e13' stroke-opacity='0.42' stroke-width='1.6'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='none'%3E%3Ccircle cx='164' cy='132' r='88' stroke='%230c0e13' stroke-opacity='0.14' stroke-dasharray='7 6'/%3E%3Cpolygon points='136,120 84,38 164,74 184,108' fill='%230038ff' fill-opacity='0.14' stroke='%230c0e13' stroke-opacity='0.26'/%3E%3Cpolygon points='112,154 176,110 232,92 204,138 144,164' fill='%23ffffff' fill-opacity='0.6' stroke='%230c0e13' stroke-opacity='0.34' stroke-width='1.5'/%3E%3Cpolygon points='172,146 222,116 198,142' fill='%23e0123f' fill-opacity='0.64'/%3E%3Cellipse cx='226' cy='70' rx='20' ry='6' transform='rotate(-14 226 70)' stroke='%230038ff' stroke-opacity='0.68' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 28px top 24px, left 28px bottom 24px;
+  background-size: clamp(260px, 22vw, 390px) auto, clamp(210px, 17vw, 300px) auto;
+  opacity: 0.72;
+}
+:root[data-theme="masses-travels"][data-mode="dark"] .projects-surface::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 220' fill='none'%3E%3Cline x1='10' y1='68' x2='408' y2='68' stroke='%231b5cff' stroke-opacity='0.48' stroke-dasharray='6 5'/%3E%3Cpolygon points='8,68 32,61 32,75' fill='%23f0145a' fill-opacity='0.85'/%3E%3Crect x='48' y='46' width='148' height='6' fill='%231b5cff' fill-opacity='0.78'/%3E%3Cpolygon points='44,52 196,52 196,86 54,86 44,76' fill='%230e1322' fill-opacity='0.72' stroke='%23ffffff' stroke-opacity='0.34' stroke-width='1.6'/%3E%3Cpolygon points='196,50 304,50 308,74 294,118 196,118' fill='%230e1322' fill-opacity='0.76' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1.6'/%3E%3Crect x='204' y='58' width='64' height='50' fill='%231b5cff' fill-opacity='0.22' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1.4'/%3E%3Cpolygon points='302,52 326,40 330,48 314,64 304,68' fill='%23f0145a' fill-opacity='0.88'/%3E%3Cpolygon points='222,118 290,118 282,152 236,152' fill='none' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1.6'/%3E%3Cpolygon points='294,94 326,90 378,184 336,196 286,126' fill='%231b5cff' fill-opacity='0.26' stroke='%23ffffff' stroke-opacity='0.42' stroke-width='1.6'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='none'%3E%3Ccircle cx='164' cy='132' r='88' stroke='%23ffffff' stroke-opacity='0.14' stroke-dasharray='7 6'/%3E%3Cpolygon points='136,120 84,38 164,74 184,108' fill='%231b5cff' fill-opacity='0.2' stroke='%23ffffff' stroke-opacity='0.28'/%3E%3Cpolygon points='112,154 176,110 232,92 204,138 144,164' fill='%230e1322' fill-opacity='0.78' stroke='%23ffffff' stroke-opacity='0.36' stroke-width='1.5'/%3E%3Cpolygon points='172,146 222,116 198,142' fill='%23f0145a' fill-opacity='0.78'/%3E%3Cellipse cx='226' cy='70' rx='20' ry='6' transform='rotate(-14 226 70)' stroke='%231b5cff' stroke-opacity='0.88' stroke-width='1.6'/%3E%3C/svg%3E");
+  opacity: 0.78;
+}
+:root[data-theme="masses-travels"] .reading-room > *,
+:root[data-theme="masses-travels"] .projects-surface > :not(.desk-canvas):not(.desk-mat-marks) {
+  position: relative;
+  z-index: 2;
 }
 
 :root[data-theme="masses-travels"] .reading-archive {
@@ -2538,16 +2622,61 @@ body.is-theme-switching::after {
 .si-door.is-left { clip-path: polygon(0 0, 56% 0, 44% 100%, 0 100%); box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.95); }
 .si-door.is-right { clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%); box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.95); }
 
-.si-official-stage { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; transition: opacity 320ms var(--ease-out); }
-.si-art { position: absolute; user-select: none; pointer-events: none; transition: opacity 320ms var(--ease-out); }
-.si-art.is-adam { inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.44; mix-blend-mode: multiply; filter: contrast(1.1); }
-.si-art.is-marble { right: -4%; bottom: -6%; height: 98%; width: auto; opacity: 0.30; filter: grayscale(0.84) contrast(1.16); mix-blend-mode: multiply; }
-.si-art.is-emblem { left: 42px; bottom: 58px; width: min(290px, 24vw); height: auto; opacity: 0.52; mix-blend-mode: multiply; }
-.si-art.is-ex { inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: contrast(1.18) saturate(1.18); }
-:root[data-mode="dark"] .si-art.is-adam,
-:root[data-mode="dark"] .si-art.is-marble { opacity: 0; }
-:root[data-mode="dark"] .si-art.is-ex { opacity: 0.56; }
-:root[data-mode="dark"] .si-art.is-emblem { opacity: 0.46; filter: invert(1) contrast(1.3); mix-blend-mode: screen; }
+/* 纯构成主义几何舞台（白鸽 × 六弹巢左轮 × 拉特兰铳机械蓝图，彻底替代广告风立绘与 Logo 贴图） */
+.si-construct-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 320ms var(--ease-out), transform 420ms var(--ease-out);
+}
+.si-motif {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 280ms var(--ease-out), opacity 320ms var(--ease-out);
+}
+.si-motif.is-dove {
+  left: clamp(24px, 4.5vw, 96px);
+  top: clamp(72px, 13dvh, 152px);
+  width: clamp(280px, 28vw, 480px);
+  opacity: 0.92;
+  transform: translate3d(calc(var(--px, 0px) * -0.9), calc(var(--py, 0px) * -0.8), 0);
+  animation: si-dove-soar 8.5s ease-in-out infinite;
+}
+.si-motif.is-cylinder {
+  right: clamp(32px, 6.5vw, 132px);
+  top: clamp(64px, 10dvh, 118px);
+  width: clamp(200px, 17vw, 300px);
+  opacity: 0.88;
+  transform: translate3d(calc(var(--px, 0px) * 0.7), calc(var(--py, 0px) * -0.6), 0);
+}
+.si-motif.is-gun {
+  right: clamp(56px, 5.2vw, 128px);
+  bottom: clamp(86px, 12.5dvh, 148px);
+  width: clamp(300px, 29vw, 490px);
+  opacity: 0.92;
+  transform: translate3d(calc(var(--px, 0px) * 1.1), calc(var(--py, 0px) * 0.9), 0);
+}
+.si-cyl-spin {
+  transform-origin: 160px 160px;
+  animation: mt-slow-orbit 42s linear infinite;
+}
+.sanctuary-intro.is-locking .si-cyl-spin {
+  animation-duration: 3s;
+}
+@keyframes si-dove-soar {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 8px -10px; }
+}
+@media (max-width: 980px) {
+  .si-motif.is-dove { width: 220px; left: 10px; top: 64px; opacity: 0.62; }
+  .si-motif.is-cylinder { width: 150px; right: 12px; top: 64px; opacity: 0.56; }
+  .si-motif.is-gun { width: 240px; right: 10px; bottom: 54px; opacity: 0.56; }
+}
 
 .si-const-frame { position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity 280ms var(--ease-out); }
 .si-slash { position: absolute; display: block; transform: skewX(-28deg); }
@@ -2662,7 +2791,7 @@ body.is-theme-switching::after {
 .sanctuary-intro.is-opening .si-hud,
 .sanctuary-intro.is-opening .si-canvas,
 .sanctuary-intro.is-opening .si-holy-glow,
-.sanctuary-intro.is-opening .si-official-stage,
+.sanctuary-intro.is-opening .si-construct-stage,
 .sanctuary-intro.is-opening .si-const-frame,
 .sanctuary-intro.is-opening .si-seam-beam,
 .sanctuary-intro.is-opening .si-comp-letter,
@@ -2692,11 +2821,14 @@ body.is-theme-switching::after {
 
 @media (prefers-reduced-motion: reduce) {
   .si-orbit-outer,
+  .si-cyl-spin,
+  .si-motif.is-dove,
   .si-prompt,
   .si-hud-dot,
   :root[data-theme="masses-travels"] .top-bar::before,
   :root[data-theme="masses-travels"] .sanctuary-corner.is-br .sb-orbit-ring,
   :root[data-theme="masses-travels"] .sanctuary-corner.is-br .sb-wedge-pulse,
+  :root[data-theme="masses-travels"] .sanctuary-motif.is-dove,
   :root[data-theme="masses-travels"] .desk-construct-spine.is-main::after,
   :root[data-theme="masses-travels"] .dcs-block.is-red-dot,
   :root[data-theme="masses-travels"] .tear-cal-center::before,

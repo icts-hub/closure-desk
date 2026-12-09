@@ -243,11 +243,9 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
         </div>
 
         <div class="si-center ds-intro-center">
-          <svg class="ds-intro-mark" viewBox="0 0 36 36" aria-hidden="true">
-            <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.38"/>
-            <line x1="18" y1="2" x2="18" y2="34" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.32"/>
-            <line x1="2" y1="18" x2="34" y2="18" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.32"/>
-            <circle cx="18" cy="18" r="2.2" fill="var(--ds-cyan)"/>
+          <svg class="ds-intro-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="28 8 24 8 28 11" stroke-linecap="round" stroke-opacity="0.86"/>
+            <circle cx="22" cy="22" r="2.2" fill="var(--ds-orange)"/>
           </svg>
           <div class="ds-intro-title-mask">
             <h1 class="ds-intro-title" id="si-site-title">${escapeHtml(currentSiteName())}</h1>

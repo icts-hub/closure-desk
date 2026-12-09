@@ -1,153 +1,32 @@
 /* ==========================================================================
-   STRAND EDITORIAL — Original Minimalist UI System
-   Inspired by Death Stranding Poster Graphic Design & Swiss Modernism
-   (Kyle Cooper Vertical Strand Tension · Asymmetric Hairline Grid · Pure Craft)
-   - Zero copied game assets, logos, screenshots, or decorative card cages
-   - Perceptual OKLCH Mist (Light) & Obsidian (Dark) Dual Modes
-   - 100% Feature Parity + Scoped Strictly to :root[data-theme="death-stranding"]
+   icts小站 · 全站光学与瑞士网格重构样式表 (Death Stranding × Apple HIG × Swiss Grid)
+   作用域严格隔离：仅在 :root[data-theme="death-stranding"] 下生效；
+   原版 closure 与 masses-travels 主题 100% 保持原貌零污染。
    ========================================================================== */
 
-:root[data-theme="death-stranding"] {
-  /* Layer 1: Primitive OKLCH Mineral & Signal Tokens */
-  --st-p-mist-0: #eef1f3;
-  --st-p-mist-1: #f6f8f9;
-  --st-p-mist-2: #e4e9ed;
-  --st-p-ink-0: #11161a;
-  --st-p-ink-1: #48545e;
-  --st-p-ink-2: #76848f;
-  --st-p-cerulean: #0073ad;
-  --st-p-cerulean-hi: #0288cc;
-  --st-p-amber: #c45818;
-  --st-p-emerald: #138a63;
-  --st-p-crimson: #bf2b3c;
-
-  /* Layer 2: Semantic Tokens (Light — Mist / 雾白) */
-  --st-bg: var(--st-p-mist-0);
-  --st-surface: var(--st-p-mist-1);
-  --st-surface-tint: rgba(246, 248, 249, 0.72);
-  --st-surface-recess: rgba(17, 22, 26, 0.032);
-  --st-surface-hover: rgba(0, 115, 173, 0.055);
-  --st-bar-bg: rgba(238, 241, 243, 0.80);
-
-  --st-ink: var(--st-p-ink-0);
-  --st-ink-soft: var(--st-p-ink-1);
-  --st-ink-muted: var(--st-p-ink-2);
-
-  --st-line: rgba(17, 22, 26, 0.11);
-  --st-line-strong: rgba(17, 22, 26, 0.24);
-  --st-crop: rgba(17, 22, 26, 0.42);
-
-  --ds-cyan: var(--st-p-cerulean);
-  --st-cyan: var(--st-p-cerulean);
-  --st-cyan-hi: var(--st-p-cerulean-hi);
-  --st-cyan-soft: rgba(0, 115, 173, 0.09);
-  --st-cyan-glow: rgba(0, 115, 173, 0.28);
-  --st-amber: var(--st-p-amber);
-  --st-amber-soft: rgba(196, 88, 24, 0.10);
-  --st-emerald: var(--st-p-emerald);
-  --st-crimson: var(--st-p-crimson);
-
-  /* Typography — Strict 2-family editorial discipline (+ Mono strictly for Console/Code) */
-  --st-font-display: "Jura", "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
-  --st-font-body: "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --st-font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
-
-  /* Motion — Calm-Sharp Personality (0% overshoot) */
-  --st-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --st-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* Remap shared global tokens cleanly */
-  --bg: var(--st-bg);
-  --desk-bg: var(--st-bg);
-  --bar-bg: var(--st-bar-bg);
-  --paper: var(--st-surface);
-  --paper-soft: var(--st-surface);
-  --paper-matte: var(--st-surface);
-  --ink: var(--st-ink);
-  --muted: var(--st-ink-soft);
-  --subtle: var(--st-ink-muted);
-  --line: var(--st-line);
-  --line-strong: var(--st-line-strong);
-  --accent: var(--st-cyan);
-  --accent-soft: var(--st-cyan-soft);
-  --closure-top: var(--st-cyan);
-  --closure-border: var(--st-cyan);
-  --closure-cyan: var(--st-cyan-hi);
-  --closure-pink: var(--st-amber);
-  --closure-mist: var(--st-surface-recess);
-  --reading-bg: var(--st-bg);
-  --reading-side: var(--st-surface);
-  --shadow-card: none;
-  --shadow-lift: none;
-  --shadow-photo: none;
-
-  color-scheme: light;
-}
-
-:root[data-theme="death-stranding"][data-mode="dark"] {
-  /* Layer 2: Semantic Tokens (Dark — Obsidian / 黑曜) */
-  --st-bg: #0b0e11;
-  --st-surface: #10151b;
-  --st-surface-tint: rgba(16, 21, 27, 0.78);
-  --st-surface-recess: rgba(226, 236, 244, 0.036);
-  --st-surface-hover: rgba(56, 189, 248, 0.08);
-  --st-bar-bg: rgba(11, 14, 17, 0.80);
-
-  --st-ink: #e6ecf0;
-  --st-ink-soft: #94a3b0;
-  --st-ink-muted: #627280;
-
-  --st-line: rgba(226, 236, 244, 0.10);
-  --st-line-strong: rgba(226, 236, 244, 0.22);
-  --st-crop: rgba(226, 236, 244, 0.42);
-
-  --ds-cyan: #38bdf8;
-  --st-cyan: #38bdf8;
-  --st-cyan-hi: #7dd3fc;
-  --st-cyan-soft: rgba(56, 189, 248, 0.12);
-  --st-cyan-glow: rgba(56, 189, 248, 0.34);
-  --st-amber: #e8843c;
-  --st-amber-soft: rgba(232, 132, 60, 0.14);
-  --st-emerald: #2cc990;
-  --st-crimson: #ef5364;
-
-  --bg: var(--st-bg);
-  --desk-bg: var(--st-bg);
-  --bar-bg: var(--st-bar-bg);
-  --paper: var(--st-surface);
-  --paper-soft: var(--st-surface);
-  --paper-matte: var(--st-surface);
-  --ink: var(--st-ink);
-  --muted: var(--st-ink-soft);
-  --subtle: var(--st-ink-muted);
-  --line: var(--st-line);
-  --line-strong: var(--st-line-strong);
-  --accent: var(--st-cyan);
-  --accent-soft: var(--st-cyan-soft);
-  --closure-top: var(--st-cyan);
-  --closure-border: var(--st-cyan);
-  --closure-cyan: var(--st-cyan-hi);
-  --closure-pink: var(--st-amber);
-  --closure-mist: var(--st-surface-recess);
-  --reading-bg: var(--st-bg);
-  --reading-side: var(--st-surface);
-
-  color-scheme: dark;
-}
-
-/* Hide DS-only layers in other themes */
-:root:not([data-theme="death-stranding"]) .ds-ambient-stage,
-:root:not([data-theme="death-stranding"]) .ds-compass-svg {
+/* ---------- 0. 跨主题隔离守卫（非 death-stranding 主题下隐藏专属新增 DOM） ---------- */
+:root:not([data-theme="death-stranding"]) .ds-mist-backdrop,
+:root:not([data-theme="death-stranding"]) .ds-timefall-canvas,
+:root:not([data-theme="death-stranding"]) .bar-sys-status,
+:root:not([data-theme="death-stranding"]) .bar-timefall-btn,
+:root:not([data-theme="death-stranding"]) .ds-cal-dial,
+:root:not([data-theme="death-stranding"]) .ds-elf-sprite,
+:root:not([data-theme="death-stranding"]) .closure-bubble,
+:root:not([data-theme="death-stranding"]) .cw-btn.is-copy,
+:root:not([data-theme="death-stranding"]) .cd-seek-row,
+:root:not([data-theme="death-stranding"]) .cd-vol-wrap,
+:root:not([data-theme="death-stranding"]) .cd-eq,
+:root:not([data-theme="death-stranding"]) .outline-ruler {
   display: none !important;
 }
 
-/* Hide legacy theme-specific chrome inside DS theme */
 :root[data-theme="death-stranding"] .sanctuary-backdrop-svg,
-:root[data-theme="death-stranding"] .desk-sanctuary-art,
 :root[data-theme="death-stranding"] .desk-construct-spine,
 :root[data-theme="death-stranding"] .desk-mat-marks,
 :root[data-theme="death-stranding"] .desk-clue-strings,
 :root[data-theme="death-stranding"] .desk-clue-pins,
+:root[data-theme="death-stranding"] .ds-ambient-stage,
+:root[data-theme="death-stranding"] .desk-canvas,
 :root[data-theme="death-stranding"] .closure-halo-glow,
 :root[data-theme="death-stranding"] .closure-ghost-back,
 :root[data-theme="death-stranding"] .closure-ghost-mid,
@@ -160,283 +39,649 @@
 :root[data-theme="death-stranding"] .cw-deco-spark-bl,
 :root[data-theme="death-stranding"] .notes-clip,
 :root[data-theme="death-stranding"] .notes-top-rail,
-:root[data-theme="death-stranding"] .social-lanyard,
-:root[data-theme="death-stranding"] .social-stripe,
-:root[data-theme="death-stranding"] .social-foot,
-:root[data-theme="death-stranding"] .closure-win-icon,
+:root[data-theme="death-stranding"] .notes-stack::before,
 :root[data-theme="death-stranding"] .notebook-spine,
-:root[data-theme="death-stranding"] .post-tape {
+:root[data-theme="death-stranding"] .post-tape,
+:root[data-theme="death-stranding"] .archive-entry[aria-current="page"]::after {
   display: none !important;
 }
 
-:root[data-theme="death-stranding"] body {
-  font-family: var(--st-font-body);
-  background: var(--st-bg);
-  color: var(--st-ink);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+/* ---------- 1. 设计令牌（三档光学玻璃 + 85/10/5 色彩纪律 + 严格 Z-Index 栈） ---------- */
+:root[data-theme="death-stranding"] {
+  --z-bg: 0;
+  --z-rain: 5;
+  --z-content: 10;
+  --z-sticky: 20;
+  --z-hud: 30;
+  --z-guide: 40;
+  --z-modal: 50;
+
+  --ds-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ds-font-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --ds-font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, monospace;
+
+  --bar-h: 72px;
+  --ds-pad-x: clamp(24px, 4vw, 56px);
+  --ds-gap: 20px;
+  --ds-radius: 8px;
+  --ds-radius-lg: 11px;
+
+  /* 浅色主视觉（白昼冷雾松林） */
+  --ds-ink: #17212b;
+  --ds-ink-soft: #435364;
+  --ds-ink-muted: #697b8c;
+  --ds-line: rgba(23, 33, 43, 0.11);
+  --ds-line-strong: rgba(23, 33, 43, 0.20);
+  --ds-grid-hairline: rgba(23, 33, 43, 0.065);
+
+  /* 克制强调色（全屏严控 ≤ 5%） */
+  --ds-orange: #ff6b00;
+  --ds-orange-soft: rgba(255, 107, 0, 0.11);
+  --ds-orange-line: rgba(255, 107, 0, 0.38);
+  --ds-cyan: #38bdf8;
+  --ds-cyan-ink: #0284c7;
+  --ds-cyan-soft: rgba(56, 189, 248, 0.12);
+  --ds-cyan-line: rgba(56, 189, 248, 0.38);
+  --ds-emerald: #10b981;
+
+  /* 档位 1：高透冷雾玻璃（悬浮顶栏胶囊、画框、播放条、表盘、近况卡） */
+  --glass-mist-bg: rgba(240, 245, 250, 0.44);
+  --glass-mist-strong: rgba(246, 250, 254, 0.62);
+  --glass-mist-border: rgba(255, 255, 255, 0.68);
+  --glass-mist-rim: rgba(255, 255, 255, 0.88);
+  --glass-mist-filter: blur(18px) saturate(114%);
+  --glass-mist-shadow: 0 10px 30px rgba(15, 24, 34, 0.08), 0 1px 2px rgba(15, 24, 34, 0.05);
+
+  /* 档位 2：烟熏暗色玻璃（终端、GitHub 圆点热力图、底部通讯条、履历轴） */
+  --glass-smoked-bg: rgba(13, 19, 27, 0.60);
+  --glass-smoked-border: rgba(226, 238, 250, 0.22);
+  --glass-smoked-rim: rgba(226, 238, 250, 0.16);
+  --glass-smoked-filter: blur(20px) brightness(92%);
+  --glass-smoked-shadow: 0 14px 36px rgba(6, 11, 17, 0.34);
+  --smoked-ink: #eef4fa;
+  --smoked-soft: #b2c3d4;
+  --smoked-muted: #7f95ab;
+  --smoked-line: rgba(220, 234, 248, 0.13);
+
+  /* 档位 3：高可读浅雾玻璃纸（文章详情页长文 / 公式 / 白底工程曲线图） */
+  --glass-paper-bg: rgba(246, 249, 252, 0.91);
+  --glass-paper-border: rgba(255, 255, 255, 0.84);
+  --glass-paper-filter: blur(22px);
+  --glass-paper-shadow: 0 16px 46px rgba(13, 21, 30, 0.12);
+
+  /* 映射基础样式表核心变量 */
+  --bg: #d4dce4;
+  --paper: #f6f9fc;
+  --paper-soft: rgba(236, 242, 248, 0.62);
+  --paper-matte: #edf2f7;
+  --ink: var(--ds-ink);
+  --muted: var(--ds-ink-soft);
+  --subtle: var(--ds-ink-muted);
+  --line: var(--ds-line);
+  --line-strong: var(--ds-line-strong);
+  --accent: var(--ds-cyan-ink);
+  --accent-soft: var(--ds-cyan-soft);
+  --accent-line: var(--ds-cyan-line);
+  --on-accent: #ffffff;
+  --bar-bg: rgba(242, 246, 250, 0.56);
+  --bar-line: rgba(255, 255, 255, 0.72);
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+  --ease: var(--ds-ease);
+  --spring: var(--ds-ease);
 }
 
-/* ==========================================================================
-   1. Top Navigation — Single-Line Borderless Translucent Bar (y = 0)
-   ========================================================================== */
+/* 暗色变体（午夜冷雾针叶林） */
+:root[data-theme="death-stranding"][data-mode="dark"] {
+  --ds-ink: #edf3f9;
+  --ds-ink-soft: #aebfd0;
+  --ds-ink-muted: #7c91a6;
+  --ds-line: rgba(214, 232, 248, 0.13);
+  --ds-line-strong: rgba(214, 232, 248, 0.22);
+  --ds-grid-hairline: rgba(214, 232, 248, 0.055);
+  --ds-cyan-ink: #38bdf8;
+
+  --glass-mist-bg: rgba(18, 27, 38, 0.44);
+  --glass-mist-strong: rgba(24, 36, 50, 0.64);
+  --glass-mist-border: rgba(210, 228, 246, 0.18);
+  --glass-mist-rim: rgba(214, 234, 252, 0.16);
+  --glass-mist-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+
+  --glass-smoked-bg: rgba(9, 14, 21, 0.66);
+  --glass-smoked-border: rgba(210, 228, 246, 0.18);
+  --glass-smoked-rim: rgba(210, 228, 246, 0.12);
+  --glass-smoked-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
+
+  --glass-paper-bg: rgba(14, 21, 30, 0.90);
+  --glass-paper-border: rgba(206, 226, 246, 0.16);
+  --glass-paper-shadow: 0 20px 54px rgba(0, 0, 0, 0.54);
+
+  --bg: #0c131c;
+  --paper: #121b26;
+  --paper-soft: rgba(20, 30, 42, 0.68);
+  --paper-matte: #0f1721;
+  --bar-bg: rgba(15, 23, 33, 0.60);
+  --bar-line: rgba(210, 228, 246, 0.16);
+}
+
+:root[data-theme="death-stranding"] body {
+  font-family: var(--ds-font-sans);
+  background: var(--bg);
+  color: var(--ds-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- 2. z-index: 0 摄影级冷雾针叶林纵深背景 + 瑞士 1px 网格丝线 ---------- */
+:root[data-theme="death-stranding"] .ds-mist-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* 真实摄影级北欧雾林底图（上部 0–55% 冷雾灰白 + 下部 55–100% 沉稳墨黛松林） */
+:root[data-theme="death-stranding"] .ds-mist-photo {
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/death-stranding/ds-forest-day.webp");
+  background-size: cover;
+  background-position: center 16%;
+  background-repeat: no-repeat;
+  transform: scale(1.015);
+  transition: opacity 320ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .ds-mist-photo {
+  background-image: url("./assets/death-stranding/ds-forest-night.webp");
+  background-position: center 40%;
+}
+
+/* 极克制顶部亮雾匀光 + 底部暗林压舱 + 瑞士 1px 淡秩序纵线 */
+:root[data-theme="death-stranding"] .ds-mist-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent calc(4.5% - 0.5px), var(--ds-grid-hairline) 4.5%, transparent calc(4.5% + 0.5px),
+      transparent calc(33% - 0.5px), var(--ds-grid-hairline) 33%, transparent calc(33% + 0.5px),
+      transparent calc(68% - 0.5px), var(--ds-grid-hairline) 68%, transparent calc(68% + 0.5px),
+      transparent calc(95.5% - 0.5px), var(--ds-grid-hairline) 95.5%, transparent calc(95.5% + 0.5px),
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(232, 237, 242, 0.72) 0%,
+      rgba(222, 229, 236, 0.56) 36%,
+      rgba(210, 219, 228, 0.34) 52%,
+      rgba(16, 25, 34, 0.08) 68%,
+      rgba(11, 18, 26, 0.36) 100%
+    );
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .ds-mist-veil {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent calc(4.5% - 0.5px), var(--ds-grid-hairline) 4.5%, transparent calc(4.5% + 0.5px),
+      transparent calc(33% - 0.5px), var(--ds-grid-hairline) 33%, transparent calc(33% + 0.5px),
+      transparent calc(68% - 0.5px), var(--ds-grid-hairline) 68%, transparent calc(68% + 0.5px),
+      transparent calc(95.5% - 0.5px), var(--ds-grid-hairline) 95.5%, transparent calc(95.5% + 0.5px),
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(11, 17, 25, 0.44) 0%,
+      rgba(14, 22, 32, 0.18) 38%,
+      rgba(10, 16, 24, 0.12) 66%,
+      rgba(6, 10, 15, 0.48) 100%
+    );
+}
+
+/* 2.5% 静态胶片微颗粒 */
+:root[data-theme="death-stranding"] .ds-mist-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* 2 根极细 1px 垂直丝线 + 4 枚微弱十字定位标 */
+:root[data-theme="death-stranding"] .ds-strand-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(23, 33, 43, 0.10) 0%,
+    rgba(23, 33, 43, 0.06) 54%,
+    rgba(220, 234, 248, 0.08) 78%,
+    rgba(220, 234, 248, 0) 100%
+  );
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .ds-strand-line {
+  background: linear-gradient(
+    180deg,
+    rgba(210, 228, 246, 0.10) 0%,
+    rgba(210, 228, 246, 0.04) 68%,
+    rgba(210, 228, 246, 0) 100%
+  );
+}
+
+:root[data-theme="death-stranding"] .ds-strand-line.is-left { left: clamp(18px, 2.2vw, 32px); }
+:root[data-theme="death-stranding"] .ds-strand-line.is-right { right: clamp(18px, 2.2vw, 32px); }
+
+:root[data-theme="death-stranding"] .ds-reg-mark {
+  position: absolute;
+  font: 400 12px/1 var(--ds-font-mono);
+  color: rgba(23, 33, 43, 0.24);
+}
+
+:root[data-theme="death-stranding"] .ds-reg-mark.is-bl,
+:root[data-theme="death-stranding"] .ds-reg-mark.is-br,
+:root[data-theme="death-stranding"][data-mode="dark"] .ds-reg-mark {
+  color: rgba(214, 232, 248, 0.22);
+}
+
+:root[data-theme="death-stranding"] .ds-reg-mark.is-tl { top: 82px; left: clamp(14px, 2.2vw, 28px); }
+:root[data-theme="death-stranding"] .ds-reg-mark.is-tr { top: 82px; right: clamp(14px, 2.2vw, 28px); }
+:root[data-theme="death-stranding"] .ds-reg-mark.is-bl { bottom: 16px; left: clamp(14px, 2.2vw, 28px); }
+:root[data-theme="death-stranding"] .ds-reg-mark.is-br { bottom: 16px; right: clamp(14px, 2.2vw, 28px); }
+
+/* z-index: 5 边缘独占微距时间雨层 */
+:root[data-theme="death-stranding"] .ds-timefall-canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-rain);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 280ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .ds-timefall-canvas.is-paused,
+:root[data-theme="death-stranding"][data-timefall="off"] .ds-timefall-canvas {
+  opacity: 0;
+}
+
+/* z-index: 10 全站主内容流（空间底色透明，透出统一冷雾针叶林） */
+:root[data-theme="death-stranding"] .stage {
+  z-index: var(--z-content);
+}
+
+:root[data-theme="death-stranding"] .space,
+:root[data-theme="death-stranding"] .desk-surface,
+:root[data-theme="death-stranding"] .space-articles,
+:root[data-theme="death-stranding"] .reading-room,
+:root[data-theme="death-stranding"] .space-friends,
+:root[data-theme="death-stranding"] .friends-surface,
+:root[data-theme="death-stranding"] .space-projects,
+:root[data-theme="death-stranding"] .projects-surface {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* ---------- 3. 顶部全局悬浮 HUD 玻璃胶囊（z-index: 30，复刻参考图顶栏悬浮感） ---------- */
 :root[data-theme="death-stranding"] .top-bar {
-  background: var(--st-bar-bg);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border-bottom: 1px solid var(--st-line);
-  box-shadow: none;
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(1320px, calc(100vw - var(--ds-pad-x) * 2));
+  height: 50px;
+  padding: 0 18px;
+  gap: 14px;
+  z-index: var(--z-hud);
+  border: 1px solid var(--bar-line);
+  border-radius: 12px;
+  background: var(--bar-bg);
+  background-image: none;
+  box-shadow: inset 0 1px 0 var(--glass-mist-rim), 0 8px 26px rgba(15, 24, 34, 0.08);
+  backdrop-filter: blur(20px) saturate(114%);
+  -webkit-backdrop-filter: blur(20px) saturate(114%);
+  overflow: hidden;
+}
+
+:root[data-theme="death-stranding"] .top-bar::after {
+  display: none;
+}
+
+:root[data-theme="death-stranding"] .bar-progress {
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--ds-cyan), var(--ds-orange));
+}
+
+:root[data-theme="death-stranding"] .bar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
 }
 
 :root[data-theme="death-stranding"] .brand-btn {
-  gap: 10px;
-  font-family: var(--st-font-display);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--st-ink);
-  transition: opacity 150ms var(--st-ease), transform 140ms var(--st-ease);
-}
-:root[data-theme="death-stranding"] .brand-btn:active {
-  transform: scale(0.975);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 2px;
+  color: var(--ds-ink);
+  font: 700 14.5px/1 var(--ds-font-sans);
+  letter-spacing: 0.01em;
 }
 
-/* Original pure geometric strand-node monogram (Zero external logo) */
+/* 声波/丝线微型垂直品牌徽标 */
 :root[data-theme="death-stranding"] .brand-crest {
-  position: relative;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1.25px solid var(--st-ink);
-  background: transparent;
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  transform: none;
   box-shadow: none;
-  transform: none !important;
+  background:
+    linear-gradient(var(--ds-ink), var(--ds-ink)) 0px 4px / 1.5px 6px no-repeat,
+    linear-gradient(var(--ds-ink), var(--ds-ink)) 3.5px 2px / 1.5px 10px no-repeat,
+    linear-gradient(var(--ds-orange), var(--ds-orange)) 7px 0px / 1.8px 14px no-repeat,
+    linear-gradient(var(--ds-ink), var(--ds-ink)) 10.5px 3px / 1.5px 8px no-repeat;
 }
+
+:root[data-theme="death-stranding"] .brand-crest::before,
 :root[data-theme="death-stranding"] .brand-crest::after {
-  content: "";
-  position: absolute;
-  inset: 4.5px;
-  border-radius: 50%;
-  background: var(--st-cyan);
+  display: none;
 }
+
 :root[data-theme="death-stranding"] .brand-blog-tag {
   display: none;
 }
 
+/* 主导航：极简无框文字路由，仅当前路由保留 2px 精细下划线 */
 :root[data-theme="death-stranding"] .space-nav {
-  background: transparent;
-  border: none;
-  padding: 0;
-  gap: 6px;
-}
-:root[data-theme="death-stranding"] .nav-tab {
-  font-family: var(--st-font-body);
-  font-weight: 500;
-  font-size: 13.5px;
-  letter-spacing: 0.05em;
-  color: var(--st-ink-soft);
-  border-radius: 0;
-  padding: 6px 12px;
-  transition: color 150ms var(--st-ease);
-}
-:root[data-theme="death-stranding"] .nav-tab[aria-current="page"] {
-  color: var(--st-ink);
-  font-weight: 600;
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .nav-tab:hover {
-    color: var(--st-ink);
-  }
-}
-:root[data-theme="death-stranding"] .nav-slider {
-  top: auto;
-  bottom: -1px;
-  height: 1.5px;
-  border-radius: 0;
-  background: var(--st-cyan);
-  box-shadow: none;
-}
-
-/* Compact Inline Topbar Audio Capsule */
-:root[data-theme="death-stranding"] .bar-music {
-  background: transparent;
-  border: 1px solid var(--st-line);
-  border-radius: 2px;
-  box-shadow: none;
-  max-width: min(320px, 30vw);
-  overflow: hidden;
-}
-:root[data-theme="death-stranding"] .bar-music-beacon {
-  background: var(--st-cyan);
-  box-shadow: none;
-}
-:root[data-theme="death-stranding"] .bar-music-open {
-  min-width: 0;
-  overflow: hidden;
-}
-:root[data-theme="death-stranding"] .bar-music-title,
-:root[data-theme="death-stranding"] .bar-music-lyric {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-:root[data-theme="death-stranding"] .bar-icon-btn {
-  border-radius: 2px;
-  color: var(--st-ink-soft);
-}
-:root[data-theme="death-stranding"] .bar-icon-btn.is-bar-play {
-  background: var(--st-ink);
-  color: var(--st-bg);
-}
-
-/* Right Toolbar Controls */
-:root[data-theme="death-stranding"] .bar-intro-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 9px;
-  font-size: 12px;
-  line-height: 1;
-  white-space: nowrap;
-}
-:root[data-theme="death-stranding"] .bar-intro-btn svg {
-  width: 12px;
-  height: 12px;
-  flex-shrink: 0;
-}
-:root[data-theme="death-stranding"] .bar-intro-btn,
-:root[data-theme="death-stranding"] .bar-chip,
-:root[data-theme="death-stranding"] .bar-clock,
-:root[data-theme="death-stranding"] .bar-mode-btn {
-  border-radius: 2px;
-  border: 1px solid var(--st-line);
+  gap: 4px;
+  height: 32px;
+  padding: 0 0 0 12px;
+  border: 0;
+  border-left: 1px solid var(--ds-line-strong);
+  border-radius: 0;
   background: transparent;
-  color: var(--st-ink-soft);
   box-shadow: none;
-  font-family: var(--st-font-body);
-  font-variant-numeric: tabular-nums;
-  transition: border-color 150ms var(--st-ease), color 150ms var(--st-ease), background-color 150ms var(--st-ease), transform 130ms var(--st-ease);
-}
-:root[data-theme="death-stranding"] .bar-intro-btn:active,
-:root[data-theme="death-stranding"] .bar-chip:active,
-:root[data-theme="death-stranding"] .bar-clock:active,
-:root[data-theme="death-stranding"] .bar-mode-btn:active {
-  transform: scale(0.97);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .bar-intro-btn:hover,
-  :root[data-theme="death-stranding"] .bar-chip:hover,
-  :root[data-theme="death-stranding"] .bar-clock:hover,
-  :root[data-theme="death-stranding"] .bar-mode-btn:hover {
-    border-color: var(--st-line-strong);
-    color: var(--st-ink);
-    background: var(--st-surface-recess);
-  }
-}
-:root[data-theme="death-stranding"] .bar-progress {
-  background: var(--st-cyan);
-  height: 1.5px;
 }
 
-/* ==========================================================================
-   2. Ambient Matte Mineral Stage (.ds-ambient-stage)
-   ========================================================================== */
-:root[data-theme="death-stranding"] .desk-surface {
-  position: relative;
-  background: radial-gradient(ellipse 90% 70% at 50% 0%, #f5f7f9 0%, #eef1f3 58%, #e6ebef 100%);
-  padding: 28px 36px 32px;
+:root[data-theme="death-stranding"] .nav-slider {
+  top: auto;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 1px;
+  border: 0;
+  background: var(--ds-orange);
+  box-shadow: none;
+  transition: transform 240ms var(--ds-ease), width 240ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .nav-tab {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font: 500 13px/1 var(--ds-font-sans);
+  color: var(--ds-ink-soft);
+  transition: color 160ms var(--ds-ease), background 160ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .nav-tab:hover {
+  color: var(--ds-ink);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .nav-tab:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="death-stranding"] .nav-tab[aria-current="page"] {
+  color: var(--ds-ink);
+  font-weight: 700;
+}
+
+/* 居中迷你音乐胶囊（悬浮内嵌玻璃药丸 + 波形频谱） */
+:root[data-theme="death-stranding"] .bar-music {
+  height: 32px;
+  max-width: min(330px, 31vw);
+  padding: 0 12px 0 8px;
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.46);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  color: var(--ds-ink);
+  transition: border-color 180ms var(--ds-ease), background 180ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .bar-music {
+  border-color: rgba(210, 228, 246, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+:root[data-theme="death-stranding"] .bar-music:hover {
+  border-color: var(--ds-cyan-line);
+}
+
+:root[data-theme="death-stranding"] .bar-music-beacon {
+  display: none;
+}
+
+:root[data-theme="death-stranding"] .bar-music .bar-icon-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  color: var(--ds-ink-soft);
+}
+
+:root[data-theme="death-stranding"] .bar-music .bar-icon-btn:hover {
+  background: rgba(23, 33, 43, 0.07);
+  color: var(--ds-ink);
+}
+
+:root[data-theme="death-stranding"] .bar-music.is-playing .is-bar-play {
+  color: var(--ds-orange);
+}
+
+:root[data-theme="death-stranding"] .bar-music-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ds-ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+:root[data-theme="death-stranding"] .bar-music-eq {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+  flex: none;
+}
+
+:root[data-theme="death-stranding"] .bar-music-eq i {
+  display: block;
+  width: 1.8px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--ds-ink-muted);
+  transition: height 200ms var(--ds-ease), background 200ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .bar-music-eq i:nth-child(2) { height: 10px; }
+:root[data-theme="death-stranding"] .bar-music-eq i:nth-child(3) { height: 6px; }
+:root[data-theme="death-stranding"] .bar-music-eq i:nth-child(4) { height: 8px; }
+
+:root[data-theme="death-stranding"] .bar-music.is-playing .bar-music-eq i {
+  background: var(--ds-orange);
+  animation: ds-eq-bar 840ms ease-in-out infinite alternate;
+}
+
+:root[data-theme="death-stranding"] .bar-music.is-playing .bar-music-eq i:nth-child(2) { animation-delay: 140ms; }
+:root[data-theme="death-stranding"] .bar-music.is-playing .bar-music-eq i:nth-child(3) { animation-delay: 280ms; }
+:root[data-theme="death-stranding"] .bar-music.is-playing .bar-music-eq i:nth-child(4) { animation-delay: 420ms; }
+
+@keyframes ds-eq-bar {
+  0% { transform: scaleY(0.38); }
+  100% { transform: scaleY(1.25); }
+}
+
+/* 右侧工具与系统态（无多余盒框，极简图标 + 分割线 + 实时时间/TIMEFALL） */
+:root[data-theme="death-stranding"] .bar-right {
   display: flex;
   align-items: center;
+  gap: 8px;
+}
+
+:root[data-theme="death-stranding"] .bar-intro-btn,
+:root[data-theme="death-stranding"] .bar-chip,
+:root[data-theme="death-stranding"] .bar-sys-status,
+:root[data-theme="death-stranding"] .bar-timefall-btn,
+:root[data-theme="death-stranding"] .bar-clock,
+:root[data-theme="death-stranding"] .bar-mode-btn {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  min-height: calc(100vh - 52px);
-}
-:root[data-theme="death-stranding"][data-mode="dark"] .desk-surface {
-  background: radial-gradient(ellipse 85% 60% at 50% 0%, #101720 0%, #0b0e11 62%, #07090b 100%);
-}
-
-:root[data-theme="death-stranding"] .ds-ambient-stage {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
-
-/* Fine silkscreen film grain (prevents flat digital banding) */
-:root[data-theme="death-stranding"] .ds-grain,
-:root[data-theme="death-stranding"] .ds-intro-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+  gap: 5px;
+  height: 28px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ds-ink-soft);
+  font: 500 11px/1 var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: border-color 160ms var(--ds-ease), background 160ms var(--ds-ease), color 160ms var(--ds-ease);
 }
 
-/* Ultra-quiet micro-dot drafting matrix */
-:root[data-theme="death-stranding"] .ds-topo-grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--st-line) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.55;
+:root[data-theme="death-stranding"] .bar-intro-btn:hover,
+:root[data-theme="death-stranding"] .bar-chip:hover,
+:root[data-theme="death-stranding"] .bar-timefall-btn:hover,
+:root[data-theme="death-stranding"] .bar-clock:hover,
+:root[data-theme="death-stranding"] .bar-mode-btn:hover {
+  border-color: var(--ds-line-strong);
+  background: rgba(255, 255, 255, 0.36);
+  color: var(--ds-ink);
 }
 
-/* Four subtle Swiss registration crosshairs in the wide corners */
-:root[data-theme="death-stranding"] .ds-corner-dash {
-  position: absolute;
-  width: 14px;
-  height: 14px;
+:root[data-theme="death-stranding"][data-mode="dark"] .bar-intro-btn:hover,
+:root[data-theme="death-stranding"][data-mode="dark"] .bar-chip:hover,
+:root[data-theme="death-stranding"][data-mode="dark"] .bar-timefall-btn:hover,
+:root[data-theme="death-stranding"][data-mode="dark"] .bar-clock:hover,
+:root[data-theme="death-stranding"][data-mode="dark"] .bar-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="death-stranding"] .bar-intro-btn svg { width: 13px; height: 13px; }
+:root[data-theme="death-stranding"] .bar-chip kbd {
+  font: 600 10.5px/1 var(--ds-font-mono);
+  color: var(--ds-ink);
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+:root[data-theme="death-stranding"] .bar-sys-status {
+  cursor: default;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  padding-left: 10px;
+  border-left: 1px solid var(--ds-line-strong);
+  border-radius: 0;
+}
+
+:root[data-theme="death-stranding"] .bar-sys-status i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ds-emerald);
+}
+
+:root[data-theme="death-stranding"] .bar-timefall-btn {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--ds-line);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .bar-timefall-btn {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme="death-stranding"] .bar-timefall-btn i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ds-cyan-ink);
+}
+
+:root[data-theme="death-stranding"] .bar-timefall-btn em {
+  font-style: normal;
+  color: var(--ds-orange);
+  font-weight: 700;
+}
+
+:root[data-theme="death-stranding"] .bar-timefall-btn.is-off i {
+  background: var(--ds-ink-muted);
   opacity: 0.45;
 }
-:root[data-theme="death-stranding"] .ds-corner-dash::before,
-:root[data-theme="death-stranding"] .ds-corner-dash::after {
-  content: "";
-  position: absolute;
-  background: var(--st-crop);
-}
-:root[data-theme="death-stranding"] .ds-corner-dash::before {
-  top: 6.5px;
-  left: 0;
-  right: 0;
-  height: 1px;
-}
-:root[data-theme="death-stranding"] .ds-corner-dash::after {
-  left: 6.5px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-}
-:root[data-theme="death-stranding"] .ds-corner-dash.is-tl { top: 20px; left: 22px; }
-:root[data-theme="death-stranding"] .ds-corner-dash.is-tr { top: 20px; right: 22px; }
-:root[data-theme="death-stranding"] .ds-corner-dash.is-bl { bottom: 20px; left: 22px; }
-:root[data-theme="death-stranding"] .ds-corner-dash.is-br { bottom: 20px; right: 22px; }
 
-/* ==========================================================================
-   3. Ground-Up Architectural Editorial Layout (.desk-island)
-   ZERO bordered bento cards — pure open-air Swiss hairline composition:
-   - Left Zone (60%): Open Article Ledger + Flush Console
-   - Vertical 1px Strand Rule
-   - Right Zone (40%): Frameless Plate → Sonic Strip → Chrono|Now → Matrix
-   - Full-Width Bottom Kyle Cooper Poster Credit Colophon (5-Col Links)
-   ========================================================================== */
+:root[data-theme="death-stranding"] .bar-timefall-btn.is-off em {
+  color: var(--ds-ink-muted);
+}
+
+:root[data-theme="death-stranding"] .bar-clock {
+  color: var(--ds-ink);
+  font-weight: 600;
+  padding-left: 10px;
+  border-left: 1px solid var(--ds-line-strong);
+  border-radius: 0;
+}
+
+:root[data-theme="death-stranding"] .bar-mode-btn {
+  width: 28px;
+  padding: 0;
+}
+
+/* ---------- 4. 首页 3 栏非对称瑞士光学网格（精准复刻参考图视觉构图与呼吸感） ---------- */
+:root[data-theme="death-stranding"] .desk-surface {
+  min-height: 100%;
+  display: block;
+  padding: 14px var(--ds-pad-x) 36px;
+}
+
+/* 12 列主网格：左 5 列（无框文章流 + 烟熏热力图）| 中 5 列（画框 + 细音乐条 + 烟熏终端）| 右 2 列（圆形瑞士表盘 + NOW 竖卡 + 底部精灵留白） */
 :root[data-theme="death-stranding"] .desk-island {
   position: relative;
   z-index: 2;
   width: min(1320px, 100%);
-  max-width: 1320px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) 160px minmax(260px, 0.72fr);
-  grid-template-rows: 244px 132px 154px 190px auto;
-  column-gap: 0;
-  row-gap: 0;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 294px 128px 266px auto;
+  column-gap: 24px;
+  row-gap: 18px;
   align-items: stretch;
-  border-top: 1px solid var(--st-line-strong);
-  border-bottom: 1px solid var(--st-line-strong);
+  transform: none;
 }
 
-/* Flatten legacy two-column wrappers */
 :root[data-theme="death-stranding"] .desk-col-left,
 :root[data-theme="death-stranding"] .desk-left-upper,
 :root[data-theme="death-stranding"] .desk-col-right,
@@ -446,1539 +691,2673 @@
   display: contents;
 }
 
-/* Explicit Architectural Placement */
-:root[data-theme="death-stranding"] #desk-notes-slot     { grid-column: 1;     grid-row: 1 / 3; }
-:root[data-theme="death-stranding"] .closure-window-wrap { grid-column: 1;     grid-row: 3 / 5; }
-:root[data-theme="death-stranding"] #desk-photo-slot     { grid-column: 2 / 4; grid-row: 1; }
-:root[data-theme="death-stranding"] #desk-cd-slot        { grid-column: 2 / 4; grid-row: 2; }
-:root[data-theme="death-stranding"] #desk-calendar-slot  { grid-column: 2;     grid-row: 3; }
-:root[data-theme="death-stranding"] #desk-sticky-slot    { grid-column: 3;     grid-row: 3; }
-:root[data-theme="death-stranding"] #desk-github-slot    { grid-column: 2 / 4; grid-row: 4; }
-:root[data-theme="death-stranding"] #desk-card-slot      { grid-column: 1 / 4; grid-row: 5; }
-
-/* Strip ALL legacy card boxes, tilts, margins, shadows, and rounded frames */
-:root[data-theme="death-stranding"] .social-board,
-:root[data-theme="death-stranding"] .notes-stack,
-:root[data-theme="death-stranding"] .github-card,
-:root[data-theme="death-stranding"] .tear-calendar,
-:root[data-theme="death-stranding"] .sticky-note,
-:root[data-theme="death-stranding"] .cd-case {
+/* === 左上（Cols 1–5, Rows 1–2）：最新文章 — 彻底去外框，直浮于冷雾之上，仅首项/悬停态升起冷白光学玻璃 === */
+:root[data-theme="death-stranding"] #desk-notes-slot {
+  grid-column: 1 / span 5;
+  grid-row: 1 / span 2;
   position: relative;
-  margin: 0 !important;
-  border: none;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 4px 0 0;
+  border: 0;
   border-radius: 0;
   background: transparent;
   background-image: none;
+  box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  box-shadow: none;
-  transform: none !important;
-  transition: background-color 160ms var(--st-ease), border-color 160ms var(--st-ease);
+  transform: none;
+  overflow: visible;
 }
 
-:root[data-theme="death-stranding"] .social-board:hover,
-:root[data-theme="death-stranding"] .notes-stack:hover,
-:root[data-theme="death-stranding"] .github-card:hover,
-:root[data-theme="death-stranding"] .tear-calendar:hover,
-:root[data-theme="death-stranding"] .sticky-note:hover,
-:root[data-theme="death-stranding"] .cd-case:hover {
+:root[data-theme="death-stranding"] #desk-notes-slot:hover {
+  transform: none;
   box-shadow: none;
-  transform: none !important;
 }
 
-/* ── 3.1 Left Primary Top: Open Editorial Article Ledger (#desk-notes-slot) ── */
-:root[data-theme="death-stranding"] .notes-stack {
-  padding: 20px 32px 18px 4px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-right: 1px solid var(--st-line);
-  border-bottom: 1px solid var(--st-line);
-  overflow: hidden;
-}
-:root[data-theme="death-stranding"] .notes-stack::before,
-:root[data-theme="death-stranding"] .notes-stack::after {
-  display: none !important;
-}
 :root[data-theme="death-stranding"] .notes-head {
-  margin: 0 0 12px;
-  padding: 0 0 10px;
-  background: transparent;
-  border-bottom: 1px solid var(--st-line);
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--ds-line);
+  background: transparent;
+  background-image: none;
 }
+
 :root[data-theme="death-stranding"] .notes-head-title {
   display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
 }
-/* No eyebrow pill or badge clutter above/beside headings */
-:root[data-theme="death-stranding"] .notes-promo-tag,
-:root[data-theme="death-stranding"] .notes-badge {
-  display: none !important;
-}
-:root[data-theme="death-stranding"] .notes-promo-heading {
-  font-family: var(--st-font-display);
-  font-size: 19px;
-  font-weight: 600;
-  font-style: normal;
-  letter-spacing: 0.02em;
-  color: var(--st-ink);
-  text-shadow: none;
+
+/* 警示橙 7px 实心圆点（彻底摒弃旧版倾斜黄色贴纸） */
+:root[data-theme="death-stranding"] .notes-promo-tag {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ds-orange);
+  box-shadow: none;
+  font-size: 0;
+  color: transparent;
+  overflow: hidden;
   transform: none;
 }
-:root[data-theme="death-stranding"] .notes-promo-heading::after {
-  display: none;
+
+:root[data-theme="death-stranding"] .notes-promo-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  color: var(--ds-ink);
+  text-shadow: none;
 }
-:root[data-theme="death-stranding"] .notes-all {
-  font-family: var(--st-font-body);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--st-ink-soft);
-  border: none;
-  padding: 2px 0;
+
+:root[data-theme="death-stranding"] .notes-badge {
+  padding: 0;
+  border: 0;
   background: transparent;
-  font-variant-numeric: tabular-nums;
-  transition: color 150ms var(--st-ease);
+  font: 500 10.5px/1 var(--ds-font-mono);
+  letter-spacing: 0.1em;
+  color: var(--ds-ink-muted);
 }
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .notes-all:hover {
-    color: var(--st-cyan);
-    background: transparent;
-  }
+
+:root[data-theme="death-stranding"] .notes-badge::before {
+  content: "// ";
+  opacity: 0.6;
+}
+
+:root[data-theme="death-stranding"] .notes-all {
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font: 500 11.5px/1.2 var(--ds-font-mono);
+  color: var(--ds-ink-soft);
+  text-decoration: none;
+  transition: color 160ms var(--ds-ease), background 160ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .notes-all:hover {
+  color: var(--ds-ink);
+  background: rgba(255, 255, 255, 0.34);
 }
 
 :root[data-theme="death-stranding"] .notes-list {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 0;
-  flex: 1;
-  justify-content: center;
-}
-:root[data-theme="death-stranding"] .notes-item {
-  position: relative;
-  padding: 11px 12px 11px 14px;
-  border: none;
-  border-left: 2px solid transparent;
-  border-bottom: 1px solid var(--st-line);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  transition: background-color 160ms var(--st-ease), border-color 160ms var(--st-ease), color 160ms var(--st-ease);
-}
-:root[data-theme="death-stranding"] .notes-list li:last-child .notes-item {
-  border-bottom-color: transparent;
-}
-:root[data-theme="death-stranding"] .notes-item.is-latest {
-  border-left-color: var(--st-cyan);
-}
-:root[data-theme="death-stranding"] .notes-idx {
-  font-family: var(--st-font-display);
-  font-size: 13px;
-  font-weight: 500;
-  font-style: normal;
-  color: var(--st-ink-muted);
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  transform: none !important;
-  min-width: 24px;
-  width: auto;
-  height: auto;
+  gap: 4px;
+  margin: 10px 0 0;
   padding: 0;
-  font-variant-numeric: tabular-nums;
-}
-:root[data-theme="death-stranding"] .notes-idx::before,
-:root[data-theme="death-stranding"] .notes-idx::after {
-  display: none !important;
-}
-:root[data-theme="death-stranding"] .notes-item.is-latest .notes-idx {
-  color: var(--st-cyan);
-  font-weight: 700;
-}
-:root[data-theme="death-stranding"] .notes-title {
-  font-size: 15.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--st-ink);
-  transition: color 150ms var(--st-ease);
-}
-:root[data-theme="death-stranding"] .notes-desc {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--st-ink-soft);
-  margin-top: 3px;
-}
-/* Plain typographic metadata — zero noisy boxes around tags */
-:root[data-theme="death-stranding"] .notes-new-pill {
-  background: transparent;
-  color: var(--st-amber);
-  border: none;
-  padding: 0 2px;
-  font-family: var(--st-font-display);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-:root[data-theme="death-stranding"] .notes-mini-tags {
-  gap: 8px;
-}
-:root[data-theme="death-stranding"] .notes-mini-tags i {
-  background: transparent;
-  border: none;
-  padding: 0;
-  color: var(--st-ink-muted);
-  font-family: var(--st-font-body);
-  font-size: 12px;
-  font-style: normal;
-}
-:root[data-theme="death-stranding"] .notes-mini-tags i::before {
-  content: "· ";
-  opacity: 0.65;
-}
-:root[data-theme="death-stranding"] .notes-side {
-  font-family: var(--st-font-display);
-  font-size: 12.5px;
-  color: var(--st-ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-:root[data-theme="death-stranding"] .notes-arrow {
-  color: var(--st-ink-muted);
-  transition: transform 160ms var(--st-ease), color 160ms var(--st-ease);
+  list-style: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .notes-item:hover {
-    background: var(--st-surface-hover);
-    border-left-color: var(--st-cyan);
-    transform: none;
-    box-shadow: none;
-  }
-  :root[data-theme="death-stranding"] .notes-item:hover .notes-title {
-    color: var(--st-cyan);
-  }
-  :root[data-theme="death-stranding"] .notes-item:hover .notes-arrow {
-    color: var(--st-cyan);
-    transform: translate(2px, -2px);
-  }
+:root[data-theme="death-stranding"] .notes-list li {
+  border-bottom: 1px solid var(--ds-line);
+  padding-bottom: 4px;
+}
+
+:root[data-theme="death-stranding"] .notes-list li:last-child {
+  border-bottom: 0;
+}
+
+:root[data-theme="death-stranding"] .notes-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ds-ink);
+  text-decoration: none;
+  transition:
+    background 200ms var(--ds-ease),
+    border-color 200ms var(--ds-ease),
+    box-shadow 200ms var(--ds-ease);
+}
+
+/* 仅激活态（首篇）与悬停态浮起为轻透冷雾玻璃条 + 左侧 3px 警示橙/全息青标识线 */
+:root[data-theme="death-stranding"] .notes-item.is-latest {
+  border-color: rgba(255, 255, 255, 0.78);
+  border-left: 3px solid var(--ds-orange);
+  background: rgba(246, 250, 254, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 8px 24px rgba(15, 24, 34, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .notes-item.is-latest {
+  border-color: rgba(210, 228, 246, 0.18);
+  border-left: 3px solid var(--ds-orange);
+  background: rgba(22, 34, 48, 0.56);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+}
+
+:root[data-theme="death-stranding"] .notes-item:hover {
+  transform: none;
+  border-color: rgba(255, 255, 255, 0.72);
+  border-left-color: var(--ds-cyan);
+  background: rgba(246, 250, 254, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.80), 0 8px 22px rgba(15, 24, 34, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .notes-item:hover {
+  border-color: rgba(210, 228, 246, 0.16);
+  border-left-color: var(--ds-cyan);
+  background: rgba(24, 38, 54, 0.52);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+}
+
+:root[data-theme="death-stranding"] .notes-item.is-latest:hover {
+  border-left-color: var(--ds-orange);
+}
+
+:root[data-theme="death-stranding"] .notes-idx {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  width: auto !important;
+  height: auto !important;
+  padding: 2px 0 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font: 700 12px/1.25 var(--ds-font-mono);
+  color: var(--ds-ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:root[data-theme="death-stranding"] .notes-idx::after {
+  content: "//";
+  font-weight: 400;
+  color: var(--ds-ink-muted);
+}
+
+:root[data-theme="death-stranding"] .notes-item.is-latest .notes-idx {
+  color: var(--ds-ink);
+}
+
+:root[data-theme="death-stranding"] .notes-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+:root[data-theme="death-stranding"] .notes-row-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+:root[data-theme="death-stranding"] .notes-title {
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.38;
+  color: var(--ds-ink);
+  transition: color 160ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .notes-item:hover .notes-title {
+  color: var(--ds-cyan-ink);
+}
+
+:root[data-theme="death-stranding"] .notes-new-pill {
+  display: none;
+}
+
+:root[data-theme="death-stranding"] .notes-mini-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+:root[data-theme="death-stranding"] .notes-mini-tags i {
+  font-style: normal;
+  padding: 1.5px 6px;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.36);
+  font: 500 10px/1.2 var(--ds-font-sans);
+  color: var(--ds-ink-soft);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .notes-mini-tags i {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="death-stranding"] .notes-desc {
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--ds-ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+:root[data-theme="death-stranding"] .notes-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 2px;
+  font: 500 11px/1.2 var(--ds-font-mono);
+  color: var(--ds-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:root[data-theme="death-stranding"] .notes-arrow {
+  display: none;
 }
 
 :root[data-theme="death-stranding"] .notes-foot {
   display: none;
 }
 
-/* ── 3.2 Left Primary Bottom: Recessed Matte Interactive Console (#desk-terminal) ── */
-:root[data-theme="death-stranding"] .closure-window-wrap {
-  padding: 16px 32px 16px 4px;
-  margin: 0;
-  perspective: none;
-  border-right: 1px solid var(--st-line);
+/* === 中上（Cols 6–10, Row 1）：主视觉插画展窗（高透冷雾玻璃相框，原画 100% 清晰无破坏滤镜） === */
+:root[data-theme="death-stranding"] #desk-photo-slot {
+  grid-column: 6 / span 5;
+  grid-row: 1;
+  position: relative;
   display: flex;
-  align-items: center;
+  align-items: stretch;
+  justify-content: center;
+  height: 294px;
+  padding: 8px;
+  border: 1px solid var(--glass-mist-border);
+  border-radius: 12px;
+  background: var(--glass-mist-bg);
+  box-shadow: inset 0 1px 0 var(--glass-mist-rim), var(--glass-mist-shadow);
+  backdrop-filter: var(--glass-mist-filter);
+  -webkit-backdrop-filter: var(--glass-mist-filter);
 }
-:root[data-theme="death-stranding"] .closure-window-wrap.is-tilting {
-  transform: none;
-  will-change: auto;
-}
-:root[data-theme="death-stranding"] .desk-terminal.closure-window {
+
+:root[data-theme="death-stranding"] .photo-deck {
   width: 100%;
-  height: 312px;
-  min-height: 312px;
-  max-height: 312px;
-  margin: 0 !important;
-  box-sizing: border-box;
-  border-radius: 2px;
-  border: 1px solid var(--st-line);
+  height: 100%;
+  min-height: 0;
+}
+
+/* 去除旧版凌乱倾角宝丽来厚白底边，还原清透无损全画幅光学玻璃画框 */
+:root[data-theme="death-stranding"] .photo-card {
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   box-shadow: none;
-  background: var(--st-surface);
+  overflow: hidden;
+}
+
+:root[data-theme="death-stranding"] .photo-card.is-top {
   transform: none !important;
 }
-:root[data-theme="death-stranding"] .desk-terminal.closure-window.is-sleeping {
-  height: 312px;
-  min-height: 312px;
-  max-height: 312px;
-  border-width: 1px;
-}
-:root[data-theme="death-stranding"] .desk-terminal.closure-window::after {
-  display: none;
-}
-:root[data-theme="death-stranding"] .desk-terminal.closure-window:focus-within {
-  border-color: var(--st-cyan);
-  box-shadow: 0 0 0 1px var(--st-cyan-soft);
-}
-:root[data-theme="death-stranding"] .closure-titlebar {
-  background: var(--st-surface-recess);
-  border-bottom: 1px solid var(--st-line);
-  color: var(--st-ink);
-  padding: 7px 14px;
-}
-:root[data-theme="death-stranding"] .closure-win-brand {
-  font-family: var(--st-font-display);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--st-cyan);
-}
-:root[data-theme="death-stranding"] .closure-titlebar .term-title,
-:root[data-theme="death-stranding"] .closure-titlebar .closure-win-sep {
-  color: var(--st-ink-soft);
-  font-family: var(--st-font-mono);
-  font-size: 11.5px;
-}
-:root[data-theme="death-stranding"] .closure-subbar {
-  background: transparent;
-  border-bottom: 1px solid var(--st-line);
-  color: var(--st-ink-muted);
-  font-family: var(--st-font-mono);
-  font-size: 11px;
-  padding: 0 14px;
-}
-:root[data-theme="death-stranding"] .closure-arrows {
-  opacity: 0.45;
-}
-:root[data-theme="death-stranding"] .closure-freq {
-  color: var(--st-ink-soft);
-}
-:root[data-theme="death-stranding"] .cw-btn {
-  border-radius: 2px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--st-ink-soft);
-  transition: background-color 140ms var(--st-ease), color 140ms var(--st-ease), border-color 140ms var(--st-ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .cw-btn:hover {
-    border-color: var(--st-line-strong);
-    background: var(--st-surface-recess);
-    color: var(--st-ink);
-  }
-}
-:root[data-theme="death-stranding"] .desk-terminal.closure-window .term-body {
-  font-family: var(--st-font-mono);
-  font-size: 12px;
-  line-height: 1.5;
-  padding: 10px 14px;
-}
-:root[data-theme="death-stranding"] .term-sleep-veil {
-  background: var(--st-surface);
-  color: var(--st-ink);
-  gap: 10px;
-}
-:root[data-theme="death-stranding"] .term-sleep-ascii {
-  display: none;
-}
-:root[data-theme="death-stranding"] .term-sleep-badge {
-  border: 1px solid var(--st-line-strong);
-  color: var(--st-cyan);
-  background: transparent;
-  border-radius: 2px;
-  font-family: var(--st-font-display);
-  letter-spacing: 0.14em;
-}
-:root[data-theme="death-stranding"] .term-sleep-title {
-  font-family: var(--st-font-display);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--st-ink);
-}
-:root[data-theme="death-stranding"] .term-sleep-hint {
-  color: var(--st-ink-soft);
-  font-size: 12.5px;
-}
 
-/* ── 3.3 Right Top: Frameless Exhibition Visual Plate (#desk-photo-slot) ── */
-:root[data-theme="death-stranding"] .photo-stack {
-  height: 100%;
-  padding: 18px 4px 14px 32px;
-  border: none;
-  border-bottom: 1px solid var(--st-line);
-  background: transparent;
-}
-:root[data-theme="death-stranding"] .photo-deck {
-  position: relative;
-  height: 100%;
-  max-height: none;
-  aspect-ratio: auto;
-}
-/* 4 crisp Swiss architectural crop-marks framing the gallery plate */
-:root[data-theme="death-stranding"] .photo-deck::before,
-:root[data-theme="death-stranding"] .photo-deck::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  pointer-events: none;
-  z-index: 6;
-}
-:root[data-theme="death-stranding"] .photo-deck::before {
-  background:
-    linear-gradient(var(--st-crop), var(--st-crop)) top left / 10px 1px no-repeat,
-    linear-gradient(var(--st-crop), var(--st-crop)) top left / 1px 10px no-repeat,
-    linear-gradient(var(--st-crop), var(--st-crop)) top right / 10px 1px no-repeat,
-    linear-gradient(var(--st-crop), var(--st-crop)) top right / 1px 10px no-repeat;
-}
-:root[data-theme="death-stranding"] .photo-deck::after {
-  background:
-    linear-gradient(var(--st-crop), var(--st-crop)) bottom left / 10px 1px no-repeat,
-    linear-gradient(var(--st-crop), var(--st-crop)) bottom left / 1px 10px no-repeat,
-    linear-gradient(var(--st-crop), var(--st-crop)) bottom right / 10px 1px no-repeat,
-    linear-gradient(var(--st-crop), var(--st-crop)) bottom right / 1px 10px no-repeat;
-}
-:root[data-theme="death-stranding"] .photo-card {
-  border-radius: 0;
-  border: 1px solid var(--st-line);
-  background: var(--st-bg);
-  box-shadow: none;
-  padding: 0 0 26px 0;
-}
 :root[data-theme="death-stranding"] .photo-card:not(.is-top) {
   opacity: 0 !important;
-  pointer-events: none;
-}
-:root[data-theme="death-stranding"] .photo-card.is-top:not(.is-dragging):not(.is-flying) {
-  transform: none;
-  border-color: var(--st-line-strong);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .photo-card.is-top:not(.is-dragging):hover {
-    transform: none;
-    border-color: var(--st-cyan);
-    box-shadow: none;
-  }
-}
-:root[data-theme="death-stranding"] .photo-frame {
-  border-radius: 0;
-  background: var(--st-surface);
-}
-:root[data-theme="death-stranding"] .photo-caption {
-  inset: auto 0 2px 0;
-  padding: 0 2px;
-  font-family: var(--st-font-body);
-  font-size: 12px;
-  color: var(--st-ink-soft);
-}
-:root[data-theme="death-stranding"] .photo-index-btn {
-  border-radius: 0;
-  background: transparent;
-  color: var(--st-ink-soft);
-  font-family: var(--st-font-display);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  padding: 1px 4px;
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .photo-index-btn:hover {
-    color: var(--st-cyan);
-    background: transparent;
-  }
+  pointer-events: none !important;
+  transform: none !important;
 }
 
-/* ── 3.4 Right Upper-Mid: Inline Minimalist Sonic Deck (#desk-cd-slot) ── */
-:root[data-theme="death-stranding"] .cd-slot {
-  min-width: 0;
-  padding: 12px 4px 12px 32px;
-  border-bottom: 1px solid var(--st-line);
-  display: flex;
-  align-items: center;
+:root[data-theme="death-stranding"] .photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  filter: none !important;
 }
+
+:root[data-theme="death-stranding"] .photo-caption {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: rgba(14, 21, 30, 0.56);
+  backdrop-filter: blur(10px);
+  color: rgba(242, 247, 252, 0.92);
+  font: 500 10.5px/1.3 var(--ds-font-sans);
+}
+
+:root[data-theme="death-stranding"] .photo-caption a {
+  color: inherit;
+}
+
+:root[data-theme="death-stranding"] .photo-index-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(14, 21, 30, 0.58);
+  backdrop-filter: blur(10px);
+  color: #f0f5fa;
+  font: 600 10.5px/1.3 var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"] .photo-index-btn:hover {
+  border-color: var(--ds-cyan);
+  color: var(--ds-cyan);
+}
+
+/* === 中段（Cols 6–10, Row 2）：半透冷雾玻璃横向音乐播放器（圆形专辑盘 + 声波频谱 + 内联进度与音量） === */
+:root[data-theme="death-stranding"] #desk-cd-slot {
+  grid-column: 6 / span 5;
+  grid-row: 2;
+  min-width: 0;
+  height: 128px;
+  display: flex;
+  align-items: stretch;
+}
+
 :root[data-theme="death-stranding"] .cd-deck-stack {
   width: 100%;
   height: 100%;
-  min-width: 0;
+  min-height: 0;
 }
+
 :root[data-theme="death-stranding"] .cd-case {
-  width: 100%;
-  max-width: 100%;
-  height: 100%;
-  min-width: 0;
-  padding: 0;
-  grid-template-columns: 74px minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
-  overflow: hidden;
-  background: transparent;
-}
-:root[data-theme="death-stranding"] .cd-case::before,
-:root[data-theme="death-stranding"] .cd-case::after {
-  display: none !important;
-}
-:root[data-theme="death-stranding"] .cd-case.is-deck-back,
-:root[data-theme="death-stranding"] .cd-case.is-deck-deep {
-  opacity: 0 !important;
-  pointer-events: none;
-}
-:root[data-theme="death-stranding"] .cd-disc-stage {
-  width: 72px;
-  height: 72px;
-}
-:root[data-theme="death-stranding"] .cd-disc-slider {
-  top: 4px;
-  left: 4px;
-  width: 64px;
-  height: 64px;
-  transform: translate3d(6px, 0, 0);
-}
-:root[data-theme="death-stranding"] .cd-sleeve {
-  width: 68px;
-  height: 68px;
-  border-radius: 2px;
-  border: 1px solid var(--st-line-strong);
-  box-shadow: none;
-}
-:root[data-theme="death-stranding"] .cd-meta,
-:root[data-theme="death-stranding"] .smtc-panel,
-:root[data-theme="death-stranding"] .cd-head {
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-}
-:root[data-theme="death-stranding"] .cd-meta,
-:root[data-theme="death-stranding"] .smtc-panel {
-  flex: 1 1 0;
-}
-:root[data-theme="death-stranding"] .cd-title {
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--st-font-body);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--st-ink);
-}
-:root[data-theme="death-stranding"] .cd-time {
-  flex-shrink: 0;
-  font-family: var(--st-font-display);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--st-ink-muted);
-}
-:root[data-theme="death-stranding"] .cd-lyric-line {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12.5px;
-  color: var(--st-ink-soft);
-}
-:root[data-theme="death-stranding"] .cd-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 2px;
-  border: 1px solid var(--st-line);
-  background: transparent;
-  color: var(--st-ink-soft);
-  transition: border-color 150ms var(--st-ease), background-color 150ms var(--st-ease), color 150ms var(--st-ease), transform 120ms var(--st-ease);
-}
-:root[data-theme="death-stranding"] .cd-btn:active {
-  transform: scale(0.95);
-}
-:root[data-theme="death-stranding"] .cd-btn.is-play {
-  background: var(--st-ink);
-  border-color: var(--st-ink);
-  color: var(--st-bg);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .cd-btn:hover {
-    border-color: var(--st-cyan);
-    color: var(--st-cyan);
-  }
-  :root[data-theme="death-stranding"] .cd-btn.is-play:hover {
-    background: var(--st-cyan);
-    border-color: var(--st-cyan);
-    color: #ffffff;
-  }
-}
-:root[data-theme="death-stranding"] .cd-playlist-chip,
-:root[data-theme="death-stranding"] .cd-switch-pill,
-:root[data-theme="death-stranding"] .cd-mode-tag {
-  border-radius: 2px;
-  border: 1px solid var(--st-line);
-  background: transparent;
-  color: var(--st-ink-soft);
-  font-family: var(--st-font-body);
-  font-size: 11.5px;
-}
-:root[data-theme="death-stranding"] .cd-pl-dot {
-  background: var(--st-cyan);
-}
-:root[data-theme="death-stranding"] .cd-deck-bar {
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-/* ── 3.5 Right Lower-Mid Split: Chronometer (#desk-calendar-slot) | Now (#desk-sticky-slot) ── */
-:root[data-theme="death-stranding"] .tear-calendar {
-  padding: 14px 16px 14px 32px;
-  border-right: 1px solid var(--st-line);
-  border-bottom: 1px solid var(--st-line);
-  overflow: hidden;
-}
-:root[data-theme="death-stranding"] .tear-cal-btn {
-  padding: 0;
-  height: 100%;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  text-align: left;
-  align-items: flex-start;
-  transition: opacity 150ms var(--st-ease), transform 130ms var(--st-ease);
-}
-:root[data-theme="death-stranding"] .tear-cal-btn:active {
-  transform: scale(0.98);
-}
-:root[data-theme="death-stranding"] .tear-cal-top {
-  width: 100%;
-  padding: 0;
-  border: none;
-  font-family: var(--st-font-display);
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  color: var(--st-ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-:root[data-theme="death-stranding"] .tear-cal-wk {
-  color: var(--st-cyan);
-  background: transparent;
-  padding: 0;
-}
-:root[data-theme="death-stranding"] .tear-cal-day {
-  font-family: var(--st-font-display);
-  font-size: 50px;
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-  color: var(--st-ink);
-  font-variant-numeric: tabular-nums;
-  margin: 4px 0 2px;
-}
-:root[data-theme="death-stranding"] .tear-cal-wd {
-  font-size: 12px;
-  color: var(--st-ink-soft);
-}
-:root[data-theme="death-stranding"] .tear-cal-status {
-  margin-top: 4px;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  color: var(--st-ink-muted);
-  font-family: var(--st-font-body);
-  font-size: 11.5px;
-  justify-content: flex-start;
-}
-:root[data-theme="death-stranding"] .tear-cal-status i {
-  width: 5px;
-  height: 5px;
-  background: var(--st-emerald);
-}
-
-:root[data-theme="death-stranding"] .sticky-note {
-  padding: 14px 4px 14px 20px;
-  border-bottom: 1px solid var(--st-line);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-}
-:root[data-theme="death-stranding"] .sticky-note::before,
-:root[data-theme="death-stranding"] .sticky-note::after {
-  display: none !important;
-}
-:root[data-theme="death-stranding"] .sticky-head {
-  margin: 0 0 8px;
-  padding: 0;
-  background: transparent;
-  border: none;
-}
-:root[data-theme="death-stranding"] .sticky-label {
-  font-family: var(--st-font-display);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--st-ink);
-}
-:root[data-theme="death-stranding"] .sticky-date {
-  font-family: var(--st-font-display);
-  font-size: 11.5px;
-  color: var(--st-ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-:root[data-theme="death-stranding"] .sticky-list {
-  gap: 7px;
-  flex: 1;
-}
-:root[data-theme="death-stranding"] .sticky-list li {
-  font-size: 13px;
-  line-height: 1.48;
-  color: var(--st-ink-soft);
-  padding-left: 12px;
-  border: none;
-}
-:root[data-theme="death-stranding"] .sticky-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 7px;
-  width: 4px;
-  height: 4px;
-  background: var(--st-cyan);
-  border-radius: 0;
-}
-:root[data-theme="death-stranding"] .sticky-foot {
-  display: none;
-}
-
-/* ── 3.6 Right Bottom: Unboxed Activity Topographic Matrix (#desk-github-slot) ── */
-:root[data-theme="death-stranding"] .github-card {
-  padding: 14px 4px 14px 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-}
-:root[data-theme="death-stranding"] .github-card::before,
-:root[data-theme="death-stranding"] .github-card::after {
-  display: none !important;
-}
-:root[data-theme="death-stranding"] .gh-head {
-  margin: 0 0 8px;
-  padding: 0;
-  background: transparent;
-  border: none;
-}
-:root[data-theme="death-stranding"] .gh-user {
-  font-family: var(--st-font-display);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--st-ink);
-}
-:root[data-theme="death-stranding"] .gh-dot {
-  width: 5px;
-  height: 5px;
-  background: var(--st-cyan);
-  box-shadow: none;
-}
-:root[data-theme="death-stranding"] .gh-total {
-  font-family: var(--st-font-display);
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--st-ink);
-  background: transparent;
-  padding: 0;
-  font-variant-numeric: tabular-nums;
-}
-:root[data-theme="death-stranding"] .gh-grid {
-  padding: 0;
-  gap: 2.5px;
-  max-width: 454px;
-}
-:root[data-theme="death-stranding"] .gh-col {
-  gap: 2.5px;
-}
-:root[data-theme="death-stranding"] .gh-cell,
-:root[data-theme="death-stranding"] .gh-legend i {
-  border-radius: 1px;
-}
-/* Perceptual OKLCH scale: mineral mist → cerulean → amber beacon */
-:root[data-theme="death-stranding"] .gh-cell[data-level="0"],
-:root[data-theme="death-stranding"] .gh-legend i[data-level="0"] { background: rgba(17, 22, 26, 0.065); }
-:root[data-theme="death-stranding"] .gh-cell[data-level="1"],
-:root[data-theme="death-stranding"] .gh-legend i[data-level="1"] { background: rgba(0, 115, 173, 0.25); }
-:root[data-theme="death-stranding"] .gh-cell[data-level="2"],
-:root[data-theme="death-stranding"] .gh-legend i[data-level="2"] { background: rgba(0, 115, 173, 0.54); }
-:root[data-theme="death-stranding"] .gh-cell[data-level="3"],
-:root[data-theme="death-stranding"] .gh-legend i[data-level="3"] { background: #0073ad; }
-:root[data-theme="death-stranding"] .gh-cell[data-level="4"],
-:root[data-theme="death-stranding"] .gh-legend i[data-level="4"] { background: var(--st-amber); }
-
-:root[data-theme="death-stranding"][data-mode="dark"] .gh-cell[data-level="0"],
-:root[data-theme="death-stranding"][data-mode="dark"] .gh-legend i[data-level="0"] { background: rgba(226, 236, 244, 0.065); }
-:root[data-theme="death-stranding"][data-mode="dark"] .gh-cell[data-level="1"],
-:root[data-theme="death-stranding"][data-mode="dark"] .gh-legend i[data-level="1"] { background: rgba(56, 189, 248, 0.24); }
-:root[data-theme="death-stranding"][data-mode="dark"] .gh-cell[data-level="2"],
-:root[data-theme="death-stranding"][data-mode="dark"] .gh-legend i[data-level="2"] { background: rgba(56, 189, 248, 0.54); }
-:root[data-theme="death-stranding"][data-mode="dark"] .gh-cell[data-level="3"],
-:root[data-theme="death-stranding"][data-mode="dark"] .gh-legend i[data-level="3"] { background: #38bdf8; }
-:root[data-theme="death-stranding"][data-mode="dark"] .gh-cell[data-level="4"],
-:root[data-theme="death-stranding"][data-mode="dark"] .gh-legend i[data-level="4"] { background: #e8843c; }
-
-:root[data-theme="death-stranding"] .gh-foot {
-  padding: 6px 0 0;
-  font-family: var(--st-font-body);
-  font-size: 11.5px;
-  color: var(--st-ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── 3.7 Full-Width Bottom Kyle Cooper Poster Credit Colophon (#desk-card-slot) ── */
-:root[data-theme="death-stranding"] .social-board {
-  padding: 0;
-  border-top: 1px solid var(--st-line);
-  overflow: visible;
-}
-:root[data-theme="death-stranding"] .social-board::before,
-:root[data-theme="death-stranding"] .social-board::after {
-  display: none !important;
-}
-:root[data-theme="death-stranding"] .social-list {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0;
-  padding: 0;
-  width: 100%;
-}
-:root[data-theme="death-stranding"] .social-row {
-  display: flex;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 14px;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 15px 18px;
-  border: none;
-  border-right: 1px solid var(--st-line);
-  border-radius: 0;
-  background: transparent;
-  color: var(--st-ink);
-  font-family: var(--st-font-body);
-  font-size: 13.5px;
-  font-weight: 500;
-  transition: background-color 150ms var(--st-ease), color 150ms var(--st-ease);
-}
-:root[data-theme="death-stranding"] .social-row:last-child {
-  border-right: none;
-}
-:root[data-theme="death-stranding"] .social-ico {
-  width: 22px;
-  height: 22px;
-  border-radius: 0;
-  background: transparent;
-  border: none;
-  color: var(--st-ink-soft);
-}
-:root[data-theme="death-stranding"] .social-txt {
-  flex: 1;
-}
-:root[data-theme="death-stranding"] .social-txt b {
-  font-weight: 500;
-  font-size: 13.5px;
-  letter-spacing: 0.02em;
-}
-:root[data-theme="death-stranding"] .social-act {
-  font-family: var(--st-font-display);
-  font-size: 12px;
-  color: var(--st-ink-muted);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .social-row:hover {
-    background: var(--st-surface-hover);
-    color: var(--st-cyan);
-    transform: none;
-  }
-  :root[data-theme="death-stranding"] .social-row:hover .social-ico,
-  :root[data-theme="death-stranding"] .social-row:hover .social-act {
-    background: transparent;
-    color: var(--st-cyan);
-  }
-}
-:root[data-theme="death-stranding"] .social-row.is-copied {
-  background: rgba(19, 138, 99, 0.12);
-  color: var(--st-emerald);
-}
-:root[data-theme="death-stranding"] .social-row.is-copied .social-ico,
-:root[data-theme="death-stranding"] .social-row.is-copied .social-txt b,
-:root[data-theme="death-stranding"] .social-row.is-copied .social-act {
-  background: transparent;
-  color: var(--st-emerald);
+  height: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 10px;
+  background: rgba(224, 233, 242, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68), 0 10px 28px rgba(15, 24, 34, 0.14);
+  backdrop-filter: blur(18px) saturate(112%);
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  transform: none;
+  transition: border-color 180ms var(--ds-ease);
 }
 
-/* ==========================================================================
-   4. Reading Room — Pure Swiss Archival Folio (#space-articles)
-   ========================================================================== */
-:root[data-theme="death-stranding"] .reading-room {
-  background: var(--st-bg);
-}
-:root[data-theme="death-stranding"] .reading-room::before {
-  display: none;
-}
-:root[data-theme="death-stranding"] .reading-archive {
-  position: relative;
-  z-index: 2;
-  background: var(--st-surface);
-  border-right: 1px solid var(--st-line);
-  box-shadow: none;
-  padding-left: 0;
-}
-:root[data-theme="death-stranding"] .reading-archive::before,
-:root[data-theme="death-stranding"] .reading-archive::after {
-  display: none !important;
-}
-:root[data-theme="death-stranding"] .archive-head {
-  padding: 16px 16px 12px;
-  border-bottom: 1px solid var(--st-line);
-}
-:root[data-theme="death-stranding"] .back-desk-btn,
-:root[data-theme="death-stranding"] .archive-count,
-:root[data-theme="death-stranding"] .zen-btn {
-  border-radius: 2px;
-  border: 1px solid var(--st-line);
-  background: transparent;
-  color: var(--st-ink-soft);
-}
-:root[data-theme="death-stranding"] .archive-search {
-  border-radius: 2px;
-  border: 1px solid var(--st-line);
-  background: var(--st-bg);
-}
-:root[data-theme="death-stranding"] .archive-search:focus-within {
-  border-color: var(--st-cyan);
-  box-shadow: none;
-}
-:root[data-theme="death-stranding"] .archive-entry {
-  border: none;
-  border-left: 2px solid transparent;
-  border-bottom: 1px solid var(--st-line);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  transition: background-color 150ms var(--st-ease), border-color 150ms var(--st-ease);
-}
-:root[data-theme="death-stranding"] .archive-entry[aria-current="page"] {
-  background: var(--st-surface-hover);
-  border-left-color: var(--st-cyan);
-  box-shadow: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .archive-entry:hover {
-    transform: none;
-    background: var(--st-surface-hover);
-    border-left-color: var(--st-cyan);
-    box-shadow: none;
-  }
-}
-:root[data-theme="death-stranding"] .tag-chip {
-  border-radius: 2px;
-  border: 1px solid var(--st-line);
-  background: transparent;
-  color: var(--st-ink-soft);
-  font-family: var(--st-font-body);
-  font-size: 12px;
-}
-:root[data-theme="death-stranding"] .tag-chip.is-active {
-  background: var(--st-ink);
-  border-color: var(--st-ink);
-  color: var(--st-bg);
+:root[data-theme="death-stranding"][data-mode="dark"] .cd-case {
+  border-color: rgba(210, 228, 246, 0.18);
+  background: rgba(16, 25, 36, 0.50);
+  box-shadow: inset 0 1px 0 rgba(210, 228, 246, 0.14), 0 12px 30px rgba(0, 0, 0, 0.38);
 }
 
-:root[data-theme="death-stranding"] .post {
-  position: relative;
-  background: var(--st-surface);
-  border: 1px solid var(--st-line);
-  border-top: 2px solid var(--st-ink);
-  border-radius: 0;
-  box-shadow: none;
-}
-:root[data-theme="death-stranding"] .post::before {
-  display: none !important;
-}
-:root[data-theme="death-stranding"] .post h1 {
-  font-family: var(--st-font-display);
-  letter-spacing: -0.02em;
-  line-height: 1.18;
-  color: var(--st-ink);
-}
-:root[data-theme="death-stranding"] .post-doc-stamp {
-  border-radius: 0;
-  background: transparent;
-  color: var(--st-cyan);
-  border: none;
-  padding: 0;
-  font-family: var(--st-font-display);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-:root[data-theme="death-stranding"] .post-tag-pill {
-  border-radius: 2px;
-  border: 1px solid var(--st-line);
-  background: transparent;
-  color: var(--st-ink-soft);
-}
-:root[data-theme="death-stranding"] .post-callout {
-  border: 1px solid var(--st-line);
-  border-left: 2.5px solid var(--st-cyan);
-  border-radius: 0;
-  background: var(--st-surface-recess);
-}
-:root[data-theme="death-stranding"] .post-callout-tip {
-  border-left-color: var(--st-emerald);
-}
-:root[data-theme="death-stranding"] .post-callout-warning {
-  border-left-color: var(--st-amber);
-}
-:root[data-theme="death-stranding"] .post-callout-danger {
-  border-left-color: var(--st-crimson);
-}
-:root[data-theme="death-stranding"] .post-code {
-  border: 1px solid var(--st-line);
-  border-radius: 2px;
-  background: var(--st-bg);
-}
-:root[data-theme="death-stranding"] .post-code-bar {
-  background: var(--st-surface-recess);
-  border-bottom: 1px solid var(--st-line);
-  font-family: var(--st-font-mono);
-}
-:root[data-theme="death-stranding"] .outline-dock {
-  background: var(--st-surface);
-  border: 1px solid var(--st-line);
-  border-radius: 2px;
-  box-shadow: none;
-}
-:root[data-theme="death-stranding"] .reading-progress-fill,
-:root[data-theme="death-stranding"] .archive-foot-bar i {
-  background: var(--st-cyan);
-}
-
-/* ==========================================================================
-   5. Works & Chronicle (#space-projects — Strictly Scoped, Never Touches /friends/)
-   ========================================================================== */
-:root[data-theme="death-stranding"] .projects-surface {
-  background: var(--st-bg);
-}
-:root[data-theme="death-stranding"] #space-projects .shop-header {
-  border-bottom: 1px solid var(--st-line);
-  padding-bottom: 16px;
-}
-:root[data-theme="death-stranding"] #space-projects .shop-promo-badge {
-  display: none;
-}
-:root[data-theme="death-stranding"] #space-projects .shop-heading {
-  font-family: var(--st-font-display);
-  font-size: 26px;
-  font-weight: 600;
-  font-style: normal;
-  letter-spacing: -0.01em;
-  color: var(--st-ink);
-  text-shadow: none;
+:root[data-theme="death-stranding"] .cd-case.is-deck-top {
   transform: none;
 }
-:root[data-theme="death-stranding"] #space-projects .shop-count-pill {
-  border-radius: 0;
-  border: none;
-  background: transparent;
-  color: var(--st-ink-muted);
-  font-family: var(--st-font-display);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  padding: 0;
-}
-:root[data-theme="death-stranding"] #space-projects .shop-arrow-btn {
-  border-radius: 2px;
-  border: 1px solid var(--st-line);
-  background: transparent;
-  color: var(--st-ink-soft);
-  box-shadow: none;
-}
-:root[data-theme="death-stranding"] #space-projects .shop-card {
-  background: var(--st-surface);
-  border: 1px solid var(--st-line);
-  border-radius: 0;
-  box-shadow: none;
-}
-:root[data-theme="death-stranding"] #space-projects .shop-card.is-expanded {
-  border-color: var(--st-cyan);
-}
-:root[data-theme="death-stranding"] #space-projects .shop-card-body::after {
-  display: none !important;
-}
-:root[data-theme="death-stranding"] #space-projects .shop-cover-badges .shop-sticker {
-  border-radius: 1px;
-  background: var(--st-ink);
-  color: var(--st-bg);
-  border: none;
-  box-shadow: none;
-  transform: none !important;
-  font-family: var(--st-font-display);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-}
-:root[data-theme="death-stranding"] #space-projects .shop-card-foot {
-  background: transparent;
-  border-top: 1px solid var(--st-line);
-}
-:root[data-theme="death-stranding"] #space-projects .shop-buy-btn {
-  border-radius: 2px;
-  background: transparent;
-  border: 1px solid var(--st-line-strong);
-  color: var(--st-ink);
-  box-shadow: none;
-  transition: background-color 150ms var(--st-ease), border-color 150ms var(--st-ease), color 150ms var(--st-ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] #space-projects .shop-buy-btn:hover {
-    background: var(--st-ink);
-    border-color: var(--st-ink);
-    color: var(--st-bg);
-  }
-}
-:root[data-theme="death-stranding"] #space-projects .shop-buy-tag {
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  border: none;
-  font-family: var(--st-font-display);
-  opacity: 0.72;
-}
-:root[data-theme="death-stranding"] #space-projects .tl-badge {
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-  color: var(--st-cyan);
-  padding: 0;
-  font-family: var(--st-font-display);
-  letter-spacing: 0.12em;
-}
-:root[data-theme="death-stranding"] #space-projects .tl-wire {
-  height: 1px;
-  background: var(--st-line-strong);
-}
-:root[data-theme="death-stranding"] #space-projects .tl-beacon {
-  border-radius: 0;
-  border-color: var(--st-ink);
-  background: var(--st-bg);
-}
-:root[data-theme="death-stranding"] #space-projects .tl-beacon i {
-  border-radius: 0;
-  background: var(--st-cyan);
-}
-:root[data-theme="death-stranding"] #space-projects .tl-card {
-  background: transparent;
-  border: none;
-  border-top: 1px solid var(--st-line);
-  border-radius: 0;
-  box-shadow: none;
-  padding: 14px 4px 8px;
+
+/* 彻底隐藏非活跃背卡，100% 杜绝半透玻璃后方文字重影透出 */
+:root[data-theme="death-stranding"] .cd-case.is-deck-back {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate3d(0, 4px, 0) scale(0.98) !important;
 }
 
-/* ==========================================================================
-   6. Original 5-Axis Geometric Strand Compass Guide (#closure-guide)
-   ========================================================================== */
-:root[data-theme="death-stranding"] .closure-guide {
-  right: 22px;
-  bottom: 22px;
+:root[data-theme="death-stranding"] .cd-case.is-deck-top:hover {
+  border-color: rgba(255, 255, 255, 0.80);
 }
-:root[data-theme="death-stranding"] .closure-avatar-btn {
-  width: 48px;
-  height: 48px;
+
+/* 圆形专辑封面盘（对齐参考图左侧圆形唱片造型） */
+:root[data-theme="death-stranding"] .cd-disc-stage {
+  width: 74px;
+  height: 74px;
+}
+
+:root[data-theme="death-stranding"] .cd-disc-slider {
+  display: none;
+}
+
+:root[data-theme="death-stranding"] .cd-sleeve {
+  width: 74px;
+  height: 74px;
   border-radius: 50%;
-  background: var(--st-surface-tint);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--st-line-strong);
-  box-shadow: none;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  color: var(--st-ink);
-  transition: border-color 160ms var(--st-ease), color 160ms var(--st-ease), transform 140ms var(--st-ease);
-}
-:root[data-theme="death-stranding"] .closure-avatar-btn:active {
-  transform: scale(0.94);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .closure-avatar-btn:hover {
-    border-color: var(--st-cyan);
-    color: var(--st-cyan);
-  }
-}
-/* Hide raster sprites; render pure original inline SVG compass */
-:root[data-theme="death-stranding"] .closure-avatar-btn .closure-sprite {
-  display: none !important;
-}
-:root[data-theme="death-stranding"] .ds-compass-svg {
-  width: 34px;
-  height: 34px;
-  display: block;
-}
-:root[data-theme="death-stranding"] .ds-compass-outer {
-  transform-origin: 22px 22px;
-  animation: st-compass-spin 28s linear infinite;
-}
-:root[data-theme="death-stranding"] .ds-compass-core {
-  fill: var(--st-cyan);
-}
-:root[data-theme="death-stranding"] .closure-avatar-btn.is-scanning .ds-compass-core {
-  fill: var(--st-amber);
-}
-:root[data-theme="death-stranding"] .closure-avatar-btn.is-scanning .ds-compass-arms {
-  transform-origin: 22px 22px;
-  animation: st-compass-pulse 560ms var(--st-ease);
-}
-@keyframes st-compass-spin {
-  to { transform: rotate(360deg); }
-}
-@keyframes st-compass-pulse {
-  0% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.16) rotate(36deg); }
-  100% { transform: scale(1) rotate(72deg); }
-}
-
-:root[data-theme="death-stranding"] .closure-pill,
-:root[data-theme="death-stranding"] .closure-theme-btn {
-  border-radius: 2px;
-  border: 1px solid var(--st-line-strong);
-  background: var(--st-surface);
-  color: var(--st-ink);
-  box-shadow: none;
-  font-family: var(--st-font-body);
-}
-:root[data-theme="death-stranding"] .closure-pill.is-active {
-  background: var(--st-ink);
-  border-color: var(--st-ink);
-  color: var(--st-bg);
-}
-:root[data-theme="death-stranding"] .closure-pill.is-active .cg-en {
-  color: var(--st-bg);
-  opacity: 0.72;
-}
-:root[data-theme="death-stranding"] .closure-theme-btn {
-  border-color: var(--st-cyan);
-}
-:root[data-theme="death-stranding"] .closure-theme-btn .cg-dot {
-  background: var(--st-cyan);
-}
-
-/* ==========================================================================
-   7. Original Kyle Cooper Exhibition Poster Intro (#sanctuary-intro)
-   ========================================================================== */
-:root[data-theme="death-stranding"] .sanctuary-intro {
-  background: var(--st-bg);
-  color: var(--st-ink);
-}
-:root[data-theme="death-stranding"] .sanctuary-intro .si-door {
-  background: var(--st-bg);
-  border-color: var(--st-line-strong);
-}
-:root[data-theme="death-stranding"] .ds-intro-stage {
-  position: absolute;
-  inset: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 6px 18px rgba(15, 24, 34, 0.22);
   overflow: hidden;
-  pointer-events: none;
 }
-:root[data-theme="death-stranding"] .ds-intro-vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 75% 65% at 50% 42%, transparent 0%, rgba(17, 22, 26, 0.06) 100%);
-}
-:root[data-theme="death-stranding"][data-mode="dark"] .ds-intro-vignette {
-  background: radial-gradient(ellipse 72% 62% at 50% 42%, rgba(56, 189, 248, 0.035) 0%, rgba(5, 7, 10, 0.52) 100%);
-}
-:root[data-theme="death-stranding"] .ds-intro-dash {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  opacity: 0.45;
-}
-:root[data-theme="death-stranding"] .ds-intro-dash::before,
-:root[data-theme="death-stranding"] .ds-intro-dash::after {
-  content: "";
-  position: absolute;
-  background: var(--st-crop);
-}
-:root[data-theme="death-stranding"] .ds-intro-dash::before { top: 6.5px; left: 0; right: 0; height: 1px; }
-:root[data-theme="death-stranding"] .ds-intro-dash::after  { left: 6.5px; top: 0; bottom: 0; width: 1px; }
-:root[data-theme="death-stranding"] .ds-intro-dash.is-tl { top: 28px; left: 32px; }
-:root[data-theme="death-stranding"] .ds-intro-dash.is-tr { top: 28px; right: 32px; }
-:root[data-theme="death-stranding"] .ds-intro-dash.is-bl { bottom: 28px; left: 32px; }
-:root[data-theme="death-stranding"] .ds-intro-dash.is-br { bottom: 28px; right: 32px; }
 
-:root[data-theme="death-stranding"] .ds-intro-hud {
-  padding: 26px 56px;
-  font-family: var(--st-font-display);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: var(--st-ink-soft);
+:root[data-theme="death-stranding"] .cd-sleeve-fallback {
+  background: radial-gradient(circle at 32% 28%, #5b7288, #223241);
+  color: rgba(244, 248, 252, 0.90);
 }
-:root[data-theme="death-stranding"] .ds-intro-index,
-:root[data-theme="death-stranding"] .ds-intro-colophon {
-  opacity: 0.78;
+
+:root[data-theme="death-stranding"] .cd-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
 }
-:root[data-theme="death-stranding"] .ds-intro-clock {
+
+:root[data-theme="death-stranding"] .cd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+:root[data-theme="death-stranding"] .cd-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ds-ink);
+}
+
+:root[data-theme="death-stranding"] .cd-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+/* 16 柱冷白精密声波频谱 */
+:root[data-theme="death-stranding"] .cd-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+
+:root[data-theme="death-stranding"] .cd-eq i {
+  display: block;
+  width: 1.8px;
+  height: 4px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.72);
+  transition: height 200ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .cd-eq i:nth-child(2n) { height: 7px; }
+:root[data-theme="death-stranding"] .cd-eq i:nth-child(3n) { height: 11px; }
+:root[data-theme="death-stranding"] .cd-eq i:nth-child(5n) { height: 15px; }
+:root[data-theme="death-stranding"] .cd-eq i:nth-child(7n) { height: 9px; }
+
+:root[data-theme="death-stranding"] .cd-case.is-playing .cd-eq i {
+  background: #ffffff;
+  animation: ds-eq-bar 780ms ease-in-out infinite alternate;
+}
+
+:root[data-theme="death-stranding"] .cd-case.is-playing .cd-eq i:nth-child(2n) { animation-delay: 110ms; }
+:root[data-theme="death-stranding"] .cd-case.is-playing .cd-eq i:nth-child(3n) { animation-delay: 230ms; }
+:root[data-theme="death-stranding"] .cd-case.is-playing .cd-eq i:nth-child(5n) { animation-delay: 340ms; }
+
+:root[data-theme="death-stranding"] .cd-time {
+  font: 600 10.5px/1 var(--ds-font-mono);
+  color: var(--ds-ink-soft);
   font-variant-numeric: tabular-nums;
 }
-:root[data-theme="death-stranding"] .si-theme-switch {
-  border-radius: 2px;
-  border: 1px solid var(--st-line-strong) !important;
-  background: transparent !important;
-  color: var(--st-ink) !important;
-  box-shadow: none !important;
-  font-family: var(--st-font-body);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  padding: 4px 11px;
-  transition: border-color 150ms var(--st-ease), color 150ms var(--st-ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .si-theme-switch:hover {
-    border-color: var(--st-cyan) !important;
-    color: var(--st-cyan) !important;
-  }
+
+:root[data-theme="death-stranding"] .cd-lyric-line {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--ds-ink-soft);
 }
 
-:root[data-theme="death-stranding"] .ds-intro-center {
+:root[data-theme="death-stranding"] .cd-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+:root[data-theme="death-stranding"] .cd-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ds-ink);
+  transition: background 160ms var(--ds-ease), color 160ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .cd-btn:hover {
+  background: rgba(255, 255, 255, 0.38);
+  color: var(--ds-ink);
+}
+
+:root[data-theme="death-stranding"] .cd-btn.is-play {
+  width: 26px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #17212b;
+  box-shadow: 0 2px 8px rgba(15, 24, 34, 0.16);
+}
+
+:root[data-theme="death-stranding"] .cd-case.is-playing .cd-btn.is-play {
+  background: var(--ds-orange);
+  color: #ffffff;
+}
+
+:root[data-theme="death-stranding"] .cd-vol-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 0 6px 0 2px;
+  height: 22px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .cd-vol-wrap {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="death-stranding"] .cd-mute-btn {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  background: transparent;
+  color: var(--ds-ink-soft);
+}
+
+:root[data-theme="death-stranding"] .cd-vol {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 52px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    var(--ds-ink) 0%,
+    var(--ds-ink) var(--vol-pct, 65%),
+    rgba(23, 33, 43, 0.18) var(--vol-pct, 65%)
+  );
+  cursor: pointer;
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .cd-vol {
+  background: linear-gradient(
+    90deg,
+    #edf4fa 0%,
+    #edf4fa var(--vol-pct, 65%),
+    rgba(220, 236, 252, 0.20) var(--vol-pct, 65%)
+  );
+}
+
+:root[data-theme="death-stranding"] .cd-vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(23, 33, 43, 0.35);
+}
+
+/* 细白内联进度条 */
+:root[data-theme="death-stranding"] .cd-seek-row {
+  display: flex;
+  align-items: center;
+  padding: 1px 0;
+}
+
+:root[data-theme="death-stranding"] .cd-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ffffff var(--seek-pct, 0%),
+    rgba(255, 255, 255, 0.34) var(--seek-pct, 0%)
+  );
+  cursor: pointer;
+  outline: none;
+}
+
+:root[data-theme="death-stranding"] .cd-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 5px rgba(15, 24, 34, 0.34);
+}
+
+:root[data-theme="death-stranding"] .cd-deck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+}
+
+:root[data-theme="death-stranding"] .cd-playlist-chip,
+:root[data-theme="death-stranding"] .cd-switch-pill {
+  height: 19px;
+  padding: 0 6px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--ds-ink-soft);
+  font: 600 9.5px/1 var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .cd-playlist-chip,
+:root[data-theme="death-stranding"][data-mode="dark"] .cd-switch-pill {
+  border-color: rgba(210, 228, 246, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+:root[data-theme="death-stranding"] .cd-pl-dot { background: var(--ds-orange); }
+:root[data-theme="death-stranding"] .cd-mode-tag {
+  padding: 2px 5px;
+  border: 0;
+  background: transparent;
+  font: 600 9.5px/1 var(--ds-font-mono);
+  color: var(--ds-ink-muted);
+}
+
+/* === 右上（Cols 11–12, Row 1）：独立圆形瑞士表盘日历 + 四角微弱 + 十字锚点 === */
+:root[data-theme="death-stranding"] #desk-calendar-slot {
+  grid-column: 11 / span 2;
+  grid-row: 1;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 12px 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+  overflow: visible;
+}
+
+:root[data-theme="death-stranding"] #desk-calendar-slot::before,
+:root[data-theme="death-stranding"] #desk-calendar-slot::after {
+  content: "+";
+  position: absolute;
+  font: 400 13px/1 var(--ds-font-mono);
+  color: var(--ds-ink-muted);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+:root[data-theme="death-stranding"] #desk-calendar-slot::before { top: 4px; left: 4px; }
+:root[data-theme="death-stranding"] #desk-calendar-slot::after { bottom: 38px; right: 4px; }
+
+:root[data-theme="death-stranding"] #desk-calendar-slot:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="death-stranding"] .tear-cal-btn {
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  max-width: 760px;
-  padding: 24px;
+  justify-content: center;
+  gap: 14px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--ds-ink);
 }
-:root[data-theme="death-stranding"] .ds-intro-mark {
-  width: 34px;
-  height: 34px;
-  color: var(--st-ink);
-  margin-bottom: 22px;
+
+:root[data-theme="death-stranding"] .tear-cal-top {
+  display: none;
 }
-:root[data-theme="death-stranding"] .ds-intro-title-mask {
-  overflow: hidden;
-  padding: 4px 0;
-}
-:root[data-theme="death-stranding"] .ds-intro-title {
-  margin: 0;
-  font-family: var(--st-font-display);
-  font-size: clamp(40px, 6.2vw, 72px);
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-indent: 0.24em;
-  line-height: 1.08;
-  color: var(--st-ink);
-  animation: st-mask-rise 680ms var(--st-ease-expo) both;
-}
-@keyframes st-mask-rise {
-  from {
-    opacity: 0;
-    transform: translateY(104%);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-:root[data-theme="death-stranding"] .ds-intro-rule {
-  display: block;
-  width: 112px;
-  height: 1px;
-  background: var(--st-line-strong);
-  margin: 22px 0 18px;
-}
-:root[data-theme="death-stranding"] .ds-intro-sub {
-  margin: 0 0 34px;
-  font-family: var(--st-font-body);
-  font-size: 13.5px;
-  letter-spacing: 0.22em;
-  text-indent: 0.22em;
-  color: var(--st-ink-soft);
-}
-:root[data-theme="death-stranding"] .ds-intro-cta {
+
+/* 真正独立的圆形磨砂冷雾玻璃瑞士表盘 */
+:root[data-theme="death-stranding"] .tear-cal-center {
   position: relative;
+  width: 164px;
+  height: 164px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  background: radial-gradient(circle at 35% 24%, rgba(255, 255, 255, 0.78), rgba(224, 232, 240, 0.44));
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 8px rgba(15, 24, 34, 0.06),
+    0 14px 32px rgba(15, 24, 34, 0.11);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: transform 220ms var(--ds-ease), border-color 200ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .tear-cal-center {
+  border-color: rgba(210, 228, 246, 0.24);
+  background: radial-gradient(circle at 35% 24%, rgba(32, 48, 66, 0.74), rgba(14, 22, 32, 0.56));
+  box-shadow: inset 0 1px 2px rgba(214, 234, 252, 0.16), 0 16px 36px rgba(0, 0, 0, 0.44);
+}
+
+:root[data-theme="death-stranding"] .tear-cal-btn:hover .tear-cal-center {
+  transform: translateY(-2px);
+  border-color: var(--ds-cyan-line);
+}
+
+:root[data-theme="death-stranding"] .ds-cal-dial {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+:root[data-theme="death-stranding"] .ds-cal-track {
+  fill: none;
+  stroke: rgba(23, 33, 43, 0.07);
+  stroke-width: 1;
+}
+
+:root[data-theme="death-stranding"] .ds-cal-ticks line {
+  stroke: rgba(23, 33, 43, 0.24);
+  stroke-width: 0.9;
+}
+
+:root[data-theme="death-stranding"] .ds-cal-ticks line.is-major {
+  stroke: rgba(23, 33, 43, 0.44);
+  stroke-width: 1.1;
+}
+
+:root[data-theme="death-stranding"] .ds-cal-ticks line.is-cardinal {
+  stroke: rgba(23, 33, 43, 0.78);
+  stroke-width: 1.8;
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .ds-cal-ticks line {
+  stroke: rgba(214, 232, 248, 0.22);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .ds-cal-ticks line.is-major {
+  stroke: rgba(214, 232, 248, 0.44);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .ds-cal-ticks line.is-cardinal {
+  stroke: rgba(238, 246, 254, 0.84);
+}
+
+:root[data-theme="death-stranding"] .ds-cal-arc {
+  fill: none;
+  stroke: rgba(23, 33, 43, 0.16);
+  stroke-width: 1.4;
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .ds-cal-arc {
+  stroke: rgba(56, 189, 248, 0.46);
+}
+
+:root[data-theme="death-stranding"] .tear-cal-day {
+  position: relative;
+  z-index: 1;
+  font: 700 42px/1 var(--ds-font-sans);
+  letter-spacing: -0.04em;
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="death-stranding"] .tear-cal-wd {
+  position: relative;
+  z-index: 1;
+  margin-top: 6px;
+  font: 500 11px/1 var(--ds-font-mono);
+  color: var(--ds-ink-soft);
+}
+
+:root[data-theme="death-stranding"] .tear-cal-term {
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+  padding: 1.5px 5px;
+  border-radius: 3px;
+  background: var(--ds-orange-soft);
+  color: var(--ds-orange);
+  font: 600 9px/1 var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"] .tear-cal-status {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 240px;
-  height: 44px;
-  padding: 0 32px;
-  border: none;
-  background: transparent;
-  color: var(--st-ink);
-  cursor: pointer;
-  font-family: var(--st-font-body);
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.26em;
-  text-indent: 0.26em;
-  transition: color 180ms var(--st-ease), transform 140ms var(--st-ease);
-}
-:root[data-theme="death-stranding"] .ds-intro-cta:active {
-  transform: scale(0.975);
-}
-:root[data-theme="death-stranding"] .ds-cta-flare {
-  position: absolute;
-  left: -32px;
-  right: -32px;
-  bottom: 0;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent 0%, var(--st-cyan) 22%, var(--st-cyan-hi) 50%, var(--st-cyan) 78%, transparent 100%);
-  box-shadow: 0 0 14px var(--st-cyan-glow);
-  transition: transform 220ms var(--st-ease), opacity 220ms var(--st-ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="death-stranding"] .ds-intro-cta:hover {
-    color: var(--st-cyan);
-  }
-  :root[data-theme="death-stranding"] .ds-intro-cta:hover .ds-cta-flare {
-    transform: scaleX(1.12);
-  }
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--glass-mist-border);
+  border-radius: 99px;
+  background: var(--glass-mist-bg);
+  backdrop-filter: blur(12px);
+  font: 500 10px/1 var(--ds-font-mono);
+  color: var(--ds-ink-soft);
 }
 
-/* ==========================================================================
-   8. Space Transition — Minimalist Strand Horizon Sweep
-   ========================================================================== */
-:root[data-theme="death-stranding"] .space-transition .run-actor,
-:root[data-theme="death-stranding"] .space-transition .run-trail,
-:root[data-theme="death-stranding"] .space-transition .run-marquee {
-  display: none !important;
+:root[data-theme="death-stranding"] .tear-cal-status i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ds-cyan-ink);
 }
-:root[data-theme="death-stranding"] .space-transition .run-curtain-fill {
-  background: var(--st-bg);
-  opacity: 0.96;
+
+:root[data-theme="death-stranding"] .tear-cal-status.is-today i {
+  background: var(--ds-orange);
 }
-:root[data-theme="death-stranding"] .space-transition .run-band {
-  background: var(--st-cyan);
-  width: 2px;
-  box-shadow: 0 0 14px var(--st-cyan-glow);
+
+/* === 右中（Cols 11–12, Row 2）：NOW // 近况 竖向半透冷雾玻璃状态卡 === */
+:root[data-theme="death-stranding"] #desk-sticky-slot {
+  grid-column: 11 / span 2;
+  grid-row: 2 / span 2;
+  align-self: start;
+  min-height: 196px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  padding: 14px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.50);
+  border-radius: 10px;
+  background: rgba(226, 234, 242, 0.30);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.64), 0 12px 28px rgba(15, 24, 34, 0.14);
+  backdrop-filter: blur(18px) saturate(112%);
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  color: var(--ds-ink);
+  transform: none;
+  transition: border-color 180ms var(--ds-ease);
 }
-:root[data-theme="death-stranding"] .space-transition .shutter-badge {
-  border-radius: 0;
-  border: none;
-  border-bottom: 1.5px solid var(--st-cyan);
-  background: transparent;
-  color: var(--st-ink);
-  box-shadow: none;
-  padding: 6px 24px;
+
+:root[data-theme="death-stranding"][data-mode="dark"] #desk-sticky-slot {
+  border-color: rgba(210, 228, 246, 0.18);
+  background: rgba(16, 25, 36, 0.48);
+  box-shadow: inset 0 1px 0 rgba(210, 228, 246, 0.14), 0 12px 28px rgba(0, 0, 0, 0.38);
 }
-:root[data-theme="death-stranding"] .space-transition .shutter-onair {
+
+:root[data-theme="death-stranding"] #desk-sticky-slot::before,
+:root[data-theme="death-stranding"] #desk-sticky-slot::after {
   display: none;
 }
-:root[data-theme="death-stranding"] .space-transition .shutter-title {
-  font-family: var(--st-font-display);
+
+:root[data-theme="death-stranding"] #desk-sticky-slot:hover {
+  transform: none;
+  border-color: rgba(255, 255, 255, 0.78);
+}
+
+:root[data-theme="death-stranding"] .sticky-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(23, 33, 43, 0.14);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .sticky-head {
+  border-bottom-color: rgba(214, 232, 248, 0.14);
+}
+
+:root[data-theme="death-stranding"] .sticky-label {
+  font: 700 10.5px/1 var(--ds-font-mono);
+  letter-spacing: 0.08em;
+  color: var(--ds-ink);
+}
+
+:root[data-theme="death-stranding"] .sticky-date {
+  font: 500 9.5px/1 var(--ds-font-mono);
+  color: var(--ds-ink-muted);
+}
+
+:root[data-theme="death-stranding"] .sticky-list {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-theme="death-stranding"] .sticky-list li {
+  position: relative;
+  padding: 0 0 7px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--ds-ink);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.32);
+}
+
+:root[data-theme="death-stranding"] .sticky-list li::before {
+  display: none;
+}
+
+:root[data-theme="death-stranding"] .sticky-list li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 68%;
+  height: 2px;
+  background: rgba(23, 33, 43, 0.34);
+}
+
+:root[data-theme="death-stranding"] .sticky-list li:nth-child(2)::after { width: 52%; }
+:root[data-theme="death-stranding"] .sticky-list li:nth-child(3)::after { width: 82%; }
+
+:root[data-theme="death-stranding"][data-mode="dark"] .sticky-list li {
+  border-bottom-color: rgba(214, 232, 248, 0.12);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .sticky-list li::after {
+  background: rgba(214, 232, 248, 0.42);
+}
+
+:root[data-theme="death-stranding"] .sticky-foot {
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font: 500 9.5px/1.4 var(--ds-font-mono);
+  letter-spacing: 0.06em;
+  color: rgba(238, 245, 252, 0.86);
+}
+
+/* === 左下（Cols 1–5, Row 3）：GitHub 贡献热力图 — Tier-2 烟熏暗色玻璃 + 圆形微光矩阵 === */
+:root[data-theme="death-stranding"] #desk-github-slot {
+  grid-column: 1 / span 5;
+  grid-row: 3;
+  height: 266px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--glass-smoked-border);
+  border-radius: 10px;
+  background: var(--glass-smoked-bg);
+  box-shadow: inset 0 1px 0 var(--glass-smoked-rim), var(--glass-smoked-shadow);
+  backdrop-filter: var(--glass-smoked-filter);
+  -webkit-backdrop-filter: var(--glass-smoked-filter);
+  color: var(--smoked-ink);
+  transform: none;
+  overflow: hidden;
+  --gh-0: rgba(214, 230, 246, 0.13);
+  --gh-1: rgba(188, 208, 226, 0.34);
+  --gh-2: rgba(126, 204, 236, 0.56);
+  --gh-3: #5ec8f2;
+  --gh-4: #a8ecff;
+  transition: border-color 180ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] #desk-github-slot:hover {
+  transform: none;
+  border-color: var(--ds-cyan-line);
+  box-shadow: inset 0 1px 0 var(--glass-smoked-rim), var(--glass-smoked-shadow);
+}
+
+:root[data-theme="death-stranding"] .gh-head {
+  padding: 12px 16px 10px;
+  background: transparent;
+  border-bottom: 1px solid var(--smoked-line);
+  font: 600 10.5px/1 var(--ds-font-mono);
+  letter-spacing: 0.08em;
+}
+
+:root[data-theme="death-stranding"] .gh-user { color: var(--smoked-ink); }
+:root[data-theme="death-stranding"] .gh-user:hover { color: var(--ds-cyan); }
+:root[data-theme="death-stranding"] .gh-dot { display: none; }
+:root[data-theme="death-stranding"] .gh-total {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--smoked-soft);
+}
+:root[data-theme="death-stranding"] .gh-total::after {
+  content: " CONTRIBUTIONS";
+  font-size: 9.5px;
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+:root[data-theme="death-stranding"] .gh-stale-pill {
+  border: 1px solid var(--ds-orange-line);
+  background: var(--ds-orange-soft);
+  color: #ffb178;
+}
+
+:root[data-theme="death-stranding"] .gh-grid {
+  padding: 14px 16px;
+  gap: 5px;
+}
+
+:root[data-theme="death-stranding"] .gh-col {
+  gap: 5px;
+}
+
+/* 圆形微光矩阵（对齐参考图左下热力图圆点视觉） */
+:root[data-theme="death-stranding"] .gh-cell {
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+:root[data-theme="death-stranding"] .gh-cell[data-level="4"] {
+  box-shadow: 0 0 6px rgba(168, 236, 255, 0.36);
+}
+
+:root[data-theme="death-stranding"] .gh-foot {
+  padding: 10px 16px;
+  border-top: 1px solid var(--smoked-line);
+  background: transparent;
+  font: 500 10px/1 var(--ds-font-mono);
+  color: var(--smoked-muted);
+}
+
+/* === 中下（Cols 6–10, Row 3）：命令行终端 — Tier-2 烟熏暗色玻璃（与热力图严格齐平 266px，0px 休眠漂移） === */
+:root[data-theme="death-stranding"] .closure-window-wrap {
+  grid-column: 6 / span 5;
+  grid-row: 3;
+  position: relative;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+
+:root[data-theme="death-stranding"] .closure-window-wrap.is-tilting {
+  transform: none !important;
+  will-change: auto !important;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal.closure-window,
+:root[data-theme="death-stranding"] .desk-terminal.closure-window.is-sleeping {
+  height: 266px;
+  min-height: 266px;
+  max-height: 266px;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--glass-smoked-border);
+  border-radius: 10px;
+  background: rgba(11, 16, 23, 0.72);
+  box-shadow: inset 0 1px 0 var(--glass-smoked-rim), var(--glass-smoked-shadow);
+  backdrop-filter: blur(22px) brightness(92%);
+  -webkit-backdrop-filter: blur(22px) brightness(92%);
+  color: var(--smoked-ink);
+  overflow: hidden;
+  /* 强制暗底终端高对比语法变量（彻底修复浅色模式下暗灰字看不清问题） */
+  --ink: #edf4fa;
+  --muted: #b6c7d8;
+  --subtle: #8ca3b9;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --line-strong: rgba(214, 230, 246, 0.18);
+  --paper-soft: rgba(10, 16, 24, 0.92);
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .closure-titlebar {
+  height: 32px;
+  padding: 0 12px;
+  background: rgba(7, 11, 16, 0.42);
+  border-bottom: 1px solid var(--smoked-line);
+  color: var(--smoked-ink);
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .closure-win-icon { display: none; }
+
+:root[data-theme="death-stranding"] .desk-terminal .closure-win-brand {
+  font: 700 10px/1 var(--ds-font-mono);
+  letter-spacing: 0.14em;
+  color: var(--ds-orange);
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .closure-win-sep { color: var(--smoked-muted); }
+
+:root[data-theme="death-stranding"] .desk-terminal .term-title {
+  font: 500 10.5px/1 var(--ds-font-mono);
+  color: var(--smoked-soft);
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .closure-win-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .cw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid rgba(214, 230, 246, 0.16);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--smoked-soft);
+  font: 600 10.5px/1 var(--ds-font-mono);
+  transition: border-color 150ms var(--ds-ease), color 150ms var(--ds-ease), background 150ms var(--ds-ease);
+}
+
+/* 横向完整展示“复制”按钮，绝不折行裁切 */
+:root[data-theme="death-stranding"] .desk-terminal .cw-btn.is-copy {
+  display: inline-flex;
+  width: auto;
+  min-width: 44px;
+  padding: 0 8px;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .cw-btn:hover {
+  border-color: var(--ds-cyan-line);
+  background: rgba(56, 189, 248, 0.14);
+  color: #ffffff;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .cw-btn.is-copied {
+  border-color: var(--ds-orange-line);
+  background: var(--ds-orange-soft);
+  color: var(--ds-orange);
+}
+
+/* 隐藏次级伪点状导航栏，让终端区更加纯粹宽敞 */
+:root[data-theme="death-stranding"] .desk-terminal .closure-subbar {
+  display: none;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .term-body,
+:root[data-theme="death-stranding"] .desk-terminal .terminal-shell,
+:root[data-theme="death-stranding"] .terminal-modal .terminal-shell {
+  background: transparent;
+  color: #e8f1fa;
+  font-family: var(--ds-font-mono);
+  font-size: 11.8px;
+  line-height: 1.56;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .terminal-banner,
+:root[data-theme="death-stranding"] .terminal-modal .terminal-banner {
+  color: rgba(125, 211, 252, 0.85);
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .terminal-row.output,
+:root[data-theme="death-stranding"] .terminal-modal .terminal-row.output {
+  color: #c5d5e4;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .terminal-prompt,
+:root[data-theme="death-stranding"] .terminal-modal .terminal-prompt {
+  color: #7ee787;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .terminal-token-command,
+:root[data-theme="death-stranding"] .terminal-modal .terminal-token-command {
+  color: #67d0ff;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .terminal-token-string,
+:root[data-theme="death-stranding"] .terminal-modal .terminal-token-string {
+  color: #f6b272;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .terminal-token-option,
+:root[data-theme="death-stranding"] .terminal-modal .terminal-token-option {
+  color: #ffa657;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .terminal-token-path,
+:root[data-theme="death-stranding"] .terminal-modal .terminal-token-path {
+  color: #9cdbff;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .terminal-input-ink,
+:root[data-theme="death-stranding"] .terminal-modal .terminal-input-ink {
+  color: #f3f7fb;
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .term-sleep-veil {
+  background: rgba(9, 14, 21, 0.90);
+  backdrop-filter: blur(12px);
+  color: var(--smoked-ink);
+}
+
+:root[data-theme="death-stranding"] .desk-terminal .term-sleep-badge {
+  border-color: var(--ds-orange-line);
+  background: var(--ds-orange-soft);
+  color: var(--ds-orange);
+}
+
+/* === 底部通讯条（Cols 1–10, Row 4，右侧 2 列留给 Q 版花束精灵零碰撞） === */
+:root[data-theme="death-stranding"] #desk-card-slot {
+  grid-column: 1 / span 10;
+  grid-row: 4;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--glass-smoked-border);
+  border-radius: 10px;
+  background: rgba(12, 18, 26, 0.50);
+  box-shadow: inset 0 1px 0 var(--glass-smoked-rim);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--smoked-ink);
+  transform: none;
+}
+
+:root[data-theme="death-stranding"] #desk-card-slot:hover {
+  transform: none;
+  box-shadow: inset 0 1px 0 var(--glass-smoked-rim);
+}
+
+:root[data-theme="death-stranding"] .social-stripe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 0;
+  border: 0;
+  border-right: 1px solid var(--smoked-line);
+  background: transparent;
+  font: 600 9.5px/1 var(--ds-font-mono);
+  letter-spacing: 0.1em;
+  color: var(--smoked-muted);
+}
+
+:root[data-theme="death-stranding"] .social-online { color: var(--ds-cyan); }
+:root[data-theme="death-stranding"] .social-online i { background: var(--ds-emerald); box-shadow: none; }
+
+:root[data-theme="death-stranding"] .social-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-theme="death-stranding"] .social-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgba(214, 230, 246, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--smoked-ink);
+  text-decoration: none;
+  transition: border-color 160ms var(--ds-ease), background 160ms var(--ds-ease), color 160ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .social-row:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--ds-cyan-line);
+  background: rgba(56, 189, 248, 0.12);
+  color: #ffffff;
+}
+
+:root[data-theme="death-stranding"] .social-row.is-copied {
+  border-color: var(--ds-orange-line);
+  background: var(--ds-orange-soft);
+  color: var(--ds-orange);
+}
+
+:root[data-theme="death-stranding"] .social-ico {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ds-cyan);
+}
+
+:root[data-theme="death-stranding"] .social-txt b { font-size: 12px; font-weight: 600; color: inherit; }
+:root[data-theme="death-stranding"] .social-act { margin-left: auto; font: 600 10.5px/1 var(--ds-font-mono); color: var(--smoked-muted); }
+:root[data-theme="death-stranding"] .social-foot,
+:root[data-theme="death-stranding"] .social-barcode { display: none; }
+
+/* ---------- 5. 文章阅读页（左栏 306px 归档 + 中栏 Tier-3 高可读浅雾玻璃纸 + 右栏 1px 交互标尺） ---------- */
+:root[data-theme="death-stranding"] .reading-room {
+  display: grid;
+  grid-template-columns: 306px minmax(0, 1fr);
+  height: 100%;
+  padding: 0;
+}
+
+:root[data-theme="death-stranding"] .reading-room.is-zen {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+
+:root[data-theme="death-stranding"] .reading-archive {
+  z-index: var(--z-content);
+  padding-left: 0;
+  border-right: 1px solid var(--glass-mist-border);
+  background: rgba(236, 242, 248, 0.64);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset -1px 0 0 var(--ds-line);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .reading-archive {
+  background: rgba(14, 21, 30, 0.68);
+}
+
+:root[data-theme="death-stranding"] .archive-head { border-bottom: 1px solid var(--ds-line); background: transparent; }
+
+:root[data-theme="death-stranding"] .back-desk-btn,
+:root[data-theme="death-stranding"] .zen-toggle-btn {
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--ds-ink);
+  transition: border-color 160ms var(--ds-ease), background 160ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .back-desk-btn,
+:root[data-theme="death-stranding"][data-mode="dark"] .zen-toggle-btn {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="death-stranding"] .back-desk-btn:hover,
+:root[data-theme="death-stranding"] .zen-toggle-btn:hover {
+  border-color: var(--ds-cyan);
+  background: var(--ds-cyan-soft);
+  color: var(--ds-cyan-ink);
+}
+
+:root[data-theme="death-stranding"] .archive-search-box {
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.54);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .archive-search-box {
+  background: rgba(10, 16, 24, 0.56);
+}
+
+:root[data-theme="death-stranding"] .archive-tag-deck {
+  border-bottom: 1px solid var(--ds-line);
+  background: transparent;
+}
+
+/* 紧凑等宽标签胶囊（确保 6 枚标签稳定落在 2 行以内，不误触发“展开更多”） */
+:root[data-theme="death-stranding"] .archive-tags-bar {
+  gap: 4px;
+}
+
+:root[data-theme="death-stranding"] .archive-tags-bar .tag-chip {
+  height: 24px;
+  padding: 0 6px;
+  gap: 2.5px;
+  border: 1px solid var(--ds-line);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--ds-ink-soft);
+  font-size: 10.5px;
+  font-family: var(--ds-font-sans);
+  box-shadow: none;
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .archive-tags-bar .tag-chip {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="death-stranding"] .archive-tags-bar .tag-chip.is-active {
+  border-color: var(--ds-orange);
+  background: var(--ds-orange-soft);
+  color: var(--ds-orange);
+  box-shadow: none;
+}
+
+:root[data-theme="death-stranding"] .archive-entry {
+  border: 1px solid transparent;
+  border-left: 2.5px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ds-ink);
+  transition: background 160ms var(--ds-ease), border-color 160ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .archive-entry:hover {
+  background: rgba(255, 255, 255, 0.48);
+  border-left-color: var(--ds-cyan);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .archive-entry:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+:root[data-theme="death-stranding"] .archive-entry[aria-current="page"] {
+  border-color: rgba(255, 255, 255, 0.78);
+  border-left: 2.5px solid var(--ds-orange);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 4px 14px rgba(15, 24, 34, 0.06);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .archive-entry[aria-current="page"] {
+  background: rgba(26, 40, 56, 0.76);
+  border-color: rgba(206, 226, 246, 0.16);
+  border-left-color: var(--ds-orange);
+}
+
+:root[data-theme="death-stranding"] .archive-num {
+  font-family: var(--ds-font-mono);
+  color: var(--ds-orange);
+}
+
+:root[data-theme="death-stranding"] .archive-footer {
+  border-top: 1px solid var(--ds-line);
+  background: rgba(242, 247, 252, 0.86);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .archive-footer {
+  background: rgba(11, 17, 25, 0.84);
+}
+
+:root[data-theme="death-stranding"] .archive-foot-fill,
+:root[data-theme="death-stranding"] #archive-foot-fill {
+  background: linear-gradient(90deg, var(--ds-cyan), var(--ds-orange));
+}
+
+:root[data-theme="death-stranding"] .reading-article { background: transparent; }
+
+:root[data-theme="death-stranding"] .reading-progress-track,
+:root[data-theme="death-stranding"] .zen-restore-btn,
+:root[data-theme="death-stranding"] .mobile-reader-bar {
+  z-index: var(--z-sticky);
+}
+
+:root[data-theme="death-stranding"] .reading-progress-fill {
+  background: linear-gradient(90deg, var(--ds-cyan), var(--ds-orange));
+}
+
+:root[data-theme="death-stranding"] .zen-restore-btn {
+  border: 1px solid var(--glass-mist-border);
+  background: var(--glass-mist-strong);
+  backdrop-filter: var(--glass-mist-filter);
+  color: var(--ds-ink);
+  box-shadow: var(--glass-mist-shadow);
+}
+
+:root[data-theme="death-stranding"] .reader-frame {
+  --outline-width: 72px;
+  width: min(920px, 100%);
+  margin: 0 auto;
+}
+
+:root[data-theme="death-stranding"] .reader-frame:has(.reader-outline.is-pinned:not([hidden])) {
+  --outline-width: 244px;
+  width: min(1080px, 100%);
+}
+
+/* Tier-3 高可读浅雾玻璃纸主阅读区（长文/公式/白底工程图绝对清晰锐利） */
+:root[data-theme="death-stranding"] .post {
+  max-width: 780px;
+  margin: 22px auto 96px;
+  padding: clamp(28px, 4vw, 50px) clamp(24px, 4.2vw, 52px);
+  border: 1px solid var(--glass-paper-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--glass-paper-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), var(--glass-paper-shadow);
+  backdrop-filter: var(--glass-paper-filter);
+  -webkit-backdrop-filter: var(--glass-paper-filter);
+  color: var(--ds-ink);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .post {
+  box-shadow: inset 0 1px 0 rgba(220, 238, 255, 0.10), var(--glass-paper-shadow);
+}
+
+:root[data-theme="death-stranding"] .post-header {
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+:root[data-theme="death-stranding"] .post-doc-stamp {
+  border: 1px solid var(--ds-orange-line);
+  background: var(--ds-orange-soft);
+  color: var(--ds-orange);
+  font-family: var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"] .post-date,
+:root[data-theme="death-stranding"] .post-stats {
+  font-family: var(--ds-font-mono);
+  color: var(--ds-ink-muted);
+}
+
+:root[data-theme="death-stranding"] .post h1 {
+  font-size: clamp(24px, 2.8vw, 33px);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  color: var(--ds-ink);
+}
+
+:root[data-theme="death-stranding"] .post-tag-pill {
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 4px;
+  background: rgba(23, 33, 43, 0.04);
+  color: var(--ds-ink-soft);
+  font: 500 11px/1.2 var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .post-tag-pill { background: rgba(255, 255, 255, 0.06); }
+
+:root[data-theme="death-stranding"] button.post-tag-pill:hover {
+  border-color: var(--ds-cyan);
+  background: var(--ds-cyan-soft);
+  color: var(--ds-cyan-ink);
+}
+
+:root[data-theme="death-stranding"] button.post-tag-pill.is-active {
+  border-color: var(--ds-orange);
+  background: var(--ds-orange);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+:root[data-theme="death-stranding"] .post-body {
+  max-width: 70ch;
   font-size: 16px;
-  letter-spacing: 0.3em;
-  text-indent: 0.3em;
-  color: var(--st-ink);
+  line-height: 1.8;
+  color: var(--ds-ink);
 }
 
-/* ==========================================================================
-   9. Modals (Calendar, Music, Terminal, Lightbox)
-   ========================================================================== */
-:root[data-theme="death-stranding"] .calendar-modal-card,
-:root[data-theme="death-stranding"] .music-modal-card,
-:root[data-theme="death-stranding"] .term-modal-shell,
-:root[data-theme="death-stranding"] .lightbox-panel {
-  border-radius: 2px;
-  border: 1px solid var(--st-line-strong);
-  background: var(--st-surface);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
-}
-:root[data-theme="death-stranding"][data-mode="dark"] .calendar-modal-card,
-:root[data-theme="death-stranding"][data-mode="dark"] .music-modal-card,
-:root[data-theme="death-stranding"][data-mode="dark"] .term-modal-shell,
-:root[data-theme="death-stranding"][data-mode="dark"] .lightbox-panel {
-  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.56);
-}
-:root[data-theme="death-stranding"] .cal-day.is-today {
-  background: var(--st-ink);
-  color: var(--st-bg);
-  border-radius: 2px;
+:root[data-theme="death-stranding"] .post-body h2 {
+  font-size: 20.5px;
+  font-weight: 700;
+  margin: 34px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ds-line);
 }
 
-/* ==========================================================================
-   10. Responsive Breakpoints (Tablet & Mobile 390x844)
-   ========================================================================== */
-@media (max-width: 1120px) {
-  :root[data-theme="death-stranding"] .desk-surface {
-    padding: 20px 20px 84px;
-    align-items: flex-start;
+:root[data-theme="death-stranding"] .post-body h3 {
+  font-size: 17px;
+  font-weight: 650;
+  margin: 26px 0 10px;
+}
+
+:root[data-theme="death-stranding"] .post-body a {
+  color: var(--ds-cyan-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ds-cyan-line);
+  text-underline-offset: 3px;
+}
+
+:root[data-theme="death-stranding"] .post-body :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--ds-line);
+  background: rgba(23, 33, 43, 0.05);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-mono);
+  font-size: 0.87em;
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .post-body :not(pre) > code {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ds-cyan);
+}
+
+:root[data-theme="death-stranding"] .post-body blockquote {
+  border-left: 2.5px solid var(--ds-cyan);
+  border-radius: 0 6px 6px 0;
+  background: rgba(56, 189, 248, 0.06);
+  color: var(--ds-ink-soft);
+}
+
+:root[data-theme="death-stranding"] .post-body img {
+  border: 1px solid var(--ds-line);
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 4px;
+  cursor: zoom-in;
+}
+
+:root[data-theme="death-stranding"] .post-callout {
+  border: 1px solid var(--ds-line);
+  border-left: 3px solid var(--ds-cyan);
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.06);
+}
+
+:root[data-theme="death-stranding"] .post-callout-warning {
+  border-left-color: var(--ds-orange);
+  background: var(--ds-orange-soft);
+}
+
+/* 代码块：烟熏暗色玻璃，去三色点，保留语言标识与一键复制反馈 */
+:root[data-theme="death-stranding"] .post-code {
+  margin: 22px 0;
+  border: 1px solid var(--glass-smoked-border);
+  border-radius: var(--ds-radius);
+  background: rgba(12, 18, 25, 0.92);
+  color: #e6edf3;
+  box-shadow: 0 8px 24px rgba(10, 16, 22, 0.14);
+}
+
+:root[data-theme="death-stranding"] .post-code-bar {
+  background: rgba(8, 12, 18, 0.72);
+  border-bottom: 1px solid rgba(214, 230, 246, 0.12);
+  color: #93a6b8;
+  font-family: var(--ds-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+:root[data-theme="death-stranding"] .post-code-bar > span:first-child::before { display: none; }
+
+:root[data-theme="death-stranding"] .post-code-copy {
+  border: 1px solid rgba(214, 230, 246, 0.18);
+  border-radius: 4px;
+  padding: 3px 9px;
+  color: #cbd7e3;
+  font-family: var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"] .post-code-copy:hover {
+  border-color: var(--ds-cyan);
+  background: rgba(56, 189, 248, 0.14);
+  color: #ffffff;
+}
+
+:root[data-theme="death-stranding"] .post-code-copy.is-copied {
+  border-color: var(--ds-orange);
+  background: var(--ds-orange-soft);
+  color: var(--ds-orange);
+}
+
+:root[data-theme="death-stranding"] .post-code .chroma { color: #e6edf3; }
+:root[data-theme="death-stranding"] .post-code .chroma .ch-k,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-kc,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-kd,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-kn,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-kp,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-kr,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-kt { color: #ff8c5a; }
+:root[data-theme="death-stranding"] .post-code .chroma .ch-s,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-s1,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-s2,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-sd { color: #9cdbff; }
+:root[data-theme="death-stranding"] .post-code .chroma .ch-c,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-c1,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-cm { color: #7e92a6; }
+:root[data-theme="death-stranding"] .post-code .chroma .ch-nf,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-nc { color: #d3b2ff; }
+:root[data-theme="death-stranding"] .post-code .chroma .ch-m,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-mi,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-mf,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-o { color: #67d0ff; }
+:root[data-theme="death-stranding"] .post-code .chroma .ch-nb,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-na,
+:root[data-theme="death-stranding"] .post-code .chroma .ch-nv { color: #f6b272; }
+
+:root[data-theme="death-stranding"] .post-pager { border-top: 1px solid var(--ds-line); }
+:root[data-theme="death-stranding"] .pager-card {
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius);
+  background: rgba(255, 255, 255, 0.44);
+}
+:root[data-theme="death-stranding"][data-mode="dark"] .pager-card { background: rgba(255, 255, 255, 0.04); }
+:root[data-theme="death-stranding"] a.pager-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--ds-cyan);
+  box-shadow: 0 6px 18px rgba(15, 24, 34, 0.08);
+}
+:root[data-theme="death-stranding"] .pager-dir { color: var(--ds-orange); font-family: var(--ds-font-mono); }
+
+/* 右栏：1px 极细交互式阅读进度标尺 + 目录悬浮胶囊（z-index: 20） */
+:root[data-theme="death-stranding"] .reader-outline {
+  z-index: var(--z-sticky);
+  margin-top: clamp(22px, 5vh, 56px);
+  margin-right: 10px;
+  max-height: min(64vh, calc(100% - 210px));
+}
+
+:root[data-theme="death-stranding"] .outline-dock {
+  width: 60px;
+  border: 1px solid var(--glass-mist-border);
+  border-radius: var(--ds-radius);
+  background: var(--glass-mist-strong);
+  box-shadow: inset 0 1px 0 var(--glass-mist-rim), var(--glass-mist-shadow);
+  backdrop-filter: var(--glass-mist-filter);
+  -webkit-backdrop-filter: var(--glass-mist-filter);
+}
+
+:root[data-theme="death-stranding"] .reader-outline.is-pinned .outline-dock {
+  width: 232px;
+  border-color: var(--ds-cyan-line);
+}
+
+:root[data-theme="death-stranding"] .outline-head { border-bottom: 1px solid var(--ds-line); }
+:root[data-theme="death-stranding"] .outline-pct { font: 700 10.5px/1 var(--ds-font-mono); color: var(--ds-orange); }
+:root[data-theme="death-stranding"] .outline-pin-btn[aria-pressed="true"] { background: var(--ds-orange); color: #ffffff; }
+
+:root[data-theme="death-stranding"] .outline-body {
+  flex: 1 1 auto;
+  min-height: 176px;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  padding: 10px 8px;
+  overflow: visible;
+}
+
+:root[data-theme="death-stranding"] .reader-outline.is-pinned .outline-body { overflow: hidden; }
+
+:root[data-theme="death-stranding"] .outline-ruler {
+  position: relative;
+  flex: none;
+  width: 22px;
+  min-height: 164px;
+  margin: 0 auto;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+:root[data-theme="death-stranding"] .reader-outline.has-headings .outline-ruler { margin: 0; }
+
+:root[data-theme="death-stranding"] .outline-ruler-line {
+  position: absolute;
+  left: 9px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ds-line-strong);
+}
+
+:root[data-theme="death-stranding"] .outline-ruler-fill {
+  position: absolute;
+  left: 9px;
+  top: 0;
+  width: 1.5px;
+  height: 0%;
+  background: linear-gradient(180deg, var(--ds-cyan), var(--ds-orange));
+  pointer-events: none;
+}
+
+:root[data-theme="death-stranding"] .outline-ruler-ticks { position: absolute; inset: 0; pointer-events: none; }
+:root[data-theme="death-stranding"] .outline-ruler-ticks i {
+  position: absolute;
+  left: 10px;
+  top: var(--rt);
+  width: 4px;
+  height: 1px;
+  background: var(--ds-line-strong);
+}
+:root[data-theme="death-stranding"] .outline-ruler-ticks i.is-mid { width: 6px; }
+:root[data-theme="death-stranding"] .outline-ruler-ticks i.is-major { width: 9px; background: var(--ds-ink-soft); }
+
+:root[data-theme="death-stranding"] .outline-ruler-cursor {
+  position: absolute;
+  left: 4px;
+  top: 0%;
+  width: 11px;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: var(--ds-orange);
+  box-shadow: 0 1px 4px rgba(15, 24, 34, 0.28);
+  pointer-events: none;
+  transition: transform 140ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .outline-ruler:hover .outline-ruler-cursor,
+:root[data-theme="death-stranding"] .outline-ruler.is-scrubbing .outline-ruler-cursor {
+  transform: translateY(-50%) scaleX(1.22);
+}
+
+:root[data-theme="death-stranding"] .reader-outline:not(.has-headings) .outline-list-wrap { display: none; }
+:root[data-theme="death-stranding"] .outline-list-wrap { padding: 0; }
+:root[data-theme="death-stranding"] .reader-outline-tick::after { right: 2px; height: 2px; border-radius: 1px; background: var(--ds-line-strong); }
+:root[data-theme="death-stranding"] .reader-outline [aria-current="location"] .reader-outline-tick::after { background: var(--ds-orange); box-shadow: none; }
+:root[data-theme="death-stranding"] .reader-outline-title { border-color: var(--glass-mist-border); background: var(--glass-paper-bg); color: var(--ds-ink); backdrop-filter: blur(16px); }
+:root[data-theme="death-stranding"] .reader-outline.is-pinned .outline-list-wrap button[aria-current="location"] { border-left-color: var(--ds-orange); background: var(--ds-orange-soft); color: var(--ds-ink); }
+:root[data-theme="death-stranding"] .outline-foot { border-top: 1px solid var(--ds-line); }
+:root[data-theme="death-stranding"] .outline-top-btn:hover { color: var(--ds-orange); background: var(--ds-orange-soft); }
+
+/* ---------- 6. 友链页（100% 保留罗德岛通行证原卡面 + 冷雾光学舞台） ---------- */
+:root[data-theme="death-stranding"] .friends-surface {
+  padding: 20px var(--ds-pad-x) 84px;
+}
+
+:root[data-theme="death-stranding"] .friends-shell {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+:root[data-theme="death-stranding"] .friends-header {
+  padding: 12px 18px;
+  margin-bottom: 24px;
+  border: 1px solid var(--glass-mist-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--glass-mist-strong);
+  box-shadow: inset 0 1px 0 var(--glass-mist-rim), var(--glass-mist-shadow);
+  backdrop-filter: var(--glass-mist-filter);
+  -webkit-backdrop-filter: var(--glass-mist-filter);
+}
+
+:root[data-theme="death-stranding"] #space-friends .shop-promo-badge,
+:root[data-theme="death-stranding"] #space-projects .shop-promo-badge {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ds-orange);
+  color: #ffffff;
+  font: 700 10px/1 var(--ds-font-mono);
+  letter-spacing: 0.1em;
+  box-shadow: none;
+  transform: none;
+}
+
+:root[data-theme="death-stranding"] #space-friends .shop-heading,
+:root[data-theme="death-stranding"] #space-projects .shop-heading {
+  font-size: 18px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--ds-ink);
+  text-shadow: none;
+}
+
+:root[data-theme="death-stranding"] #space-friends .shop-count-pill,
+:root[data-theme="death-stranding"] #space-projects .shop-count-pill {
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.36);
+  color: var(--ds-ink-soft);
+  font-family: var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] #space-friends .shop-count-pill,
+:root[data-theme="death-stranding"][data-mode="dark"] #space-projects .shop-count-pill {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="death-stranding"] .friends-back-btn {
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--ds-ink);
+  box-shadow: none;
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .friends-back-btn { background: rgba(255, 255, 255, 0.06); }
+:root[data-theme="death-stranding"] .friends-back-btn:hover { border-color: var(--ds-cyan); background: var(--ds-cyan-soft); color: var(--ds-cyan-ink); }
+
+:root[data-theme="death-stranding"] .friends-bay-head {
+  padding: 9px 14px;
+  margin-bottom: 18px;
+  border: 1px solid var(--glass-mist-border);
+  border-radius: var(--ds-radius);
+  background: var(--glass-mist-strong);
+  backdrop-filter: var(--glass-mist-filter);
+  -webkit-backdrop-filter: var(--glass-mist-filter);
+}
+
+:root[data-theme="death-stranding"] .friends-bay-dot { background: var(--ds-orange); box-shadow: none; }
+:root[data-theme="death-stranding"] .friends-bay-dot.is-cyan { background: var(--ds-cyan); }
+:root[data-theme="death-stranding"] .friends-bay-code { font-family: var(--ds-font-mono); color: var(--ds-ink-muted); }
+
+:root[data-theme="death-stranding"] .ri-pass-shadow {
+  background: radial-gradient(ellipse at center, rgba(10, 17, 25, 0.42) 0%, transparent 72%);
+}
+
+/* ---------- 7. 项目与个人履历页（光学玻璃橱窗 + 1px 烟熏时间轴） ---------- */
+:root[data-theme="death-stranding"] .projects-surface {
+  padding: 20px var(--ds-pad-x) 84px;
+}
+
+:root[data-theme="death-stranding"] .shop-shell {
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  gap: 22px;
+}
+
+:root[data-theme="death-stranding"] #space-projects .shop-header {
+  padding: 12px 18px;
+  border: 1px solid var(--glass-mist-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--glass-mist-strong);
+  box-shadow: inset 0 1px 0 var(--glass-mist-rim), var(--glass-mist-shadow);
+  backdrop-filter: var(--glass-mist-filter);
+  -webkit-backdrop-filter: var(--glass-mist-filter);
+}
+
+:root[data-theme="death-stranding"] #space-projects .projects-filters .tag-chip,
+:root[data-theme="death-stranding"] #space-projects .shop-arrow-btn {
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.40);
+  color: var(--ds-ink-soft);
+  font-family: var(--ds-font-mono);
+  box-shadow: none;
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] #space-projects .projects-filters .tag-chip,
+:root[data-theme="death-stranding"][data-mode="dark"] #space-projects .shop-arrow-btn {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="death-stranding"] #space-projects .projects-filters .tag-chip.is-active {
+  border-color: var(--ds-orange);
+  background: var(--ds-orange);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+:root[data-theme="death-stranding"] #space-projects .projects-filters .tag-chip:hover:not(.is-active),
+:root[data-theme="death-stranding"] #space-projects .shop-arrow-btn:hover {
+  border-color: var(--ds-cyan);
+  color: var(--ds-cyan-ink);
+  background: var(--ds-cyan-soft);
+}
+
+:root[data-theme="death-stranding"] #space-projects .shop-track {
+  min-height: 454px;
+  padding: 4px 2px 14px;
+  gap: 20px;
+}
+
+:root[data-theme="death-stranding"] #space-projects .shop-card {
+  position: relative;
+  flex: 0 0 332px;
+  width: 332px;
+  height: 438px;
+  border: 1px solid var(--glass-mist-border);
+  border-radius: var(--ds-radius-lg);
+  background: rgba(242, 246, 251, 0.66);
+  background-image: none;
+  box-shadow: inset 0 1px 0 var(--glass-mist-rim), var(--glass-mist-shadow);
+  backdrop-filter: var(--glass-mist-filter);
+  -webkit-backdrop-filter: var(--glass-mist-filter);
+  overflow: hidden;
+  transition: width 320ms var(--ds-ease), flex-basis 320ms var(--ds-ease), border-color 180ms var(--ds-ease), box-shadow 200ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] #space-projects .shop-card {
+  background: rgba(18, 27, 38, 0.68);
+}
+
+:root[data-theme="death-stranding"] #space-projects .shop-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ds-cyan-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 16px 38px rgba(15, 24, 34, 0.14);
+}
+
+:root[data-theme="death-stranding"] #space-projects .shop-card.is-expanded {
+  flex: 0 0 656px;
+  width: 656px;
+  border-color: var(--ds-orange-line);
+}
+
+:root[data-theme="death-stranding"] #space-projects .shop-card-main { width: 330px; }
+
+:root[data-theme="death-stranding"] #space-projects .shop-card-detail {
+  border-left: 1px solid var(--ds-line);
+  background: rgba(246, 249, 252, 0.68);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] #space-projects .shop-card-detail {
+  background: rgba(11, 17, 25, 0.72);
+}
+
+:root[data-theme="death-stranding"] #space-projects .shop-cover { border-bottom: 1px solid var(--ds-line); }
+
+:root[data-theme="death-stranding"] #space-projects .shop-sticker {
+  border: 0;
+  border-radius: 4px;
+  background: var(--ds-orange);
+  color: #ffffff;
+  box-shadow: none;
+  transform: none;
+  font-family: var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"] #space-projects .prj-code { color: var(--ds-orange); font-family: var(--ds-font-mono); }
+:root[data-theme="death-stranding"] #space-projects .shop-card-body h2 { color: var(--ds-ink); font-size: 16.5px; }
+
+:root[data-theme="death-stranding"] #space-projects .prj-tags li {
+  border: 1px solid var(--ds-line);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.44);
+  color: var(--ds-ink-soft);
+  font-family: var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] #space-projects .prj-tags li { background: rgba(255, 255, 255, 0.06); }
+
+:root[data-theme="death-stranding"] #space-projects .shop-card-foot {
+  border-top: 1px solid var(--ds-line);
+  background: transparent;
+}
+
+:root[data-theme="death-stranding"] #space-projects .shop-buy-btn {
+  border: 1px solid rgba(214, 230, 246, 0.16);
+  border-radius: 6px;
+  background: rgba(14, 21, 30, 0.84);
+  background-image: none;
+  color: #eef4fa;
+  box-shadow: none;
+}
+
+:root[data-theme="death-stranding"] #space-projects .shop-buy-btn:hover {
+  transform: none;
+  border-color: var(--ds-cyan);
+  background: rgba(14, 21, 30, 0.94);
+  color: var(--ds-cyan);
+  box-shadow: none;
+}
+
+/* 替换旧版荧光黄 OPEN ↗ 贴片为克制光学玻璃等宽标识 */
+:root[data-theme="death-stranding"] #space-projects .shop-buy-tag {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.10);
+  color: #eef4fa;
+  box-shadow: none;
+  font: 600 9.5px/1 var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"] #space-projects .shop-buy-btn:hover .shop-buy-tag {
+  border-color: var(--ds-orange-line);
+  background: var(--ds-orange);
+  color: #ffffff;
+}
+
+:root[data-theme="death-stranding"] #space-projects .prj-post-link,
+:root[data-theme="death-stranding"] #space-projects .shop-extra-link {
+  border: 1px solid var(--ds-cyan-line);
+  border-radius: 5px;
+  background: var(--ds-cyan-soft);
+  color: var(--ds-cyan-ink);
+}
+
+/* 个人履历时间轴（锚定下部雾林：1px 轴线 + 烟熏暗色玻璃节点） */
+:root[data-theme="death-stranding"] .shop-timeline {
+  padding: 20px 22px 24px;
+  border: 1px solid var(--glass-smoked-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--glass-smoked-bg);
+  box-shadow: inset 0 1px 0 var(--glass-smoked-rim), var(--glass-smoked-shadow);
+  backdrop-filter: var(--glass-smoked-filter);
+  -webkit-backdrop-filter: var(--glass-smoked-filter);
+  color: var(--smoked-ink);
+}
+
+:root[data-theme="death-stranding"] .tl-head {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--smoked-line);
+}
+
+:root[data-theme="death-stranding"] .tl-badge {
+  border: 0;
+  border-radius: 3px;
+  background: var(--ds-orange);
+  color: #ffffff;
+  box-shadow: none;
+  font-family: var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"] .tl-head h2 {
+  font-style: normal;
+  color: var(--smoked-ink);
+}
+
+:root[data-theme="death-stranding"] .tl-range {
+  border: 1px solid rgba(214, 230, 246, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #d6e4f2;
+  font-family: var(--ds-font-mono);
+}
+
+:root[data-theme="death-stranding"] .tl-wire {
+  height: 1px;
+  background: linear-gradient(90deg, var(--ds-orange) 0%, var(--ds-cyan) 62%, rgba(214, 230, 246, 0.16) 100%);
+  opacity: 0.85;
+}
+
+:root[data-theme="death-stranding"] .tl-beacon { background: #0d151e; border: 1.5px solid var(--ds-cyan); box-shadow: none; }
+:root[data-theme="death-stranding"] .tl-node:first-child .tl-beacon { border-color: var(--ds-orange); }
+:root[data-theme="death-stranding"] .tl-beacon i { background: var(--ds-cyan); }
+:root[data-theme="death-stranding"] .tl-node:first-child .tl-beacon i { background: var(--ds-orange); }
+
+:root[data-theme="death-stranding"] .tl-card {
+  border: 1px solid rgba(214, 230, 246, 0.14);
+  border-radius: var(--ds-radius);
+  background: rgba(18, 27, 37, 0.62);
+  color: var(--smoked-ink);
+  box-shadow: none;
+  transition: border-color 180ms var(--ds-ease), background 180ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .tl-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ds-cyan-line);
+  background: rgba(24, 36, 49, 0.78);
+}
+
+:root[data-theme="death-stranding"] .tl-top time { font-family: var(--ds-font-mono); color: var(--ds-cyan); }
+:root[data-theme="death-stranding"] .tl-tag {
+  border: 1px solid var(--ds-orange-line);
+  background: var(--ds-orange-soft);
+  color: #ffb178;
+  font-family: var(--ds-font-mono);
+}
+:root[data-theme="death-stranding"] .tl-card strong { color: #f3f7fb; }
+:root[data-theme="death-stranding"] .tl-org { color: var(--smoked-soft); }
+:root[data-theme="death-stranding"] .tl-summary { color: var(--smoked-muted); }
+
+/* ---------- 8. 右下角常驻 Q 版花束精灵小人（16×12 真实帧动画，z-index: 40） ---------- */
+:root[data-theme="death-stranding"] .closure-guide {
+  z-index: var(--z-guide);
+  right: clamp(14px, 2.2vw, 32px);
+  bottom: 10px;
+  gap: 8px;
+  padding: 6px 4px 0 12px;
+}
+
+:root[data-theme="death-stranding"] .closure-avatar-btn {
+  position: relative;
+  width: clamp(124px, 9.6vw, 156px);
+  height: clamp(124px, 9.6vw, 156px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: transform 240ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .closure-avatar-btn:hover { transform: translateY(-3px) scale(1.03); }
+:root[data-theme="death-stranding"] .closure-avatar-btn:active { transform: scale(0.96); }
+
+/* 在 death-stranding 主题中呈现用户专属花束精灵帧序列，隐藏旧版 PNG 占位 */
+:root[data-theme="death-stranding"] .closure-sprite {
+  display: none !important;
+}
+
+:root[data-theme="death-stranding"] .ds-elf-sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-size: 1600% 1200%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 10px 18px rgba(7, 13, 20, 0.44));
+  pointer-events: none;
+}
+
+:root[data-theme="death-stranding"] .closure-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 10px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  border-radius: 6px;
+  background: rgba(242, 247, 252, 0.84);
+  box-shadow: 0 8px 20px rgba(10, 17, 24, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #17212b;
+  font: 600 10.5px/1.2 var(--ds-font-mono);
+  letter-spacing: 0.06em;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 200ms var(--ds-ease), transform 220ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .closure-bubble {
+  border-color: rgba(210, 228, 246, 0.22);
+  background: rgba(14, 21, 30, 0.86);
+  color: #eaf1f7;
+}
+
+:root[data-theme="death-stranding"] .closure-bubble::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ds-orange);
+}
+
+:root[data-theme="death-stranding"] .closure-bubble.is-visible { opacity: 1; transform: translateY(0); }
+
+:root[data-theme="death-stranding"] .closure-menu { gap: 6px; margin-right: 8px; }
+
+:root[data-theme="death-stranding"] .closure-pill,
+:root[data-theme="death-stranding"] .closure-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  min-width: 132px;
+  padding: 0 13px;
+  border: 1px solid var(--glass-mist-border);
+  border-radius: 7px;
+  background: rgba(244, 248, 252, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--ds-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 8px 22px rgba(10, 17, 24, 0.18);
+  opacity: 0;
+  transform: translate3d(12px, 10px, 0) scale(0.94);
+  transition:
+    transform 240ms var(--ds-ease) calc((4 - var(--i, 0)) * 28ms),
+    opacity 180ms var(--ds-ease) calc((4 - var(--i, 0)) * 24ms),
+    border-color 150ms var(--ds-ease),
+    background 150ms var(--ds-ease),
+    color 150ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .closure-pill,
+:root[data-theme="death-stranding"][data-mode="dark"] .closure-theme-btn {
+  background: rgba(14, 21, 30, 0.88);
+  color: #eaf1f7;
+  box-shadow: inset 0 1px 0 rgba(220, 238, 255, 0.14), 0 10px 26px rgba(0, 0, 0, 0.44);
+}
+
+:root[data-theme="death-stranding"] .closure-guide.is-open .closure-pill,
+:root[data-theme="death-stranding"] .closure-guide.is-open .closure-theme-btn {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+:root[data-theme="death-stranding"] .closure-pill:hover,
+:root[data-theme="death-stranding"] .closure-theme-btn:hover {
+  border-color: var(--ds-cyan);
+  background: rgba(250, 252, 255, 0.96);
+  color: var(--ds-ink);
+  transform: translateX(-4px);
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .closure-pill:hover,
+:root[data-theme="death-stranding"][data-mode="dark"] .closure-theme-btn:hover {
+  background: rgba(22, 34, 48, 0.96);
+  color: #ffffff;
+}
+
+:root[data-theme="death-stranding"] .closure-pill.is-active {
+  border-color: var(--ds-orange);
+  background: rgba(14, 20, 27, 0.92);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(10, 16, 24, 0.30);
+}
+
+:root[data-theme="death-stranding"] .cg-dot { width: 6px; height: 6px; border-radius: 1px; background: var(--ds-cyan); }
+:root[data-theme="death-stranding"] .closure-pill.is-active .cg-dot { background: var(--ds-orange); box-shadow: none; }
+:root[data-theme="death-stranding"] .cg-zh { font-size: 13.5px; font-weight: 650; }
+:root[data-theme="death-stranding"] .cg-en { font: 600 9.5px/1 var(--ds-font-mono); opacity: 0.68; }
+
+/* ---------- 9. 模态框、灯箱、转场与摄影雾林入场序幕（z-index: 50） ---------- */
+:root[data-theme="death-stranding"] .calendar-modal,
+:root[data-theme="death-stranding"] .music-modal,
+:root[data-theme="death-stranding"] .terminal-modal,
+:root[data-theme="death-stranding"] .photo-lightbox,
+:root[data-theme="death-stranding"] .img-lightbox,
+:root[data-theme="death-stranding"] .smtc-guide-modal {
+  z-index: var(--z-modal);
+  border: 1px solid var(--glass-mist-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--glass-paper-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  color: var(--ds-ink);
+  box-shadow: 0 28px 72px rgba(10, 17, 24, 0.34);
+}
+
+:root[data-theme="death-stranding"] .terminal-modal {
+  border-color: var(--glass-smoked-border);
+  background: rgba(11, 16, 23, 0.90);
+  color: var(--smoked-ink);
+  --ink: #edf4fa;
+  --muted: #b6c7d8;
+  --subtle: #8ca3b9;
+  --accent: #38bdf8;
+}
+
+:root[data-theme="death-stranding"] .terminal-modal .closure-titlebar {
+  background: rgba(7, 11, 16, 0.66);
+  border-bottom: 1px solid var(--smoked-line);
+}
+
+:root[data-theme="death-stranding"] .terminal-modal .closure-win-icon { display: none; }
+:root[data-theme="death-stranding"] .terminal-modal .closure-win-brand { color: var(--ds-orange); font-family: var(--ds-font-mono); }
+
+:root[data-theme="death-stranding"] dialog::backdrop {
+  background: rgba(11, 18, 26, 0.48);
+  backdrop-filter: blur(10px);
+}
+
+:root[data-theme="death-stranding"] .cal-banner,
+:root[data-theme="death-stranding"] .mm-banner {
+  background: rgba(14, 20, 27, 0.86);
+  color: #eef4fa;
+  border-bottom: 1px solid var(--smoked-line);
+}
+
+:root[data-theme="death-stranding"] .cal-day.is-today { background: var(--ds-orange); color: #ffffff; box-shadow: none; }
+:root[data-theme="death-stranding"] .cal-post-dot { background: var(--ds-cyan); box-shadow: none; }
+:root[data-theme="death-stranding"] .mm-seek,
+:root[data-theme="death-stranding"] .mm-vol { accent-color: var(--ds-orange); }
+:root[data-theme="death-stranding"] .mm-pl-tab.is-active { border-color: var(--ds-orange); background: var(--ds-orange); color: #ffffff; }
+:root[data-theme="death-stranding"] .mm-track-row.is-active { border-left: 2.5px solid var(--ds-orange); background: var(--ds-orange-soft); }
+
+:root[data-theme="death-stranding"] .space-transition { z-index: var(--z-modal); }
+:root[data-theme="death-stranding"] .run-band,
+:root[data-theme="death-stranding"] .run-body { background: rgba(14, 21, 30, 0.90); backdrop-filter: blur(16px); }
+:root[data-theme="death-stranding"] .run-band.is-left { border-left: 3px solid var(--ds-orange); box-shadow: none; }
+:root[data-theme="death-stranding"] .run-band.is-right { border-right: 3px solid var(--ds-cyan); box-shadow: none; }
+:root[data-theme="death-stranding"] .shutter-badge { border: 1px solid var(--glass-smoked-border); background: rgba(14, 20, 27, 0.88); color: #eef4fa; font-family: var(--ds-font-mono); }
+:root[data-theme="death-stranding"] .shutter-onair { color: var(--ds-orange); }
+
+/* 入场序幕（直出真实摄影冷雾针叶林 + 极简 44px 三段环形徽标，彻底消除巨型十字与蓝影） */
+:root[data-theme="death-stranding"] .sanctuary-intro {
+  z-index: var(--z-modal);
+  background-image:
+    linear-gradient(180deg, rgba(14, 22, 32, 0.24) 0%, rgba(14, 22, 32, 0.14) 48%, rgba(8, 13, 19, 0.44) 100%),
+    url("./assets/death-stranding/ds-forest-day.webp");
+  background-size: cover;
+  background-position: center 44%;
+  color: #f0f5fa;
+}
+
+:root[data-theme="death-stranding"][data-mode="dark"] .sanctuary-intro {
+  background-image:
+    linear-gradient(180deg, rgba(8, 13, 20, 0.44) 0%, rgba(10, 16, 24, 0.26) 50%, rgba(5, 9, 14, 0.56) 100%),
+    url("./assets/death-stranding/ds-forest-night.webp");
+}
+
+:root[data-theme="death-stranding"] .sanctuary-intro .si-door {
+  background: transparent;
+}
+
+:root[data-theme="death-stranding"] .ds-intro-center {
+  padding: 34px 52px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 12px;
+  background: rgba(14, 22, 32, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 48px rgba(6, 11, 17, 0.32);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+:root[data-theme="death-stranding"] .ds-intro-mark {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 10px;
+  color: #f2f6fa;
+}
+
+:root[data-theme="death-stranding"] .ds-intro-index,
+:root[data-theme="death-stranding"] .ds-intro-clock,
+:root[data-theme="death-stranding"] .ds-intro-colophon {
+  font: 500 11px/1 var(--ds-font-mono);
+  letter-spacing: 0.14em;
+  color: rgba(242, 247, 252, 0.84);
+}
+
+:root[data-theme="death-stranding"] .ds-intro-title {
+  margin: 8px 0 8px;
+  font: 700 clamp(28px, 3.8vw, 44px)/1.12 var(--ds-font-sans);
+  letter-spacing: 0.08em;
+  color: #f6f9fc;
+}
+
+:root[data-theme="death-stranding"] .ds-intro-rule {
+  display: block;
+  width: 44px;
+  height: 1.5px;
+  margin: 12px auto;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+:root[data-theme="death-stranding"] .ds-intro-sub {
+  margin: 0 0 22px;
+  font-size: 13px;
+  letter-spacing: 0.26em;
+  color: rgba(232, 240, 248, 0.78);
+}
+
+:root[data-theme="death-stranding"] .ds-intro-cta {
+  padding: 10px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f6f9fc;
+  font: 600 12px/1 var(--ds-font-mono);
+  letter-spacing: 0.16em;
+  transition: background 180ms var(--ds-ease), border-color 180ms var(--ds-ease), transform 180ms var(--ds-ease);
+}
+
+:root[data-theme="death-stranding"] .ds-intro-cta:hover {
+  border-color: var(--ds-orange);
+  background: var(--ds-orange);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+:root[data-theme="death-stranding"] .si-theme-switch,
+:root[data-theme="death-stranding"][data-mode="dark"] .si-theme-switch {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 6px;
+  background: rgba(14, 22, 32, 0.36);
+  backdrop-filter: blur(12px);
+  color: #f2f6fa;
+  font: 600 10.5px/1 var(--ds-font-mono);
+  box-shadow: none;
+}
+
+:root[data-theme="death-stranding"] .si-theme-switch:hover {
+  border-color: var(--ds-cyan);
+  background: rgba(56, 189, 248, 0.22);
+  color: #ffffff;
+}
+
+/* ---------- 10. 响应式断点与移动端零溢出保障 ---------- */
+@media (max-width: 1220px) {
+  :root[data-theme="death-stranding"] .bar-sys-status,
+  :root[data-theme="death-stranding"] .bar-intro-btn span,
+  :root[data-theme="death-stranding"] .bar-music-lyric {
+    display: none;
   }
+
   :root[data-theme="death-stranding"] .desk-island {
-    grid-template-columns: 160px minmax(0, 1fr);
     grid-template-rows: auto;
-    border-top: 1px solid var(--st-line-strong);
-    border-bottom: 1px solid var(--st-line-strong);
+    column-gap: 18px;
+    row-gap: 16px;
   }
-  :root[data-theme="death-stranding"] #desk-notes-slot     { grid-column: 1 / 3; grid-row: 1; padding: 18px 0; border-right: none; }
-  :root[data-theme="death-stranding"] .closure-window-wrap { grid-column: 1 / 3; grid-row: 2; padding: 18px 0; border-right: none; border-bottom: 1px solid var(--st-line); }
-  :root[data-theme="death-stranding"] #desk-photo-slot     { grid-column: 1 / 3; grid-row: 3; padding: 18px 0; height: 248px; }
-  :root[data-theme="death-stranding"] #desk-cd-slot        { grid-column: 1 / 3; grid-row: 4; padding: 14px 0; }
-  :root[data-theme="death-stranding"] #desk-calendar-slot  { grid-column: 1;     grid-row: 5; padding: 16px 16px 16px 0; }
-  :root[data-theme="death-stranding"] #desk-sticky-slot    { grid-column: 2;     grid-row: 5; padding: 16px 0 16px 18px; }
-  :root[data-theme="death-stranding"] #desk-github-slot    { grid-column: 1 / 3; grid-row: 6; padding: 16px 0; }
-  :root[data-theme="death-stranding"] #desk-card-slot      { grid-column: 1 / 3; grid-row: 7; }
+
+  :root[data-theme="death-stranding"] #desk-notes-slot { grid-column: 1 / span 6; grid-row: 1 / span 2; }
+  :root[data-theme="death-stranding"] #desk-photo-slot { grid-column: 7 / span 6; grid-row: 1; height: 260px; }
+  :root[data-theme="death-stranding"] #desk-cd-slot { grid-column: 7 / span 6; grid-row: 2; }
+  :root[data-theme="death-stranding"] #desk-calendar-slot { grid-column: 1 / span 4; grid-row: 3; }
+  :root[data-theme="death-stranding"] #desk-sticky-slot { grid-column: 5 / span 8; grid-row: 3; min-height: 170px; }
+  :root[data-theme="death-stranding"] #desk-github-slot { grid-column: 1 / span 6; grid-row: 4; }
+  :root[data-theme="death-stranding"] .closure-window-wrap { grid-column: 7 / span 6; grid-row: 4; }
+  :root[data-theme="death-stranding"] #desk-card-slot { grid-column: 1 / span 12; grid-row: 5; }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 980px) {
+  :root[data-theme="death-stranding"] .top-bar {
+    width: calc(100vw - 28px);
+    padding: 0 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  :root[data-theme="death-stranding"] .bar-music,
+  :root[data-theme="death-stranding"] .bar-clock,
+  :root[data-theme="death-stranding"] .bar-intro-btn {
+    display: none;
+  }
+
+  :root[data-theme="death-stranding"] .reading-room { grid-template-columns: minmax(0, 1fr); }
+  :root[data-theme="death-stranding"] .reader-frame:has(.reader-outline:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+  :root[data-theme="death-stranding"] .reader-outline { display: none; }
+
+  :root[data-theme="death-stranding"] #desk-notes-slot,
+  :root[data-theme="death-stranding"] #desk-photo-slot,
+  :root[data-theme="death-stranding"] #desk-cd-slot,
+  :root[data-theme="death-stranding"] #desk-calendar-slot,
+  :root[data-theme="death-stranding"] #desk-sticky-slot,
+  :root[data-theme="death-stranding"] .closure-window-wrap,
+  :root[data-theme="death-stranding"] #desk-github-slot,
+  :root[data-theme="death-stranding"] #desk-card-slot {
+    grid-column: 1 / span 12;
+    grid-row: auto;
+  }
+
+  :root[data-theme="death-stranding"] #desk-card-slot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+
+  :root[data-theme="death-stranding"] .social-stripe {
+    padding: 0 0 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--smoked-line);
+  }
+
+  :root[data-theme="death-stranding"] .social-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  :root[data-theme="death-stranding"] {
+    --bar-h: 98px;
+    --ds-pad-x: 14px;
+  }
+
+  /* 移动端双行悬浮顶栏，高度自适应，与正文流彻底零遮挡 */
+  :root[data-theme="death-stranding"] .top-bar {
+    top: 10px;
+    width: calc(100vw - 24px);
+    height: auto;
+    min-height: 78px;
+    padding: 8px 12px;
+    row-gap: 6px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-radius: 10px;
+  }
+
+  :root[data-theme="death-stranding"] .bar-left { display: contents; }
+  :root[data-theme="death-stranding"] .brand-btn { grid-column: 1; grid-row: 1; }
+  :root[data-theme="death-stranding"] .bar-right { grid-column: 2; grid-row: 1; gap: 4px; }
+  :root[data-theme="death-stranding"] .bar-timefall-btn span,
+  :root[data-theme="death-stranding"] .bar-chip { display: none; }
+
+  :root[data-theme="death-stranding"] .space-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    height: 30px;
+    padding: 2px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--ds-line);
+    justify-content: space-between;
+  }
+
+  :root[data-theme="death-stranding"] .nav-tab {
+    flex: 1 1 0;
+    height: 26px;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+
   :root[data-theme="death-stranding"] .desk-surface {
-    padding: 16px 16px 88px;
+    padding: 10px 14px 96px;
   }
+
   :root[data-theme="death-stranding"] .desk-island {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
-  :root[data-theme="death-stranding"] .ds-corner-dash {
-    display: none;
+
+  /* 移动端顺滑信息动线：文章 → 插画 → 音乐 → 表盘 → 近况 → 终端 → 热力图 → 通讯条 */
+  :root[data-theme="death-stranding"] #desk-notes-slot { order: 1; }
+  :root[data-theme="death-stranding"] #desk-photo-slot { order: 2; height: 224px; }
+  :root[data-theme="death-stranding"] #desk-cd-slot { order: 3; height: auto; }
+  :root[data-theme="death-stranding"] #desk-calendar-slot { order: 4; }
+  :root[data-theme="death-stranding"] #desk-sticky-slot { order: 5; min-height: 0; }
+  :root[data-theme="death-stranding"] .closure-window-wrap { order: 6; }
+  :root[data-theme="death-stranding"] #desk-github-slot { order: 7; height: auto; min-height: 210px; }
+  :root[data-theme="death-stranding"] #desk-card-slot { order: 8; }
+
+  :root[data-theme="death-stranding"] .cd-case {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
   }
-  :root[data-theme="death-stranding"] .bar-intro-btn span {
-    display: none;
+
+  :root[data-theme="death-stranding"] .cd-disc-stage,
+  :root[data-theme="death-stranding"] .cd-sleeve {
+    width: 60px;
+    height: 60px;
   }
-  :root[data-theme="death-stranding"] .desk-terminal.closure-window,
-  :root[data-theme="death-stranding"] .desk-terminal.closure-window.is-sleeping {
-    height: 268px;
-    min-height: 268px;
-    max-height: 268px;
+
+  :root[data-theme="death-stranding"] .cd-eq,
+  :root[data-theme="death-stranding"] .cd-vol-wrap { display: none; }
+
+  :root[data-theme="death-stranding"] .notes-item {
+    grid-template-columns: 46px minmax(0, 1fr);
+    padding: 10px 10px;
   }
-  :root[data-theme="death-stranding"] .social-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  :root[data-theme="death-stranding"] .notes-side { grid-column: 2; padding-top: 2px; }
+
+  :root[data-theme="death-stranding"] .social-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root[data-theme="death-stranding"] .social-row { flex-direction: row; justify-content: flex-start; padding: 0 10px; height: 36px; }
+
+  :root[data-theme="death-stranding"] .post { margin: 12px 10px 80px; padding: 20px 16px; }
+  :root[data-theme="death-stranding"] #space-projects .shop-card,
+  :root[data-theme="death-stranding"] #space-projects .shop-card.is-expanded {
+    flex: 0 0 calc(100vw - 28px);
+    width: calc(100vw - 28px);
   }
-  :root[data-theme="death-stranding"] .social-row {
-    padding: 12px 10px;
-    border-right: none;
-    border-bottom: 1px solid var(--st-line);
-  }
-  :root[data-theme="death-stranding"] .ds-intro-hud {
-    padding: 18px 20px;
-    font-size: 10.5px;
-  }
-  :root[data-theme="death-stranding"] .ds-intro-title {
-    letter-spacing: 0.14em;
-    text-indent: 0.14em;
-  }
-  :root[data-theme="death-stranding"] .closure-guide {
-    right: 14px;
-    bottom: 14px;
-  }
-  :root[data-theme="death-stranding"] .closure-avatar-btn {
-    width: 42px;
-    height: 42px;
-  }
-  :root[data-theme="death-stranding"] .ds-compass-svg {
-    width: 28px;
-    height: 28px;
-  }
+  :root[data-theme="death-stranding"] #space-projects .shop-card-main { width: 100%; }
+
+  :root[data-theme="death-stranding"] .closure-avatar-btn { width: 92px; height: 92px; }
+  :root[data-theme="death-stranding"] .ds-strand-line,
+  :root[data-theme="death-stranding"] .ds-reg-mark { display: none; }
 }
 
-/* ==========================================================================
-   11. Accessibility: Reduced Motion & Reduced Transparency
-   ========================================================================== */
+/* ---------- 11. 无障碍减少动态偏好严格响应 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  :root[data-theme="death-stranding"] .ds-compass-outer,
-  :root[data-theme="death-stranding"] .ds-compass-arms,
-  :root[data-theme="death-stranding"] .ds-intro-title {
-    animation: none !important;
-  }
-  :root[data-theme="death-stranding"] * {
+  :root[data-theme="death-stranding"] *,
+  :root[data-theme="death-stranding"] *::before,
+  :root[data-theme="death-stranding"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  :root[data-theme="death-stranding"] .top-bar,
-  :root[data-theme="death-stranding"] .closure-avatar-btn {
-    background: var(--st-surface);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 }

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="light" data-theme="death-stranding" data-accent="amiya">
+<html lang="zh-CN" data-mode="light" data-theme="death-stranding" data-accent="amiya" data-timefall="on">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#dfe6ec">
+  <meta name="theme-color" content="#dce2e8">
   <meta name="description" content="冻鱼的小站 · 个人书桌与技术博客">
   <meta name="site-root" content="%BASE_URL%">
   <title>冻鱼的小站 · 书桌</title>
   <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg">
   <script>
-    (function(){var r=document.documentElement;r.dataset.js="1";var th="death-stranding";try{var savedTh=JSON.parse(localStorage.getItem("niri-desktop:site-theme")||"null");if(savedTh==="closure"||savedTh==="masses-travels"||savedTh==="death-stranding")th=savedTh}catch(e){}r.dataset.theme=th;try{var m=JSON.parse(localStorage.getItem("niri-desktop:color-mode")||"null");if(m==="dark"||m==="light"){r.dataset.mode=m;var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",m==="dark"?(th==="closure"?"#121526":th==="death-stranding"?"#060b12":"#08090c"):(th==="closure"?"#f5f7ff":th==="death-stranding"?"#dfe6ec":"#eef1f5"))}}catch(e){}try{var b=new URL((document.querySelector('meta[name="site-root"]')||{}).content||"./",location.href).pathname;var p=location.pathname.startsWith(b)?location.pathname.slice(b.length).replace(/(^|\/)index\.html$/,"").replace(/\/$/,""):"";var s=p==="friends"?"friends":p==="projects"?"projects":p==="articles"||p.startsWith("articles/")?"articles":"desk";if(s!=="desk")r.dataset.bootSpace=s}catch(e){}})();
+    (function(){var r=document.documentElement;r.dataset.js="1";var th="death-stranding";try{var savedTh=JSON.parse(localStorage.getItem("niri-desktop:site-theme")||"null");if(savedTh==="closure"||savedTh==="masses-travels"||savedTh==="death-stranding")th=savedTh}catch(e){}r.dataset.theme=th;try{var tf=JSON.parse(localStorage.getItem("niri-desktop:timefall")||"null");if(tf==="off"||tf==="on")r.dataset.timefall=tf}catch(e){}try{var m=JSON.parse(localStorage.getItem("niri-desktop:color-mode")||"null");if(m==="dark"||m==="light"){r.dataset.mode=m;var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",m==="dark"?(th==="closure"?"#121526":th==="death-stranding"?"#0b1118":"#08090c"):(th==="closure"?"#f5f7ff":th==="death-stranding"?"#dce2e8":"#eef1f5"))}}catch(e){}try{var b=new URL((document.querySelector('meta[name="site-root"]')||{}).content||"./",location.href).pathname;var p=location.pathname.startsWith(b)?location.pathname.slice(b.length).replace(/(^|\/)index\.html$/,"").replace(/\/$/,""):"";var s=p==="friends"?"friends":p==="projects"?"projects":p==="articles"||p.startsWith("articles/")?"articles":"desk";if(s!=="desk")r.dataset.bootSpace=s}catch(e){}})();
   </script>
   <link rel="stylesheet" href="./src/style.css">
   <link rel="stylesheet" href="./src/masses-travels.css">
@@ -17,6 +17,21 @@
   <script type="module" src="./src/main.js"></script>
 </head>
 <body>
+  <!-- z-index: 0 全局固定冷雾针叶林摄影纵深背景（自然雾气梯度 + 2.5% 胶片微颗粒 + 1px 秩序丝线） -->
+  <div class="ds-mist-backdrop" id="ds-mist-backdrop" aria-hidden="true">
+    <div class="ds-mist-photo"></div>
+    <div class="ds-mist-veil"></div>
+    <div class="ds-mist-grain"></div>
+    <span class="ds-strand-line is-left"></span>
+    <span class="ds-strand-line is-right"></span>
+    <span class="ds-reg-mark is-tl">+</span>
+    <span class="ds-reg-mark is-tr">+</span>
+    <span class="ds-reg-mark is-bl">+</span>
+    <span class="ds-reg-mark is-br">+</span>
+  </div>
+  <!-- z-index: 5 视口边缘独占“时间雨”微距水滴与冷凝层 -->
+  <canvas class="ds-timefall-canvas" id="ds-timefall-canvas" aria-hidden="true"></canvas>
+
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.8a1 1 0 0 1 1.5-.86l9.4 6.2a1 1 0 0 1 0 1.72l-9.4 6.2A1 1 0 0 1 8 18.2Z" fill="currentColor" stroke="none"/></symbol>
@@ -67,7 +82,7 @@
       <button class="bar-icon-btn is-bar-play" type="button" data-music-play aria-label="播放音乐"><svg class="icon"><use href="#i-play"/></svg></button>
       <button class="bar-icon-btn" type="button" data-music-step="1" aria-label="下一首"><svg class="icon"><use href="#i-next"/></svg></button>
       <button class="bar-music-open" type="button" data-music-open title="打开播放器与歌单浮窗" aria-label="打开播放器与歌单浮窗">
-        <span class="bar-music-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="bar-music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span class="bar-music-title" id="bar-music-title"></span>
         <span class="bar-music-lyric" id="bar-music-lyric" hidden></span>
       </button>
@@ -81,8 +96,16 @@
         </svg>
         <span>序幕</span>
       </button>
-      <button class="bar-chip" id="bar-cmd-k" type="button" title="打开终端浮窗 (⌘K)" aria-label="打开终端浮窗">
+      <button class="bar-chip" id="bar-cmd-k" type="button" title="打开命令终端 / 搜索浮窗 (⌘K)" aria-label="打开终端浮窗">
         <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><kbd>⌘K</kbd>
+      </button>
+      <span class="bar-sys-status" id="bar-sys-status" title="节点在线 · CHIRAL LINK" aria-label="系统在线">
+        <i aria-hidden="true"></i><span>ONLINE</span>
+      </span>
+      <button class="bar-timefall-btn" id="timefall-toggle" type="button" aria-pressed="true" title="开启或暂停边缘时间雨微距水滴" aria-label="切换时间雨状态">
+        <i aria-hidden="true"></i>
+        <span>TIMEFALL</span>
+        <em id="timefall-state">ON</em>
       </button>
       <button class="bar-clock" id="clock-trigger" type="button" aria-expanded="false" aria-controls="calendar-modal" title="打开桌面月历">
         <time id="bar-time"></time><span class="bar-clock-sep" aria-hidden="true">·</span><span id="bar-date"></span>
@@ -272,6 +295,7 @@
                     </div>
                     <div class="closure-win-right">
                       <div class="closure-win-btns">
+                        <button class="cw-btn is-copy" type="button" id="term-copy-btn" title="复制终端输出内容" aria-label="复制终端输出">复制</button>
                         <button class="cw-btn is-min" type="button" id="term-min-btn" title="休眠 / 唤醒终端" aria-label="休眠或唤醒终端">−</button>
                         <button class="cw-btn is-max" type="button" id="term-max-btn" title="放大至居中终端浮窗" aria-label="放大终端浮窗">□</button>
                         <button class="cw-btn is-close" type="button" id="term-clear-btn" title="清屏（空屏再点恢复欢迎页）" aria-label="清空或重置终端">×</button>

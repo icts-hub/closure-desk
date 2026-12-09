@@ -41,6 +41,7 @@ import { mountPhotoStack } from "./desk/photo-stack.js";
 import { mountSanctuaryIntro } from "./desk/sanctuary-intro.js";
 import { mountStickyNote } from "./desk/sticky-note.js";
 import { mountTerminalTilt } from "./desk/terminal-tilt.js";
+import { mountTimefallStage } from "./desk/timefall-stage.js";
 import { createSpaceTransition } from "./desk/transition.js";
 import { mountFriendsSpace } from "./friends/view.js";
 import { profile as fallbackProfile, socialLinks as fallbackSocialLinks } from "./profile.js";
@@ -129,8 +130,28 @@ let liveProfile = cachedProfile ?? {
   socialLinks: fallbackSocialLinks,
 };
 
-// 互动粒子/开罗尔网络书桌背景
+// 互动粒子书桌背景 + 全局边缘独占微距时间雨层
 const deskCanvas = mountDeskCanvas($("#desk-canvas"), $("#desk-surface"));
+const timefallStage = mountTimefallStage($("#ds-timefall-canvas"));
+
+// 全局 TIMEFALL 边缘水滴物理层开关（支持持久化与无障碍状态同步）
+const timefallToggleBtn = $("#timefall-toggle");
+const timefallStateEl = $("#timefall-state");
+let timefallEnabled = readSetting("timefall", "on") !== "off";
+function applyTimefallState(next, persist = true) {
+  timefallEnabled = Boolean(next);
+  root.dataset.timefall = timefallEnabled ? "on" : "off";
+  if (persist) writeSetting("timefall", timefallEnabled ? "on" : "off");
+  if (timefallToggleBtn) {
+    timefallToggleBtn.setAttribute("aria-pressed", String(timefallEnabled));
+    timefallToggleBtn.classList.toggle("is-off", !timefallEnabled);
+    timefallToggleBtn.title = timefallEnabled ? "点击暂停边缘时间雨水滴" : "点击开启边缘时间雨水滴";
+  }
+  if (timefallStateEl) timefallStateEl.textContent = timefallEnabled ? "ON" : "OFF";
+  timefallStage.setEnabled(timefallEnabled);
+}
+timefallToggleBtn?.addEventListener("click", () => applyTimefallState(!timefallEnabled));
+applyTimefallState(timefallEnabled, false);
 
 let closureGuide;
 let sanctuaryIntro = null;
@@ -168,7 +189,7 @@ function syncThemeColorMeta() {
   if (siteTheme === "closure") {
     meta.setAttribute("content", colorMode === "dark" ? "#121526" : "#f5f7ff");
   } else if (siteTheme === "death-stranding") {
-    meta.setAttribute("content", colorMode === "dark" ? "#060b12" : "#dfe6ec");
+    meta.setAttribute("content", colorMode === "dark" ? "#0b1118" : "#dce2e8");
   } else {
     meta.setAttribute("content", colorMode === "dark" ? "#08090c" : "#eef1f5");
   }
@@ -591,6 +612,24 @@ $("#term-clear-btn")?.addEventListener("click", () => {
   if (termSleeping) setTerminalSleep(false);
   terminal.clearOrReset();
 });
+const termCopyBtn = $("#term-copy-btn");
+termCopyBtn?.addEventListener("click", async () => {
+  const historyEl = termBodySlot?.querySelector(".terminal-history") ?? termModalBody?.querySelector(".terminal-history");
+  const raw = (historyEl?.innerText || historyEl?.textContent || "").trim();
+  if (!raw) return;
+  try {
+    await navigator.clipboard?.writeText(raw);
+    termCopyBtn.textContent = "已复制";
+    termCopyBtn.classList.add("is-copied");
+  } catch {
+    termCopyBtn.textContent = "失败";
+  }
+  clearTimeout(termCopyBtn._copyTimer);
+  termCopyBtn._copyTimer = setTimeout(() => {
+    termCopyBtn.textContent = "复制";
+    termCopyBtn.classList.remove("is-copied");
+  }, 1600);
+});
 
 const navSlider = $("#nav-slider");
 function syncNavSlider(instant = false) {
@@ -631,6 +670,7 @@ async function commitSpace(spaceId, route, { snapshot, fragment = "", animateSec
   }
   syncNavSlider(instantNav);
   closureGuide?.syncSpace(activeSpace);
+  requestAnimationFrame(() => timefallStage.refresh());
 
   let post = null;
   if (activeSpace === "desk") {
@@ -760,6 +800,7 @@ function applySiteTheme(next, { animate = false } = {}) {
   requestAnimationFrame(() => {
     syncNavSlider(true);
     clueBoard?.refresh();
+    timefallStage.refresh();
   });
   if (animate) {
     clearTimeout(themeFlashTimer);

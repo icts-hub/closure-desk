@@ -56,111 +56,9 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
     const isDS = theme === "death-stranding";
 
     if (isDS) {
-      // === 原创搁浅美学画布：数学等高地形线 × 顶部极细垂落丝线 × 稀疏雨丝 × 同心扫描波（零游戏素材、零伪遥测文字） ===
-      const primary = dark ? "56, 189, 248" : "0, 115, 173";
-      const amber = dark ? "232, 132, 60" : "196, 88, 24";
-      const ink = dark ? "226, 236, 244" : "17, 22, 26";
-
-      // 1. 极淡数学地形等高线（落于画布下缘与留白处，如北欧版画等高测绘）
-      ctx.save();
-      const contourCount = 6;
-      for (let c = 0; c < contourCount; c++) {
-        const baseY = height * (0.74 + c * 0.048);
-        const phase = t * 0.00018 + c * 0.9;
-        ctx.beginPath();
-        const segs = 28;
-        for (let s = 0; s <= segs; s++) {
-          const frac = s / segs;
-          const x = frac * width;
-          const ridge =
-            Math.sin(frac * Math.PI * 2.1 + phase * 0.7) * (16 + c * 4) +
-            Math.cos(frac * Math.PI * 4.3 - c * 1.1) * (7 + c * 1.6);
-          const y = baseY + ridge;
-          if (s === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = `rgba(${ink}, ${dark ? 0.042 - c * 0.004 : 0.048 - c * 0.005})`;
-        ctx.lineWidth = 0.85;
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      // 2. 顶部边缘静默垂落极细丝线（提炼自海报垂丝平面构成，克制渐隐）
-      const strandCount = 9;
-      for (let i = 0; i < strandCount; i++) {
-        const baseFrac = 0.08 + (i / (strandCount - 1)) * 0.84;
-        const sx = width * baseFrac + Math.sin(t * 0.00038 + i * 1.9) * 3.5;
-        const len = 48 + ((i * 41) % 86);
-        const g = ctx.createLinearGradient(sx, 0, sx, len);
-        g.addColorStop(0, `rgba(${ink}, ${dark ? 0.16 : 0.13})`);
-        g.addColorStop(1, `rgba(${ink}, 0)`);
-        ctx.strokeStyle = g;
-        ctx.lineWidth = i % 3 === 0 ? 1 : 0.65;
-        ctx.beginPath();
-        ctx.moveTo(sx, 0);
-        ctx.quadraticCurveTo(sx + Math.sin(t * 0.0005 + i) * 2.2, len * 0.55, sx, len);
-        ctx.stroke();
-      }
-
-      // 3. 极稀疏微雨丝（仅保留三分之一节点，绝不喧宾夺主）
-      for (let idx = 0; idx < nodes.length; idx++) {
-        if (idx % 3 !== 0) continue;
-        const n = nodes[idx];
-        n.x -= 0.00009;
-        n.y += 0.00075 + n.r * 0.00009;
-        if (n.x < -0.02) n.x = 1.02;
-        if (n.y > 1.04) { n.y = -0.04; n.x = Math.random(); }
-
-        const px = n.x * width;
-        const py = n.y * height;
-        const pulse = 0.4 + 0.6 * Math.sin(t * 0.0012 + n.phase);
-        const dropLen = 12 + n.r * 3.2;
-        ctx.strokeStyle = `rgba(${primary}, ${(dark ? 0.16 : 0.11) * pulse})`;
-        ctx.lineWidth = 0.75;
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(px - dropLen * 0.16, py + dropLen);
-        ctx.stroke();
-      }
-
-      // 4. 点击留白或右下角几何罗盘触发的极简同心等高脉冲
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const r = ripples[i];
-        const maxDur = r.wide ? 1150 : 860;
-        const age = (t - r.born) / maxDur;
-        if (age >= 1) { ripples.splice(i, 1); continue; }
-        const ease = 1 - Math.pow(1 - age, 3);
-        const maxRad = r.wide ? Math.hypot(width, height) * 0.68 : 148;
-        const radius = 14 + ease * maxRad;
-        const fade = 1 - age;
-
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${primary}, ${fade * (dark ? 0.62 : 0.46)})`;
-        ctx.lineWidth = r.wide ? 1.4 : 1.1;
-        ctx.stroke();
-
-        ctx.save();
-        ctx.setLineDash([4, 8]);
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, radius * 0.72, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${ink}, ${fade * 0.24})`;
-        ctx.lineWidth = 0.85;
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, radius * 0.88, -0.4 + ease * 1.1, 0.25 + ease * 1.1);
-        ctx.strokeStyle = `rgba(${amber}, ${fade * 0.65})`;
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-      }
-
-      if (!reduceMotion.matches && !document.hidden && isActiveSpace()) {
-        raf = requestAnimationFrame(draw);
-      } else {
-        raf = 0;
-      }
+      // death-stranding 主题已升级为全局冷雾纵深（z-index: 0）与边缘独占微距时间雨（z-index: 5），
+      // 此局部画布自动清空并休眠，确保正文、公式、图表与终端区域零雨丝、零线条干扰且零额外 GPU 开销。
+      raf = 0;
       return;
     }
 
@@ -518,8 +416,8 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
   function start() {
     cancelAnimationFrame(raf);
     raf = 0;
-    if (reduceMotion.matches || document.hidden || !isActiveSpace()) {
-      if (reduceMotion.matches) ctx.clearRect(0, 0, width, height);
+    if (reduceMotion.matches || document.hidden || !isActiveSpace() || document.documentElement.dataset.theme === "death-stranding") {
+      ctx.clearRect(0, 0, width, height);
       return;
     }
     resize();
@@ -541,6 +439,7 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
   if (spaceEl) {
     new MutationObserver(start).observe(spaceEl, { attributes: true, attributeFilter: ["class"] });
   }
+  new MutationObserver(start).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   document.addEventListener("visibilitychange", start);
   reduceMotion.addEventListener("change", start);
   resize();

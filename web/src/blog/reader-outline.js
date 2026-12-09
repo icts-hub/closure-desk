@@ -14,12 +14,23 @@ export function mountReaderOutline(scroll, windowId, onNavigate, { onProgress } 
   outline.className = "reader-outline";
   outline.setAttribute("aria-label", "文章目录");
   outline.hidden = true;
+  const rulerTicks = Array.from({ length: 11 }, (_, i) =>
+    `<i class="${i % 5 === 0 ? "is-major" : i % 2 === 0 ? "is-mid" : ""}" style="--rt:${i * 10}%"></i>`
+  ).join("");
   outline.innerHTML = `<div class="outline-dock">
       <div class="outline-head">
         <span class="outline-pct" id="outline-pct">0%</span>
         <button class="outline-pin-btn" id="outline-pin-btn" type="button" aria-pressed="false" title="钉住展开文字目录">${PIN_ICON}</button>
       </div>
-      <div class="outline-list-wrap" id="outline-list-wrap"></div>
+      <div class="outline-body">
+        <div class="outline-ruler" id="outline-ruler" role="slider" tabindex="0" aria-label="阅读进度标尺，可点击或拖动定位" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="outline-ruler-line" aria-hidden="true"></span>
+          <span class="outline-ruler-fill" id="outline-ruler-fill" aria-hidden="true"></span>
+          <span class="outline-ruler-ticks" aria-hidden="true">${rulerTicks}</span>
+          <span class="outline-ruler-cursor" id="outline-ruler-cursor" aria-hidden="true"></span>
+        </div>
+        <div class="outline-list-wrap" id="outline-list-wrap"></div>
+      </div>
       <div class="outline-foot">
         <button class="outline-top-btn" id="outline-top-btn" type="button" title="回到顶部" aria-label="回到顶部">${UP_ICON}<span>回到顶部</span></button>
       </div>
@@ -28,6 +39,9 @@ export function mountReaderOutline(scroll, windowId, onNavigate, { onProgress } 
 
   const pctEl = outline.querySelector("#outline-pct");
   const pinBtn = outline.querySelector("#outline-pin-btn");
+  const rulerEl = outline.querySelector("#outline-ruler");
+  const rulerFill = outline.querySelector("#outline-ruler-fill");
+  const rulerCursor = outline.querySelector("#outline-ruler-cursor");
   const listWrap = outline.querySelector("#outline-list-wrap");
   const topBtn = outline.querySelector("#outline-top-btn");
 
@@ -56,6 +70,64 @@ export function mountReaderOutline(scroll, windowId, onNavigate, { onProgress } 
     scroll.scrollTo({ top: 0, behavior: reduceMotion.matches ? "instant" : "smooth" });
   });
 
+  // 1px 极细垂直阅读进度标尺：支持点击与拖动平滑定位至文章任意百分比（0%–100%）
+  let rulerDragId = null;
+  function scrubToRatio(ratio, smooth = false) {
+    const clamped = clamp(ratio, 0, 1);
+    const maxScroll = Math.max(0, scroll.scrollHeight - scroll.clientHeight);
+    scroll.scrollTo({
+      top: clamped * maxScroll,
+      behavior: smooth && !reduceMotion.matches ? "smooth" : "instant",
+    });
+  }
+  function ratioFromPointer(event) {
+    const rect = rulerEl.getBoundingClientRect();
+    if (!rect.height) return 0;
+    return clamp((event.clientY - rect.top) / rect.height, 0, 1);
+  }
+  if (rulerEl) {
+    rulerEl.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      rulerDragId = event.pointerId;
+      rulerEl.classList.add("is-scrubbing");
+      rulerEl.setPointerCapture?.(event.pointerId);
+      scrubToRatio(ratioFromPointer(event), false);
+    });
+    rulerEl.addEventListener("pointermove", (event) => {
+      if (event.pointerId !== rulerDragId) return;
+      scrubToRatio(ratioFromPointer(event), false);
+    });
+    const endScrub = (event) => {
+      if (event.pointerId !== rulerDragId) return;
+      rulerDragId = null;
+      rulerEl.classList.remove("is-scrubbing");
+      if (rulerEl.hasPointerCapture?.(event.pointerId)) {
+        rulerEl.releasePointerCapture(event.pointerId);
+      }
+    };
+    rulerEl.addEventListener("pointerup", endScrub);
+    rulerEl.addEventListener("pointercancel", endScrub);
+    rulerEl.addEventListener("lostpointercapture", endScrub);
+    rulerEl.addEventListener("keydown", (event) => {
+      const maxScroll = Math.max(1, scroll.scrollHeight - scroll.clientHeight);
+      const curRatio = clamp(scroll.scrollTop / maxScroll, 0, 1);
+      if (event.key === "ArrowDown" || event.key === "PageDown") {
+        event.preventDefault();
+        scrubToRatio(curRatio + (event.key === "PageDown" ? 0.15 : 0.05), true);
+      } else if (event.key === "ArrowUp" || event.key === "PageUp") {
+        event.preventDefault();
+        scrubToRatio(curRatio - (event.key === "PageUp" ? 0.15 : 0.05), true);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        scrubToRatio(0, true);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        scrubToRatio(1, true);
+      }
+    });
+  }
+
   function jump(heading, { animate = false, focus = false } = {}) {
     const top = scroll.scrollTop + heading.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 18;
     if (focus) {
@@ -73,6 +145,10 @@ export function mountReaderOutline(scroll, windowId, onNavigate, { onProgress } 
       const ratio = maxScroll > 1 ? clamp(scroll.scrollTop / maxScroll, 0, 1) : 1;
       const pct = Math.round(ratio * 100);
       pctEl.textContent = `${pct}%`;
+      const pctStr = `${(ratio * 100).toFixed(2)}%`;
+      if (rulerFill) rulerFill.style.height = pctStr;
+      if (rulerCursor) rulerCursor.style.top = pctStr;
+      if (rulerEl) rulerEl.setAttribute("aria-valuenow", String(pct));
       topBtn.classList.toggle("is-ready", scroll.scrollTop > 120);
       onProgress?.(pct, ratio);
 
@@ -231,7 +307,9 @@ export function mountReaderOutline(scroll, windowId, onNavigate, { onProgress } 
     if (sections.length) {
       void renderMathInElement(listWrap).catch(() => false);
     }
-    outline.hidden = !sections.length;
+    const hasPost = Boolean(scroll.querySelector(".post"));
+    outline.classList.toggle("has-headings", sections.length > 0);
+    outline.hidden = !sections.length && !hasPost;
     listWrap.scrollTop = 0;
     observer.disconnect();
     observer.observe(scroll);

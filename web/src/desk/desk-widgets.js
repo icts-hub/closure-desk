@@ -163,14 +163,37 @@ export function mountDeskCalendarCard(root, { latestPostDate, onOpenCalendar } =
       ? " is-today"
       : (update.status === "empty" || update.status === "loading" ? " is-empty" : "");
 
+    const startOfYear = new Date(y, 0, 1);
+    const endOfYear = new Date(y + 1, 0, 1);
+    const yearFrac = Math.max(0.02, Math.min(1, (now - startOfYear) / (endOfYear - startOfYear)));
+    const dialCircum = 2 * Math.PI * 52;
+    const dialOffset = (dialCircum * (1 - yearFrac)).toFixed(2);
+    const markerAngle = (yearFrac * 360 - 90) * DEG;
+    const mx = (60 + Math.cos(markerAngle) * 52).toFixed(1);
+    const my = (60 + Math.sin(markerAngle) * 52).toFixed(1);
+    const dialTicks = Array.from({ length: 36 }, (_, idx) => {
+      const rad = ((idx * 10 - 90) * DEG);
+      const cardinal = idx % 9 === 0;
+      const major = idx % 3 === 0;
+      const r0 = cardinal ? 44.5 : (major ? 47 : 49);
+      const r1 = 53.5;
+      const cls = cardinal ? "is-cardinal" : (major ? "is-major" : "");
+      return `<line x1="${(60 + Math.cos(rad) * r0).toFixed(1)}" y1="${(60 + Math.sin(rad) * r0).toFixed(1)}" x2="${(60 + Math.cos(rad) * r1).toFixed(1)}" y2="${(60 + Math.sin(rad) * r1).toFixed(1)}" class="${cls}"/>`;
+    }).join("");
+
     root.innerHTML = `<button class="tear-cal-btn" type="button" aria-label="展开桌面月历">
       <div class="tear-cal-top">
         <span>${y}.${pad2(m + 1)}</span>
         <span class="tear-cal-wk">W${pad2(weekNum)}</span>
       </div>
       <div class="tear-cal-center">
+        <svg class="ds-cal-dial" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ds-cal-track" cx="60" cy="60" r="56"/>
+          <g class="ds-cal-ticks">${dialTicks}</g>
+          <circle class="ds-cal-arc" cx="60" cy="60" r="56" stroke-dasharray="${(2 * Math.PI * 56).toFixed(2)}" stroke-dashoffset="${(2 * Math.PI * 56 * (1 - yearFrac)).toFixed(2)}" transform="rotate(-90 60 60)"/>
+        </svg>
         <strong class="tear-cal-day" aria-label="${d}日">${pad2(d)}</strong>
-        <span class="tear-cal-wd">${escapeHtml(wd)}${lunar ? ` · ${escapeHtml(lunar)}` : ""}</span>
+        <span class="tear-cal-wd">${y}.${pad2(m + 1)} ${escapeHtml(wd)}</span>
         ${solarTerm ? `<span class="tear-cal-term is-${solarTerm.season}" data-solar-term>${escapeHtml(solarTerm.label)}</span>` : ""}
       </div>
       <div class="tear-cal-status${statusClass}" data-latest-update>

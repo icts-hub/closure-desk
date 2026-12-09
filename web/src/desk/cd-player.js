@@ -101,15 +101,25 @@ export function mountCdPlayer({
       <div class="cd-meta">
         <div class="cd-head">
           <strong class="cd-title" id="cd-title"></strong>
-          <span class="cd-time" id="cd-time">0:00 / 0:00</span>
+          <div class="cd-head-right">
+            <span class="cd-eq" aria-hidden="true">${"<i></i>".repeat(16)}</span>
+            <span class="cd-time" id="cd-time">0:00 / 0:00</span>
+          </div>
         </div>
         <p class="cd-lyric-line" id="cd-lyric-line">塞壬唱片 · Monster Siren</p>
+        <div class="cd-seek-row" data-no-swipe>
+          <input class="cd-seek" id="cd-seek" type="range" min="0" max="1000" value="0" aria-label="播放进度">
+        </div>
         <div class="cd-controls">
           <button class="cd-btn" type="button" data-music-step="-1" aria-label="上一首" title="上一首">${icon("prev")}</button>
           <button class="cd-btn is-play" type="button" data-music-play aria-label="播放音乐" title="播放音乐">${icon("play")}</button>
           <button class="cd-btn" type="button" data-music-step="1" aria-label="下一首" title="下一首">${icon("next")}</button>
           <button class="cd-btn cd-mode" id="cd-mode" type="button" title="随机播放" aria-label="切换播放模式">${icon("shuffle")}</button>
           <button class="cd-btn cd-expand-btn" id="cd-open-modal" type="button" title="展开播放器与歌单" aria-label="展开播放器与歌单">${icon("playlist")}</button>
+          <div class="cd-vol-wrap" data-no-swipe>
+            <button class="cd-btn cd-mute-btn" id="cd-mute-btn" type="button" title="静音" aria-label="静音">${icon("volume")}</button>
+            <input class="cd-vol" id="cd-vol" type="range" min="0" max="100" value="65" aria-label="音量">
+          </div>
           <span class="cd-error" id="cd-error" hidden>暂不可播</span>
         </div>
         <div class="cd-deck-bar">
@@ -404,6 +414,9 @@ export function mountCdPlayer({
   const cdTitle = cdRoot.querySelector("#cd-title");
   const cdTime = cdRoot.querySelector("#cd-time");
   const cdLyric = cdRoot.querySelector("#cd-lyric-line");
+  const cdSeek = cdRoot.querySelector("#cd-seek");
+  const cdMuteBtn = cdRoot.querySelector("#cd-mute-btn");
+  const cdVol = cdRoot.querySelector("#cd-vol");
   const cdMode = cdRoot.querySelector("#cd-mode");
   const cdModeTag = cdRoot.querySelector("#cd-mode-tag");
   const cdError = cdRoot.querySelector("#cd-error");
@@ -489,6 +502,10 @@ export function mountCdPlayer({
   const savedVol = Math.max(0, Math.min(100, Number(readSetting("volume", 65)) || 65));
   audio.volume = savedVol / 100;
   if (mmVol) mmVol.value = String(savedVol);
+  if (cdVol) {
+    cdVol.value = String(savedVol);
+    cdVol.style.setProperty("--vol-pct", `${savedVol}%`);
+  }
 
   function getCachedPlayback(trackId) {
     let entry = resolvedCache.get(trackId);
@@ -724,12 +741,18 @@ export function mountCdPlayer({
   }
 
   function syncVolumeUI() {
-    if (!mmMuteBtn || !mmVol) return;
     const muted = audio.muted || audio.volume === 0;
-    mmMuteBtn.querySelector("use")?.setAttribute("href", muted ? "#i-volume-mute" : "#i-volume");
-    mmMuteBtn.title = muted ? "取消静音" : "静音";
-    mmMuteBtn.setAttribute("aria-label", mmMuteBtn.title);
-    if (!audio.muted) mmVol.value = String(Math.round(audio.volume * 100));
+    const pct = audio.muted ? 0 : Math.round(audio.volume * 100);
+    for (const btn of [mmMuteBtn, cdMuteBtn].filter(Boolean)) {
+      btn.querySelector("use")?.setAttribute("href", muted ? "#i-volume-mute" : "#i-volume");
+      btn.title = muted ? "取消静音" : "静音";
+      btn.setAttribute("aria-label", btn.title);
+    }
+    if (mmVol && !audio.muted) mmVol.value = String(pct);
+    if (cdVol) {
+      if (!audio.muted) cdVol.value = String(pct);
+      cdVol.style.setProperty("--vol-pct", `${pct}%`);
+    }
   }
 
   function syncProgress() {
@@ -740,9 +763,17 @@ export function mountCdPlayer({
     cdTime.textContent = `${curStr} / ${durStr}`;
     if (mmCurTime) mmCurTime.textContent = curStr;
     if (mmDurTime) mmDurTime.textContent = durStr;
-    if (mmSeek && !isSeeking) {
-      mmSeek.value = String(Math.round(pct * 10));
-      mmSeek.style.setProperty("--seek-pct", `${pct.toFixed(2)}%`);
+    if (!isSeeking) {
+      const valStr = String(Math.round(pct * 10));
+      const pctStr = `${pct.toFixed(2)}%`;
+      if (mmSeek) {
+        mmSeek.value = valStr;
+        mmSeek.style.setProperty("--seek-pct", pctStr);
+      }
+      if (cdSeek) {
+        cdSeek.value = valStr;
+        cdSeek.style.setProperty("--seek-pct", pctStr);
+      }
     }
 
     const line = lyricAt(lyrics, audio.currentTime);
@@ -1496,36 +1527,51 @@ export function mountCdPlayer({
     }
   });
 
-  mmSeek?.addEventListener("pointerdown", () => { isSeeking = true; });
-  mmSeek?.addEventListener("input", () => {
-    const pct = Number(mmSeek.value) / 10;
-    mmSeek.style.setProperty("--seek-pct", `${pct.toFixed(2)}%`);
-    if (Number.isFinite(audio.duration) && audio.duration > 0) {
-      const target = (pct / 100) * audio.duration;
-      if (mmCurTime) mmCurTime.textContent = formatTime(target);
-    }
-  });
-  const commitSeek = () => {
-    if (!isSeeking) return;
-    isSeeking = false;
-    if (Number.isFinite(audio.duration) && audio.duration > 0) {
-      audio.currentTime = (Number(mmSeek.value) / 1000) * audio.duration;
-    }
-  };
-  mmSeek?.addEventListener("change", commitSeek);
-  mmSeek?.addEventListener("pointerup", commitSeek);
+  function bindSeekControl(seekEl) {
+    if (!seekEl) return;
+    seekEl.addEventListener("pointerdown", () => { isSeeking = true; });
+    seekEl.addEventListener("input", () => {
+      const pct = Number(seekEl.value) / 10;
+      const pctStr = `${pct.toFixed(2)}%`;
+      for (const el of [mmSeek, cdSeek].filter(Boolean)) {
+        el.value = seekEl.value;
+        el.style.setProperty("--seek-pct", pctStr);
+      }
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        const target = (pct / 100) * audio.duration;
+        const curStr = formatTime(target);
+        if (mmCurTime) mmCurTime.textContent = curStr;
+        cdTime.textContent = `${curStr} / ${formatTime(audio.duration)}`;
+      }
+    });
+    const commitSeek = () => {
+      if (!isSeeking) return;
+      isSeeking = false;
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = (Number(seekEl.value) / 1000) * audio.duration;
+      }
+    };
+    seekEl.addEventListener("change", commitSeek);
+    seekEl.addEventListener("pointerup", commitSeek);
+  }
+  bindSeekControl(mmSeek);
+  bindSeekControl(cdSeek);
 
-  mmMuteBtn?.addEventListener("click", () => {
-    audio.muted = !audio.muted;
-    syncVolumeUI();
-  });
-  mmVol?.addEventListener("input", () => {
-    const v = Math.max(0, Math.min(100, Number(mmVol.value) || 0));
-    audio.muted = v === 0;
-    audio.volume = v / 100;
-    writeSetting("volume", v);
-    syncVolumeUI();
-  });
+  for (const btn of [mmMuteBtn, cdMuteBtn].filter(Boolean)) {
+    btn.addEventListener("click", () => {
+      audio.muted = !audio.muted;
+      syncVolumeUI();
+    });
+  }
+  for (const volEl of [mmVol, cdVol].filter(Boolean)) {
+    volEl.addEventListener("input", () => {
+      const v = Math.max(0, Math.min(100, Number(volEl.value) || 0));
+      audio.muted = v === 0;
+      audio.volume = v / 100;
+      writeSetting("volume", v);
+      syncVolumeUI();
+    });
+  }
 
   for (const evt of ["play", "pause", "ended", "timeupdate", "loadedmetadata", "durationchange", "emptied"]) {
     audio.addEventListener(evt, () => { syncPlayState(); syncProgress(); });

@@ -60,9 +60,18 @@
   --ds-font-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
   --ds-font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, monospace;
 
-  --bar-h: 72px;
-  --ds-pad-x: clamp(24px, 4vw, 56px);
-  --ds-gap: 20px;
+  --ds-bar-top: clamp(8px, 1.3dvh, 18px);
+  --ds-bar-inner: clamp(42px, 4.6dvh, 54px);
+  --bar-h: calc(var(--ds-bar-top) + var(--ds-bar-inner) + clamp(8px, 1.2dvh, 16px));
+  --ds-pad-x: clamp(20px, 3.6vw, 64px);
+  --ds-max-w: min(calc(100vw - 44px), max(84vw, 1180px), 1920px);
+  --ds-r1: clamp(206px, 28.5dvh, 392px);
+  --ds-r2: clamp(106px, 12.6dvh, 156px);
+  --ds-r3: clamp(208px, 25.5dvh, 344px);
+  --ds-r4: clamp(46px, 5dvh, 60px);
+  --ds-col-gap: clamp(14px, 1.55vw, 28px);
+  --ds-row-gap: clamp(10px, 1.6dvh, 22px);
+  --ds-gap: var(--ds-col-gap);
   --ds-radius: 8px;
   --ds-radius-lg: 11px;
 
@@ -345,14 +354,14 @@
 /* ---------- 3. 顶部全局悬浮 HUD 玻璃胶囊（z-index: 30，复刻参考图顶栏悬浮感） ---------- */
 :root[data-theme="death-stranding"] .top-bar {
   position: fixed;
-  top: 14px;
+  top: var(--ds-bar-top);
   left: 50%;
   right: auto;
   transform: translateX(-50%);
-  width: min(1320px, calc(100vw - var(--ds-pad-x) * 2));
-  height: 50px;
-  padding: 0 18px;
-  gap: 14px;
+  width: var(--ds-max-w);
+  height: var(--ds-bar-inner);
+  padding: 0 clamp(12px, 1.3vw, 22px);
+  gap: clamp(8px, 1vw, 16px);
   z-index: var(--z-hud);
   border: 1px solid var(--bar-line);
   border-radius: 12px;
@@ -670,24 +679,27 @@
   padding: 0;
 }
 
-/* ---------- 4. 首页 3 栏非对称瑞士光学网格（精准复刻参考图视觉构图与呼吸感） ---------- */
+/* ---------- 4. 首页 3 栏非对称瑞士光学网格（全分辨率自适应 720p / 900p / 1080p / 2K / 4K） ---------- */
 :root[data-theme="death-stranding"] .desk-surface {
   min-height: 100%;
-  display: block;
-  padding: 14px var(--ds-pad-x) 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 1.4dvh, 22px) 0 clamp(14px, 2.2dvh, 32px);
 }
 
-/* 12 列主网格：左 5 列（无框文章流 + 烟熏热力图）| 中 5 列（画框 + 细音乐条 + 烟熏终端）| 右 2 列（圆形瑞士表盘 + NOW 竖卡 + 底部精灵留白） */
+/* 12 列流体主网格：随 vw 与 dvh 等比伸缩，高分屏舒展铺满，小屏零裁切首屏全显 */
 :root[data-theme="death-stranding"] .desk-island {
   position: relative;
   z-index: 2;
-  width: min(1320px, 100%);
+  width: var(--ds-max-w);
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: 294px 128px 266px auto;
-  column-gap: 24px;
-  row-gap: 18px;
+  grid-template-rows: var(--ds-r1) var(--ds-r2) var(--ds-r3) var(--ds-r4);
+  column-gap: var(--ds-col-gap);
+  row-gap: var(--ds-row-gap);
   align-items: stretch;
   transform: none;
 }
@@ -708,8 +720,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  min-height: 0;
   margin: 0;
-  padding: 4px 0 0;
+  padding: 2px 0 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -718,7 +731,7 @@
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   transform: none;
-  overflow: visible;
+  overflow: hidden;
 }
 
 :root[data-theme="death-stranding"] #desk-notes-slot:hover {
@@ -731,11 +744,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 0 4px 12px;
+  padding: 0 4px clamp(6px, 1dvh, 12px);
   border: 0;
   border-bottom: 1px solid var(--ds-line);
   background: transparent;
   background-image: none;
+  flex: none;
 }
 
 :root[data-theme="death-stranding"] .notes-head-title {
@@ -801,21 +815,24 @@
 
 :root[data-theme="death-stranding"] .notes-list {
   flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin: 10px 0 0;
+  justify-content: flex-start;
+  gap: clamp(2px, 0.55dvh, 9px);
+  margin: clamp(6px, 0.8dvh, 10px) 0 0;
   padding: 0;
   list-style: none;
 }
 
 :root[data-theme="death-stranding"] .notes-list li {
   border-bottom: 1px solid var(--ds-line);
-  padding-bottom: 4px;
+  padding-bottom: clamp(2px, 0.4dvh, 5px);
 }
 
 :root[data-theme="death-stranding"] .notes-list li:last-child {
   border-bottom: 0;
+  padding-bottom: 0;
 }
 
 :root[data-theme="death-stranding"] .notes-item {
@@ -824,7 +841,7 @@
   grid-template-columns: 50px minmax(0, 1fr) auto;
   align-items: start;
   gap: 8px;
-  padding: 10px 14px;
+  padding: clamp(6px, 1dvh, 14px) clamp(10px, 1vw, 16px);
   border: 1px solid transparent;
   border-left: 3px solid transparent;
   border-radius: 7px;
@@ -916,9 +933,9 @@
 }
 
 :root[data-theme="death-stranding"] .notes-title {
-  font-size: 14.5px;
+  font-size: clamp(13px, 1.35dvh, 16px);
   font-weight: 650;
-  line-height: 1.38;
+  line-height: 1.35;
   color: var(--ds-ink);
   transition: color 160ms var(--ds-ease);
 }
@@ -988,8 +1005,9 @@
   display: flex;
   align-items: stretch;
   justify-content: center;
-  height: 294px;
-  padding: 8px;
+  height: 100%;
+  min-height: 0;
+  padding: clamp(6px, 0.7dvh, 10px);
   border: 1px solid var(--glass-mist-border);
   border-radius: 12px;
   background: var(--glass-mist-bg);
@@ -1072,7 +1090,8 @@
   grid-column: 6 / span 5;
   grid-row: 2;
   min-width: 0;
-  height: 128px;
+  height: 100%;
+  min-height: 0;
   display: flex;
   align-items: stretch;
 }
@@ -1085,11 +1104,11 @@
 
 :root[data-theme="death-stranding"] .cd-case {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: clamp(58px, 6.8dvh, 88px) minmax(0, 1fr);
+  gap: clamp(10px, 1.1vw, 18px);
   align-items: center;
   height: 100%;
-  padding: 12px 16px;
+  padding: clamp(7px, 1dvh, 14px) clamp(12px, 1.2vw, 18px);
   border: 1px solid rgba(255, 255, 255, 0.52);
   border-radius: 10px;
   background: rgba(224, 233, 242, 0.34);
@@ -1122,10 +1141,10 @@
   border-color: rgba(255, 255, 255, 0.80);
 }
 
-/* 圆形专辑封面盘（对齐参考图左侧圆形唱片造型） */
+/* 圆形专辑封面盘（随视口高度平滑伸缩） */
 :root[data-theme="death-stranding"] .cd-disc-stage {
-  width: 74px;
-  height: 74px;
+  width: clamp(56px, 6.6dvh, 86px);
+  height: clamp(56px, 6.6dvh, 86px);
 }
 
 :root[data-theme="death-stranding"] .cd-disc-slider {
@@ -1133,8 +1152,8 @@
 }
 
 :root[data-theme="death-stranding"] .cd-sleeve {
-  width: 74px;
-  height: 74px;
+  width: clamp(56px, 6.6dvh, 86px);
+  height: clamp(56px, 6.6dvh, 86px);
   border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, 0.78);
   box-shadow: 0 6px 18px rgba(15, 24, 34, 0.22);
@@ -1149,7 +1168,7 @@
 :root[data-theme="death-stranding"] .cd-meta {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: clamp(2px, 0.45dvh, 6px);
   min-width: 0;
 }
 
@@ -1427,7 +1446,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: clamp(8px, 1.1dvh, 16px);
   padding: 0;
   background: transparent;
   border: 0;
@@ -1438,11 +1457,11 @@
   display: none;
 }
 
-/* 真正独立的圆形磨砂冷雾玻璃瑞士表盘 */
+/* 真正独立的圆形磨砂冷雾玻璃瑞士表盘（随分辨率平滑缩放 124px–200px） */
 :root[data-theme="death-stranding"] .tear-cal-center {
   position: relative;
-  width: 164px;
-  height: 164px;
+  width: clamp(124px, min(15.5dvh, 10.6vw), 200px);
+  height: clamp(124px, min(15.5dvh, 10.6vw), 200px);
   flex: none;
   display: flex;
   flex-direction: column;
@@ -1526,7 +1545,7 @@
 :root[data-theme="death-stranding"] .tear-cal-day {
   position: relative;
   z-index: 1;
-  font: 700 42px/1 var(--ds-font-sans);
+  font: 700 clamp(30px, 3.8dvh, 52px)/1 var(--ds-font-sans);
   letter-spacing: -0.04em;
   color: var(--ds-ink);
   font-variant-numeric: tabular-nums;
@@ -1535,8 +1554,8 @@
 :root[data-theme="death-stranding"] .tear-cal-wd {
   position: relative;
   z-index: 1;
-  margin-top: 6px;
-  font: 500 11px/1 var(--ds-font-mono);
+  margin-top: clamp(3px, 0.5dvh, 7px);
+  font: 500 clamp(9.5px, 1dvh, 12px)/1 var(--ds-font-mono);
   color: var(--ds-ink-soft);
 }
 
@@ -1576,17 +1595,18 @@
   background: var(--ds-emerald);
 }
 
-/* === 右中（Cols 11–12, Row 2）：NOW // 近况 竖向半透冷雾玻璃状态卡 === */
+/* === 右中（Cols 11–12, Row 2–3 顶部）：NOW // 近况 竖向半透冷雾玻璃状态卡（严格给右下角精灵留出零碰撞安全区） === */
 :root[data-theme="death-stranding"] #desk-sticky-slot {
   grid-column: 11 / span 2;
   grid-row: 2 / span 2;
   align-self: start;
-  min-height: 196px;
+  min-height: 0;
+  max-height: calc(var(--ds-r2) + var(--ds-r3) - clamp(104px, 13.5dvh, 178px));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   margin: 0;
-  padding: 14px 14px;
+  padding: clamp(10px, 1.2dvh, 16px) clamp(11px, 1vw, 16px);
   border: 1px solid rgba(255, 255, 255, 0.50);
   border-radius: 10px;
   background: rgba(226, 234, 242, 0.30);
@@ -1595,6 +1615,7 @@
   -webkit-backdrop-filter: blur(18px) saturate(112%);
   color: var(--ds-ink);
   transform: none;
+  overflow: hidden;
   transition: border-color 180ms var(--ds-ease);
 }
 
@@ -1643,18 +1664,18 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 10px;
-  margin: 12px 0;
+  gap: clamp(6px, 0.85dvh, 12px);
+  margin: clamp(6px, 0.9dvh, 12px) 0;
   padding: 0;
   list-style: none;
 }
 
 :root[data-theme="death-stranding"] .sticky-list li {
   position: relative;
-  padding: 0 0 7px;
-  font-size: 12px;
+  padding: 0 0 clamp(4px, 0.6dvh, 7px);
+  font-size: clamp(11px, 1.15dvh, 13px);
   font-weight: 500;
-  line-height: 1.42;
+  line-height: 1.38;
   color: var(--ds-ink);
   border-bottom: 2px solid rgba(255, 255, 255, 0.32);
 }
@@ -1692,11 +1713,13 @@
   color: rgba(238, 245, 252, 0.86);
 }
 
-/* === 左下（Cols 1–5, Row 3）：GitHub 贡献热力图 — Tier-2 烟熏暗色玻璃 + 圆形微光矩阵 === */
+/* === 左下（Cols 1–5, Row 3）：GitHub 贡献热力图 — 与终端严格等高 var(--ds-r3) === */
 :root[data-theme="death-stranding"] #desk-github-slot {
   grid-column: 1 / span 5;
   grid-row: 3;
-  height: 266px;
+  height: var(--ds-r3);
+  min-height: var(--ds-r3);
+  max-height: var(--ds-r3);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1755,12 +1778,15 @@
 }
 
 :root[data-theme="death-stranding"] .gh-grid {
-  padding: 14px 16px;
-  gap: 5px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: clamp(8px, 1.2dvh, 16px) clamp(12px, 1.2vw, 18px);
+  gap: clamp(3px, 0.45vw, 6px);
+  align-items: center;
 }
 
 :root[data-theme="death-stranding"] .gh-col {
-  gap: 5px;
+  gap: clamp(3px, 0.45dvh, 6px);
 }
 
 /* 圆形微光矩阵（对齐参考图左下热力图圆点视觉） */
@@ -1799,9 +1825,9 @@
 
 :root[data-theme="death-stranding"] .desk-terminal.closure-window,
 :root[data-theme="death-stranding"] .desk-terminal.closure-window.is-sleeping {
-  height: 266px;
-  min-height: 266px;
-  max-height: 266px;
+  height: var(--ds-r3);
+  min-height: var(--ds-r3);
+  max-height: var(--ds-r3);
   box-sizing: border-box;
   margin: 0;
   border: 1px solid var(--glass-smoked-border);
@@ -2043,13 +2069,14 @@
 
 :root[data-theme="death-stranding"] .social-txt b { font-size: 12px; font-weight: 600; color: inherit; }
 :root[data-theme="death-stranding"] .social-act { margin-left: auto; font: 600 10.5px/1 var(--ds-font-mono); color: var(--smoked-muted); }
+:root[data-theme="death-stranding"] .social-lanyard,
 :root[data-theme="death-stranding"] .social-foot,
-:root[data-theme="death-stranding"] .social-barcode { display: none; }
+:root[data-theme="death-stranding"] .social-barcode { display: none !important; }
 
 /* ---------- 5. 文章阅读页（左栏 306px 归档 + 中栏 Tier-3 高可读浅雾玻璃纸 + 右栏 1px 交互标尺） ---------- */
 :root[data-theme="death-stranding"] .reading-room {
   display: grid;
-  grid-template-columns: 306px minmax(0, 1fr);
+  grid-template-columns: clamp(276px, 18.5vw, 356px) minmax(0, 1fr);
   height: 100%;
   padding: 0;
 }
@@ -2218,20 +2245,20 @@
 
 :root[data-theme="death-stranding"] .reader-frame {
   --outline-width: 72px;
-  width: min(920px, 100%);
+  width: min(clamp(880px, 56vw, 1120px), 100%);
   margin: 0 auto;
 }
 
 :root[data-theme="death-stranding"] .reader-frame:has(.reader-outline.is-pinned:not([hidden])) {
   --outline-width: 244px;
-  width: min(1080px, 100%);
+  width: min(clamp(1040px, 64vw, 1280px), 100%);
 }
 
 /* Tier-3 高可读浅雾玻璃纸主阅读区（长文/公式/白底工程图绝对清晰锐利） */
 :root[data-theme="death-stranding"] .post {
-  max-width: 780px;
-  margin: 22px auto 96px;
-  padding: clamp(28px, 4vw, 50px) clamp(24px, 4.2vw, 52px);
+  max-width: clamp(740px, 48vw, 920px);
+  margin: clamp(16px, 2.2dvh, 28px) auto 96px;
+  padding: clamp(24px, 3.6vw, 52px) clamp(24px, 4vw, 56px);
   border: 1px solid var(--glass-paper-border);
   border-radius: var(--ds-radius-lg);
   background: var(--glass-paper-bg);
@@ -2562,7 +2589,7 @@
 }
 
 :root[data-theme="death-stranding"] .friends-shell {
-  width: min(1240px, 100%);
+  width: min(var(--ds-max-w), 1560px);
   margin: 0 auto;
 }
 
@@ -2649,9 +2676,9 @@
 }
 
 :root[data-theme="death-stranding"] .shop-shell {
-  width: min(1320px, 100%);
+  width: var(--ds-max-w);
   margin: 0 auto;
-  gap: 22px;
+  gap: clamp(16px, 2dvh, 26px);
 }
 
 :root[data-theme="death-stranding"] #space-projects .shop-header {
@@ -2893,19 +2920,19 @@
 :root[data-theme="death-stranding"] .tl-org { color: var(--smoked-soft); }
 :root[data-theme="death-stranding"] .tl-summary { color: var(--smoked-muted); }
 
-/* ---------- 8. 右下角常驻 Q 版花束精灵小人（16×12 真实帧动画，z-index: 40） ---------- */
+/* ---------- 8. 右下角常驻 Q 版花束精灵小人（随视口平滑缩放，严控零碰撞安全区，z-index: 40） ---------- */
 :root[data-theme="death-stranding"] .closure-guide {
   z-index: var(--z-guide);
-  right: clamp(14px, 2.2vw, 32px);
-  bottom: 10px;
+  right: clamp(10px, 1.8vw, 34px);
+  bottom: clamp(6px, 1.1dvh, 18px);
   gap: 8px;
   padding: 6px 4px 0 12px;
 }
 
 :root[data-theme="death-stranding"] .closure-avatar-btn {
   position: relative;
-  width: clamp(124px, 9.6vw, 156px);
-  height: clamp(124px, 9.6vw, 156px);
+  width: clamp(92px, min(13.2dvh, 8.6vw), 174px);
+  height: clamp(92px, min(13.2dvh, 8.6vw), 174px);
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -3202,27 +3229,46 @@
   color: #ffffff;
 }
 
-/* ---------- 10. 响应式断点与移动端零溢出保障 ---------- */
-@media (max-width: 1220px) {
+/* ---------- 10. 响应式断点与全分辨率零溢出保障（1280p–4K 保持 3 栏瑞士网，<= 1040px 平滑折叠） ---------- */
+@media (max-width: 1380px) {
   :root[data-theme="death-stranding"] .bar-sys-status,
   :root[data-theme="death-stranding"] .bar-intro-btn span,
   :root[data-theme="death-stranding"] .bar-music-lyric {
     display: none;
   }
+}
+
+@media (max-height: 790px) and (min-width: 1041px) {
+  :root[data-theme="death-stranding"] .notes-desc {
+    display: none;
+  }
+
+  :root[data-theme="death-stranding"] .sticky-foot {
+    display: none;
+  }
+}
+
+@media (max-width: 1040px) {
+  :root[data-theme="death-stranding"] .desk-surface {
+    display: block;
+    padding: 14px var(--ds-pad-x) 48px;
+  }
 
   :root[data-theme="death-stranding"] .desk-island {
     grid-template-rows: auto;
-    column-gap: 18px;
+    column-gap: 16px;
     row-gap: 16px;
   }
 
   :root[data-theme="death-stranding"] #desk-notes-slot { grid-column: 1 / span 6; grid-row: 1 / span 2; }
-  :root[data-theme="death-stranding"] #desk-photo-slot { grid-column: 7 / span 6; grid-row: 1; height: 260px; }
-  :root[data-theme="death-stranding"] #desk-cd-slot { grid-column: 7 / span 6; grid-row: 2; }
+  :root[data-theme="death-stranding"] #desk-photo-slot { grid-column: 7 / span 6; grid-row: 1; height: 248px; }
+  :root[data-theme="death-stranding"] #desk-cd-slot { grid-column: 7 / span 6; grid-row: 2; height: 124px; }
   :root[data-theme="death-stranding"] #desk-calendar-slot { grid-column: 1 / span 4; grid-row: 3; }
-  :root[data-theme="death-stranding"] #desk-sticky-slot { grid-column: 5 / span 8; grid-row: 3; min-height: 170px; }
-  :root[data-theme="death-stranding"] #desk-github-slot { grid-column: 1 / span 6; grid-row: 4; }
+  :root[data-theme="death-stranding"] #desk-sticky-slot { grid-column: 5 / span 8; grid-row: 3; max-height: none; min-height: 160px; }
+  :root[data-theme="death-stranding"] #desk-github-slot { grid-column: 1 / span 6; grid-row: 4; height: 240px; min-height: 240px; max-height: 240px; }
   :root[data-theme="death-stranding"] .closure-window-wrap { grid-column: 7 / span 6; grid-row: 4; }
+  :root[data-theme="death-stranding"] .desk-terminal.closure-window,
+  :root[data-theme="death-stranding"] .desk-terminal.closure-window.is-sleeping { height: 240px; min-height: 240px; max-height: 240px; }
   :root[data-theme="death-stranding"] #desk-card-slot { grid-column: 1 / span 12; grid-row: 5; }
 }
 

@@ -6,14 +6,15 @@ import exusiaiIdle from "../assets/exusiai/exusiai-idle.webp";
 import exusiaiHover from "../assets/exusiai/exusiai-hover.webp";
 import exusiaiWave from "../assets/exusiai/exusiai-wave.webp";
 import exusiaiRunPose from "../assets/exusiai/exusiai-run-pose.webp";
-import elfSheetUrl from "../assets/death-stranding/elf-sheet.webp";
+import elfIdleUrl from "../assets/death-stranding/elf-idle.webp";
+import elfHoverUrl from "../assets/death-stranding/elf-hover.webp";
+import elfActiveUrl from "../assets/death-stranding/elf-active.webp";
 
-// 精灵小人 16×12 透明帧图集动画区间（192 帧：待机呼吸眨眼 / 悬停微笑轻摆 / 点击欢跃举花）
-const ELF_COLS = 16;
-const ELF_RANGES = {
-  idle: { start: 0, end: 79, fps: 16, loop: true },
-  hover: { start: 128, end: 160, fps: 18, loop: true },
-  active: { start: 84, end: 127, fps: 22, loop: false },
+// 高清原生透明花束精灵三态帧图集（96×96 精确对齐单帧：待机 96 帧 / 悬停微笑 48 帧 / 点击举花欢跃 48 帧）
+const ELF_SHEETS = {
+  idle: { url: elfIdleUrl, cols: 8, rows: 12, frames: 96, fps: 18, loop: true },
+  hover: { url: elfHoverUrl, cols: 8, rows: 6, frames: 48, fps: 20, loop: true },
+  active: { url: elfActiveUrl, cols: 8, rows: 6, frames: 48, fps: 24, loop: false },
 };
 
 // 三主题动态向导槽位：全站保留原版 Q 版精灵小人形象，众生行记切换新约能天使，原版保持可露希尔
@@ -92,7 +93,7 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, onOdra
     </nav>
     <div class="closure-bubble" id="closure-bubble" aria-live="polite">READY // 空间导航</div>
     <button class="closure-avatar-btn" type="button" data-pose="idle" aria-label="空间导航与主题切换" aria-expanded="false">
-      <span class="ds-elf-sprite" id="ds-elf-sprite" style="background-image:url('${elfSheetUrl}')" role="img" aria-label="花束精灵小人"></span>
+      <span class="ds-elf-sprite" id="ds-elf-sprite" style="background-image:url('${elfIdleUrl}');background-size:800% 1200%" role="img" aria-label="花束精灵小人"></span>
       <img class="closure-sprite is-idle" id="closure-sprite" src="${closureIdle}" alt="可露希尔" draggable="false" decoding="async">
       <img class="closure-sprite is-hover" src="${closureHover}" alt="" aria-hidden="true" draggable="false" decoding="async">
       <img class="closure-sprite is-wave" src="${closureWave}" alt="" aria-hidden="true" draggable="false" decoding="async">
@@ -111,18 +112,29 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, onOdra
   const waveImg = root.querySelector(".closure-sprite.is-wave");
   const runImg = root.querySelector(".closure-sprite.is-run");
 
-  // 驱动 Q 版花束精灵 16×12 帧序列动画（严格响应 prefers-reduced-motion 与后台页签停帧）
+  // 驱动高清 Q 版花束精灵三态帧图集动画（严格响应 prefers-reduced-motion 与后台页签停帧）
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let elfState = "idle";
   let elfFrame = 0;
   let elfTimer = null;
+  let preloadedSheets = false;
 
-  function renderElfFrame(frameIdx) {
+  function preloadElfSheets() {
+    if (preloadedSheets) return;
+    preloadedSheets = true;
+    for (const url of [elfHoverUrl, elfActiveUrl]) {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = url;
+    }
+  }
+
+  function renderElfFrame(spec, frameIdx) {
     if (!elfSpriteEl) return;
-    const col = frameIdx % ELF_COLS;
-    const row = Math.floor(frameIdx / ELF_COLS);
-    const px = (col / (ELF_COLS - 1)) * 100;
-    const py = (row / 11) * 100;
+    const col = frameIdx % spec.cols;
+    const row = Math.floor(frameIdx / spec.cols);
+    const px = spec.cols > 1 ? (col / (spec.cols - 1)) * 100 : 0;
+    const py = spec.rows > 1 ? (row / (spec.rows - 1)) * 100 : 0;
     elfSpriteEl.style.backgroundPosition = `${px.toFixed(4)}% ${py.toFixed(4)}%`;
   }
 
@@ -134,11 +146,19 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, onOdra
   }
 
   function setElfState(nextState) {
-    const spec = ELF_RANGES[nextState] || ELF_RANGES.idle;
-    elfState = nextState in ELF_RANGES ? nextState : "idle";
-    elfFrame = spec.start;
-    renderElfFrame(elfFrame);
+    const key = nextState in ELF_SHEETS ? nextState : "idle";
+    const spec = ELF_SHEETS[key];
+    elfState = key;
+    elfFrame = 0;
+    if (elfSpriteEl) {
+      elfSpriteEl.style.backgroundImage = `url('${spec.url}')`;
+      elfSpriteEl.style.backgroundSize = `${spec.cols * 100}% ${spec.rows * 100}%`;
+    }
+    renderElfFrame(spec, 0);
     stopElfLoop();
+    if (document.documentElement.dataset.theme === "death-stranding") {
+      preloadElfSheets();
+    }
     if (reduceMotion.matches || document.hidden || document.documentElement.dataset.theme !== "death-stranding") {
       return;
     }
@@ -148,15 +168,15 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, onOdra
         return;
       }
       elfFrame += 1;
-      if (elfFrame > spec.end) {
+      if (elfFrame >= spec.frames) {
         if (spec.loop) {
-          elfFrame = spec.start;
+          elfFrame = 0;
         } else {
           setElfState(hovered ? "hover" : "idle");
           return;
         }
       }
-      renderElfFrame(elfFrame);
+      renderElfFrame(spec, elfFrame);
     }, Math.round(1000 / spec.fps));
   }
 
@@ -165,7 +185,7 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, onOdra
     else if (document.documentElement.dataset.theme === "death-stranding") setElfState(elfState);
   });
   reduceMotion.addEventListener?.("change", () => setElfState(elfState));
-  renderElfFrame(0);
+  renderElfFrame(ELF_SHEETS.idle, 0);
 
   const CLICK_QUIPS = [
     "LINK // 信号良好",

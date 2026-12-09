@@ -1,6 +1,7 @@
 import "katex/dist/katex.min.css";
 import closureIcon from "./assets/closure/closure-icon.webp";
 import exusiaiIcon from "./assets/exusiai/exusiai-icon.webp";
+import dsChiralIcon from "./assets/death-stranding/ds-chiral-icon.webp";
 import {
   fetchAllPosts,
   fetchArtworks,
@@ -129,8 +130,8 @@ let liveProfile = cachedProfile ?? {
   socialLinks: fallbackSocialLinks,
 };
 
-// 可露希尔风互动粒子书桌背景
-mountDeskCanvas($("#desk-canvas"), $("#desk-surface"));
+// 互动粒子/开罗尔网络书桌背景
+const deskCanvas = mountDeskCanvas($("#desk-canvas"), $("#desk-surface"));
 
 let closureGuide;
 let sanctuaryIntro = null;
@@ -142,8 +143,10 @@ let latestPosts = [];
 let totalPostCount = 0;
 const closureGuideEl = $("#closure-guide");
 
-// 双版主题切换：「众生行记 · 圣堂观测桌」(masses-travels) ⇄ 「原版 · 可露希尔书桌」(closure)
-let siteTheme = readSetting("site-theme", "masses-travels") === "closure" ? "closure" : "masses-travels";
+// 三版主题切换：「死亡搁浅 · Bridges 终端」(death-stranding) → 「众生行记 · 圣堂观测桌」(masses-travels) → 「原版 · 可露希尔书桌」(closure)
+const THEME_ORDER = ["death-stranding", "masses-travels", "closure"];
+const rawSavedTheme = readSetting("site-theme", "death-stranding");
+let siteTheme = THEME_ORDER.includes(rawSavedTheme) ? rawSavedTheme : "death-stranding";
 root.dataset.theme = siteTheme;
 
 // 可露希尔 / 众生行记小跑拉幕三空间切换器（拉幕期间右下角小人隐身，避免同屏双人）
@@ -165,6 +168,8 @@ function syncThemeColorMeta() {
   if (!meta) return;
   if (siteTheme === "closure") {
     meta.setAttribute("content", colorMode === "dark" ? "#121526" : "#f5f7ff");
+  } else if (siteTheme === "death-stranding") {
+    meta.setAttribute("content", colorMode === "dark" ? "#060b12" : "#dfe6ec");
   } else {
     meta.setAttribute("content", colorMode === "dark" ? "#08090c" : "#eef1f5");
   }
@@ -177,7 +182,9 @@ function applyColorMode(next) {
   modeBtn.querySelector("use")?.setAttribute("href", colorMode === "dark" ? "#i-sun" : "#i-moon");
   modeBtn.title = siteTheme === "closure"
     ? (colorMode === "dark" ? "切换为浅雾白书桌" : "切换为夜墨书桌")
-    : (colorMode === "dark" ? "切换为圣堂浅色构成" : "切换为 EX 暗色解剖");
+    : siteTheme === "death-stranding"
+      ? (colorMode === "dark" ? "切换为 CHIRAL MIST 冰岛晨雾浅色" : "切换为 CUFF LINKS 暗色终端")
+      : (colorMode === "dark" ? "切换为圣堂浅色构成" : "切换为 EX 暗色解剖");
   modeBtn.setAttribute("aria-label", modeBtn.title);
   return colorMode;
 }
@@ -241,20 +248,26 @@ if (cachedArtworks) {
   photoStack.setPhotos(cachedArtworks, "暂无展示作品");
 }
 
-/** 渲染首页最新文章手账档案叠（众生行记版自动切换为无框 1/4–4/4 分数账单，原版保持 01–04 卡片）。 */
+/** 渲染首页最新文章手账档案叠（随当前主题切换为 Bridges 派单终端 / 众生行记无框分数账单 / 原版 01–04 卡片）。 */
 function renderNotesCard(items, total, { emptyText = "暂无已发布文章" } = {}) {
   const latest = (items ?? []).slice(0, 4);
   const count = Number.isFinite(total) ? total : latest.length;
   const lastDate = latest[0]?.date ?? "";
-  const isMT = siteTheme !== "closure";
+  const isDS = siteTheme === "death-stranding";
+  const isMT = siteTheme === "masses-travels";
   const denom = Math.max(1, latest.length);
+  const promoTag = isDS ? "ORDERS" : isMT ? "OPERATION" : "HOT";
+  const badgePrefix = isDS ? "UCA" : isMT ? "MT" : "NEW";
+  const footLeft = isDS
+    ? `BRIDGES DISPATCH${lastDate ? ` · LAST SYNC ${escapeHtml(lastDate)}` : ""}`
+    : `DESK ARCHIVE${lastDate ? ` · UPDATED ${escapeHtml(lastDate)}` : ""}`;
   $("#desk-notes-slot").innerHTML = `<div class="notes-clip" aria-hidden="true"></div>
     <div class="notes-top-rail" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="notes-head">
       <div class="notes-head-title">
-        <span class="notes-promo-tag">${isMT ? "OPERATION" : "HOT"}</span>
+        <span class="notes-promo-tag">${promoTag}</span>
         <h2 class="notes-promo-heading">最新文章</h2>
-        <span class="notes-badge">${isMT ? "MT" : "NEW"} // ${String(count).padStart(2, "0")}</span>
+        <span class="notes-badge">${badgePrefix} // ${String(count).padStart(2, "0")}</span>
       </div>
       <a class="notes-all" data-blog-link href="${escapeHtml(hrefFor("articles/"))}">全部 ${count} 篇 →</a>
     </div>
@@ -269,14 +282,14 @@ function renderNotesCard(items, total, { emptyText = "暂无已发布文章" } =
           </span>
           ${post.description ? `<span class="notes-desc">${escapeHtml(post.description)}</span>` : ""}
         </span>
-        <span class="notes-side" data-mt-code="MT-0${idx + 1}">
+        <span class="notes-side" data-mt-code="${isDS ? `ORD-0${idx + 1}` : `MT-0${idx + 1}`}">
           <time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>
           <span class="notes-arrow" aria-hidden="true">↗</span>
         </span>
       </a>
     </li>`).join("")}</ul>` : `<div class="desk-empty-card">${escapeHtml(emptyText)}</div>`}
     <div class="notes-foot">
-      <span>DESK ARCHIVE${lastDate ? ` · UPDATED ${escapeHtml(lastDate)}` : ""}</span>
+      <span>${footLeft}</span>
       <span>${String(count).padStart(2, "0")} ENTRIES</span>
     </div>`;
 }
@@ -684,7 +697,8 @@ function goSpace(spaceId) {
 
 let themeFlashTimer = 0;
 function syncThemeChrome() {
-  const isMT = siteTheme !== "closure";
+  const isDS = siteTheme === "death-stranding";
+  const isMT = siteTheme === "masses-travels";
   const deskBrand = $("#desk-terminal .closure-win-brand");
   const modalBrand = $("#term-modal-shell .closure-win-brand");
   const deskFreq = $("#desk-terminal .closure-freq");
@@ -697,31 +711,45 @@ function syncThemeChrome() {
   const bcFm = $(".cw-deco-broadcast-tr .cw-bc-fm");
   const cautionMark = $(".cw-deco-caution-l .cw-caution-mark");
   const cautionTxt = $(".cw-deco-caution-l .cw-caution-txt");
-  if (deskBrand) deskBrand.textContent = isMT ? "CODEX" : "CLOSURE";
-  if (modalBrand) modalBrand.textContent = isMT ? "CODEX" : "CLOSURE";
-  if (deskFreq) deskFreq.textContent = isMT ? "SANCTUARY // ⌘K" : "PRTS // ⌘K";
-  if (tagTl) tagTl.textContent = isMT ? "OPERATION · MT-S-1" : "PRTS // TERMINAL";
-  if (stampBr) stampBr.textContent = isMT ? "MT // CODEX" : "CLOSURE";
-  if (sleepTitle) sleepTitle.textContent = isMT ? "SANCTUARY TERMINAL" : "CLOSURE TERMINAL";
-  if (matTl) matTl.textContent = isMT ? "THE MASSES' TRAVELS // GEOMETRY & THEOLOGY" : "CLOSURE DESK // WORKSPACE";
-  if (matBl) matBl.textContent = isMT ? "OPERATION · PERSONAL BLOG · N.1" : "RHODES ISLAND · PERSONAL DESK";
-  if (bcAir) bcAir.innerHTML = isMT ? "<i></i>N.1" : "<i></i>ON AIR";
-  if (bcFm) bcFm.textContent = isMT ? "A1 · -333 ↵" : "FM 104.2";
-  if (cautionMark) cautionMark.textContent = isMT ? "†" : "!";
-  if (cautionTxt) cautionTxt.textContent = isMT ? "SANCTUARY" : "PRTS";
-  const activeWinIcon = isMT ? exusiaiIcon : closureIcon;
+  const introBtn = $("#intro-replay-btn");
+  const shopBadge = $("#space-projects .shop-promo-badge");
+  const shopHeading = $("#space-projects .shop-heading");
+  const shopCount = $("#space-projects #shop-count-pill");
+  if (deskBrand) deskBrand.textContent = isDS ? "BRIDGES // Q-PID" : isMT ? "CODEX" : "CLOSURE";
+  if (modalBrand) modalBrand.textContent = isDS ? "BRIDGES // Q-PID" : isMT ? "CODEX" : "CLOSURE";
+  if (deskFreq) deskFreq.textContent = isDS ? "CHIRAL LINK // ⌘K" : isMT ? "SANCTUARY // ⌘K" : "PRTS // ⌘K";
+  if (tagTl) tagTl.textContent = isDS ? "UCA // TERMINAL-01" : isMT ? "OPERATION · MT-S-1" : "PRTS // TERMINAL";
+  if (stampBr) stampBr.textContent = isDS ? "BRIDGES // UCA" : isMT ? "MT // CODEX" : "CLOSURE";
+  if (sleepTitle) sleepTitle.textContent = isDS ? "Q-PID TERMINAL STANDBY" : isMT ? "SANCTUARY TERMINAL" : "CLOSURE TERMINAL";
+  if (matTl) matTl.textContent = isDS ? "BRIDGES // CHIRAL NETWORK DELIVERY TERMINAL" : isMT ? "THE MASSES' TRAVELS // GEOMETRY & THEOLOGY" : "CLOSURE DESK // WORKSPACE";
+  if (matBl) matBl.textContent = isDS ? "UNITED CITIES OF AMERICA · STRAND SYNC" : isMT ? "OPERATION · PERSONAL BLOG · N.1" : "RHODES ISLAND · PERSONAL DESK";
+  if (bcAir) bcAir.innerHTML = isDS ? "<i></i>ONLINE" : isMT ? "<i></i>N.1" : "<i></i>ON AIR";
+  if (bcFm) bcFm.textContent = isDS ? "CHIRAL // 01" : isMT ? "A1 · -333 ↵" : "FM 104.2";
+  if (cautionMark) cautionMark.textContent = isDS ? "◈" : isMT ? "†" : "!";
+  if (cautionTxt) cautionTxt.textContent = isDS ? "BRIDGES" : isMT ? "SANCTUARY" : "PRTS";
+  if (introBtn) introBtn.title = isDS ? "重播 Bridges 开罗尔入场序幕" : "重播圣堂入场序幕";
+  if (shopBadge) shopBadge.textContent = isDS ? "FABRICATE" : "★ SHOP";
+  if (shopHeading) shopHeading.textContent = isDS ? "装备制造与项目" : "可露希尔采购部";
+  if (shopCount) {
+    const countMatch = shopCount.textContent?.match(/(\d+)\s*$/);
+    const num = countMatch ? countMatch[1] : "00";
+    shopCount.textContent = `${isDS ? "BRIDGES" : "ZOOT"} // ${num}`;
+  }
+  const activeWinIcon = isDS ? dsChiralIcon : isMT ? exusiaiIcon : closureIcon;
   for (const img of document.querySelectorAll(".closure-win-icon")) {
     if (img.getAttribute("src") !== activeWinIcon) img.src = activeWinIcon;
   }
   syncThemeColorMeta();
-  modeBtn.title = isMT
-    ? (colorMode === "dark" ? "切换为圣堂浅色构成" : "切换为 EX 暗色解剖")
-    : (colorMode === "dark" ? "切换为浅雾白书桌" : "切换为夜墨书桌");
+  modeBtn.title = isDS
+    ? (colorMode === "dark" ? "切换为 CHIRAL MIST 冰岛晨雾浅色" : "切换为 CUFF LINKS 暗色终端")
+    : isMT
+      ? (colorMode === "dark" ? "切换为圣堂浅色构成" : "切换为 EX 暗色解剖")
+      : (colorMode === "dark" ? "切换为浅雾白书桌" : "切换为夜墨书桌");
   modeBtn.setAttribute("aria-label", modeBtn.title);
 }
 
 function applySiteTheme(next, { animate = false } = {}) {
-  siteTheme = next === "closure" ? "closure" : "masses-travels";
+  siteTheme = THEME_ORDER.includes(next) ? next : "death-stranding";
   root.dataset.theme = siteTheme;
   writeSetting("site-theme", siteTheme);
   syncThemeChrome();
@@ -745,13 +773,15 @@ function applySiteTheme(next, { animate = false } = {}) {
 }
 
 function toggleSiteTheme() {
-  return applySiteTheme(siteTheme === "closure" ? "masses-travels" : "closure", { animate: true });
+  const nextIdx = (THEME_ORDER.indexOf(siteTheme) + 1) % THEME_ORDER.length;
+  return applySiteTheme(THEME_ORDER[nextIdx], { animate: true });
 }
 
-// 右下角向导与四空间 + 双版主题互切菜单
+// 右下角向导（BB-28 Odradek / 新约能天使 / 可露希尔）与四空间 + 三版主题循环切换
 closureGuide = mountClosureGuide(closureGuideEl, {
   onNavigateSpace: goSpace,
   onToggleTheme: toggleSiteTheme,
+  onOdradekScan: (cx, cy) => deskCanvas?.triggerScan(cx, cy, { wide: true }),
   initialTheme: siteTheme,
 });
 syncThemeChrome();

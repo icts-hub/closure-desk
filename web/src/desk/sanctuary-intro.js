@@ -18,6 +18,14 @@ import hgExMosaic from "../assets/masses-travels/hg-ex-mosaic.webp";
 import hgLogoLaterano from "../assets/masses-travels/hg-logo-laterano.webp";
 import hgTag333 from "../assets/masses-travels/hg-tag-333.webp";
 import hgTagHash from "../assets/masses-travels/hg-tag-hash.webp";
+import dsBridgesEmblem from "../assets/death-stranding/ds-bridges-emblem.webp";
+import dsBridgesWordmarkDark from "../assets/death-stranding/ds-bridges-wordmark-dark.webp";
+import dsBridgesWordmarkWhite from "../assets/death-stranding/ds-bridges-wordmark-white.webp";
+import dsValleyMist from "../assets/death-stranding/ds-valley-mist.webp";
+import dsValleyVista from "../assets/death-stranding/ds-valley-vista.webp";
+import dsKjpBlack from "../assets/death-stranding/ds-kjp-black.webp";
+import dsKjpWhite from "../assets/death-stranding/ds-kjp-white.webp";
+import dsUcaSeal from "../assets/death-stranding/ds-uca-seal.webp";
 
 const SESSION_KEY = "mt-sanctuary:entered";
 const IGNORED_KEYS = new Set([
@@ -200,12 +208,84 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
     return raw || "冻鱼的小站";
   }
 
+  function isDeathStranding() {
+    return document.documentElement.dataset.theme === "death-stranding";
+  }
+
   function themeLabel() {
-    return document.documentElement.dataset.mode === "dark" ? "EX 黑曜解剖 · 切圣白几何" : "圣白几何构成 · 切 EX 解剖";
+    const dark = document.documentElement.dataset.mode === "dark";
+    if (isDeathStranding()) {
+      return dark ? "CUFF LINKS 暗色终端 · 切冰岛晨雾" : "CHIRAL MIST 冰岛晨雾 · 切暗色终端";
+    }
+    return dark ? "EX 黑曜解剖 · 切圣白几何" : "圣白几何构成 · 切 EX 解剖";
   }
 
   function renderMarkup() {
     const isDark = document.documentElement.dataset.mode === "dark";
+    if (isDeathStranding()) {
+      el.innerHTML = `
+        <div class="si-door is-left" aria-hidden="true"></div>
+        <div class="si-door is-right" aria-hidden="true"></div>
+        <div class="ds-intro-stage" aria-hidden="true">
+          <img class="ds-intro-bg is-light-only" src="${dsValleyMist}" alt="" decoding="async" draggable="false">
+          <img class="ds-intro-bg is-dark-only" src="${dsValleyVista}" alt="" decoding="async" draggable="false">
+          <div class="ds-intro-vignette"></div>
+          <div class="ds-intro-scanlines"></div>
+          <span class="ds-intro-dash is-tl"></span>
+          <span class="ds-intro-dash is-tr"></span>
+          <span class="ds-intro-dash is-bl"></span>
+          <span class="ds-intro-dash is-br"></span>
+        </div>
+        <canvas class="si-canvas" id="si-canvas" aria-hidden="true"></canvas>
+
+        <div class="si-hud ds-intro-hud">
+          <div class="si-hud-row">
+            <span class="si-hud-tag"><i class="si-hud-dot"></i>B-Handcuffs Auto Calibration Check OK. READY.</span>
+            <div class="si-hud-right-group">
+              ${onToggleTheme ? `<button class="si-theme-switch" type="button" id="si-theme-switch" data-si-ignore>${escapeHtml(themeLabel())}</button>` : ""}
+              <span class="ds-intro-online"><i></i>ONLINE</span>
+              <span id="si-clock">${escapeHtml(formatClockText())}</span>
+            </div>
+          </div>
+          <div class="si-hud-row ds-intro-foot">
+            <span class="ds-intro-studio">
+              <img class="is-light-only" src="${dsKjpBlack}" alt="" decoding="async" draggable="false">
+              <img class="is-dark-only" src="${dsKjpWhite}" alt="" decoding="async" draggable="false">
+              <span>UNITED CITIES OF AMERICA · CHIRAL NETWORK TERMINAL</span>
+            </span>
+            <span class="ds-intro-telemetry">Q-PID AUTH // UCA-01 · 120.0 kg · STRAND READY</span>
+          </div>
+        </div>
+
+        <div class="si-center ds-intro-center">
+          <img class="ds-intro-emblem" src="${dsUcaSeal}" alt="" decoding="async" draggable="false" aria-hidden="true">
+          <div class="ds-intro-wordmark-wrap" aria-hidden="true">
+            <img class="ds-intro-wordmark is-light-only" src="${dsBridgesWordmarkDark}" alt="" decoding="async" draggable="false">
+            <img class="ds-intro-wordmark is-dark-only" src="${dsBridgesWordmarkWhite}" alt="" decoding="async" draggable="false">
+          </div>
+          <h1 class="ds-intro-title" id="si-site-title">${escapeHtml(currentSiteName())}</h1>
+          <p class="ds-intro-sub">DELIVERY TERMINAL // PERSONAL CHIRAL ARCHIVE</p>
+          <div class="ds-intro-pillars" aria-label="博客终端节点">
+            <span>书桌终端</span><i></i><span>档案阅览</span><i></i><span>装备制造</span><i></i><span>契约友链</span>
+          </div>
+          <button class="ds-intro-cta" type="button" id="si-enter-btn">
+            <span class="ds-cta-flare" aria-hidden="true"></span>
+            <span class="ds-cta-text">ESTABLISH CHIRAL LINK</span>
+          </button>
+          <p class="ds-intro-hint">按任意键或点击屏幕接入开罗尔网络</p>
+        </div>
+      `;
+      const switchBtn = el.querySelector("#si-theme-switch");
+      if (switchBtn && onToggleTheme) {
+        switchBtn.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+        switchBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          onToggleTheme();
+          syncThemeText();
+        });
+      }
+      return;
+    }
     el.innerHTML = `
       <div class="si-door is-left" aria-hidden="true"></div>
       <div class="si-door is-right" aria-hidden="true"></div>
@@ -286,6 +366,7 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
     const isDark = document.documentElement.dataset.mode === "dark";
     const sw = el.querySelector("#si-theme-switch");
     if (sw) sw.textContent = themeLabel();
+    if (isDeathStranding()) return;
     const eyebrow = el.querySelector(".si-eyebrow");
     if (eyebrow) eyebrow.textContent = isDark ? "EX CODEX // Z-AXIS" : "SANCTUARY & GEOMETRY // N.1";
     const hudTag = el.querySelector(".si-hud-tag");
@@ -353,6 +434,73 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
       }
       ctx.clearRect(0, 0, width, height);
       const dark = document.documentElement.dataset.mode === "dark";
+      if (isDeathStranding()) {
+        // 死亡搁浅序幕画布：主标题区垂直垂落黑/青开罗尔丝线 + 斜向微细时间雨 + 点击 Odradek 雷达脉冲
+        const cyan = dark ? "24, 181, 240" : "0, 134, 196";
+        const amber = dark ? "240, 116, 40" : "217, 95, 24";
+        const strandCol = dark ? "152, 224, 255" : "14, 22, 32";
+        const pxOff = (pointer.x - 0.5) * 14;
+
+        // 12 根从标题区向下垂落至地平线的死亡搁浅标志性垂丝（致敬官方主菜单界面）
+        const strandAnchors = [0.24, 0.29, 0.35, 0.40, 0.45, 0.49, 0.54, 0.59, 0.65, 0.71, 0.76];
+        const topY = height * 0.43;
+        for (let i = 0; i < strandAnchors.length; i++) {
+          const sx = width * strandAnchors[i] + pxOff * (0.4 + (i % 3) * 0.25);
+          const sway = Math.sin(t * 0.00075 + i * 1.4) * (4 + (i % 3) * 2);
+          const endY = height * (0.76 + ((i * 19) % 22) / 100);
+          const g = ctx.createLinearGradient(sx, topY, sx, endY);
+          g.addColorStop(0, `rgba(${strandCol}, ${dark ? 0.38 : 0.48})`);
+          g.addColorStop(0.55, `rgba(${strandCol}, ${dark ? 0.16 : 0.22})`);
+          g.addColorStop(1, `rgba(${strandCol}, 0)`);
+          ctx.strokeStyle = g;
+          ctx.lineWidth = i % 2 === 0 ? 1.35 : 0.85;
+          ctx.beginPath();
+          ctx.moveTo(sx, topY);
+          ctx.bezierCurveTo(sx + sway, topY + (endY - topY) * 0.35, sx - sway * 0.6, topY + (endY - topY) * 0.7, sx + sway * 0.4, endY);
+          ctx.stroke();
+        }
+
+        // 斜向细微时间雨丝
+        for (const p of particles) {
+          p.x -= 0.00038;
+          p.y += 0.0022 + (p.size * 0.00015);
+          if (p.x < -0.05) p.x = 1.05;
+          if (p.y > 1.06) { p.y = -0.06; p.x = Math.random(); }
+          const rx = p.x * width;
+          const ry = p.y * height;
+          const len = 14 + p.size * 2.2;
+          const alpha = 0.16 + 0.18 * Math.sin(t * 0.0018 + p.phase);
+          ctx.strokeStyle = `rgba(${cyan}, ${dark ? alpha * 1.25 : alpha * 0.85})`;
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - len * 0.2, ry + len);
+          ctx.stroke();
+        }
+
+        // 点击/按键进入时触发 Odradek 全屏青色扫描扩散波
+        for (let i = burstRings.length - 1; i >= 0; i--) {
+          const b = burstRings[i];
+          const age = (t - b.born) / 760;
+          if (age >= 1) { burstRings.splice(i, 1); continue; }
+          const ease = 1 - Math.pow(1 - age, 3);
+          const r = 20 + ease * Math.hypot(width, height) * 0.65;
+          const fade = 1 - age;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${cyan}, ${fade * 0.9})`;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, r * 0.76, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${amber}, ${fade * 0.65})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        rafId = requestAnimationFrame(frame);
+        return;
+      }
       const primary = dark ? "27, 92, 255" : "0, 56, 255";
       const second = dark ? "240, 20, 90" : "14, 17, 22";
 

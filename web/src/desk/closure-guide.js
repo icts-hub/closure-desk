@@ -6,15 +6,29 @@ import exusiaiIdle from "../assets/exusiai/exusiai-idle.webp";
 import exusiaiHover from "../assets/exusiai/exusiai-hover.webp";
 import exusiaiWave from "../assets/exusiai/exusiai-wave.webp";
 import exusiaiRunPose from "../assets/exusiai/exusiai-run-pose.webp";
+import dsPatchBb from "../assets/death-stranding/ds-patch-bb.webp";
 
-// 双主题动态向导精灵槽位：平时常驻舒缓待机，每次点击从「招手 / 跳跃 / 奔跑」三动作中随机展示一项
+// 三主题动态向导精灵槽位：死亡搁浅（BB Pod + Odradek 扫描环）、众生行记（新约能天使）、原版（可露希尔）
 const THEME_SPRITES = {
+  "death-stranding": {
+    idle: dsPatchBb,
+    hover: dsPatchBb,
+    wave: dsPatchBb,
+    run: dsPatchBb,
+    alt: "BB-28 · Odradek 扫描仪",
+    nextZh: "众生行记",
+    nextEn: "ACT.42",
+    nextTitle: "切换为众生行记圣堂观测主题",
+  },
   "masses-travels": {
     idle: exusiaiIdle,
     hover: exusiaiHover,
     wave: exusiaiWave,
     run: exusiaiRunPose,
     alt: "新约能天使",
+    nextZh: "原版书桌",
+    nextEn: "CLOSURE",
+    nextTitle: "切换为原版可露希尔书桌主题",
   },
   closure: {
     idle: closureIdle,
@@ -22,6 +36,9 @@ const THEME_SPRITES = {
     wave: closureWave,
     run: closureRun,
     alt: "可露希尔",
+    nextZh: "死亡搁浅",
+    nextEn: "BRIDGES",
+    nextTitle: "切换为死亡搁浅 Bridges 终端主题",
   },
 };
 
@@ -37,7 +54,7 @@ const CLICK_ACTIONS = [
  * - 保持 .closure-pill 精确 4 枚（兼容 E2E 契约），主题按钮独立采用 .closure-theme-btn；
  * - 点击小人触发欢快跳跃并固定/切换菜单。
  */
-export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initialTheme = "masses-travels" }) {
+export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, onOdradekScan, initialTheme = "death-stranding" }) {
   root.innerHTML = `<nav class="closure-menu" aria-label="页面切换与主题控制">
       <button class="closure-pill" type="button" data-cg="friends" style="--i:0">
         <span class="cg-dot"></span>
@@ -65,7 +82,8 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
         <span class="cg-en" data-theme-en>CLOSURE</span>
       </button>
     </nav>
-    <button class="closure-avatar-btn" type="button" data-pose="idle" aria-label="可露希尔页面导航" aria-expanded="false">
+    <button class="closure-avatar-btn" type="button" data-pose="idle" aria-label="页面导航与扫描仪" aria-expanded="false">
+      <span class="ds-odradek-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <img class="closure-sprite is-idle" id="closure-sprite" src="${closureIdle}" alt="可露希尔" draggable="false" decoding="async">
       <img class="closure-sprite is-hover" src="${closureHover}" alt="" aria-hidden="true" draggable="false" decoding="async">
       <img class="closure-sprite is-wave" src="${closureWave}" alt="" aria-hidden="true" draggable="false" decoding="async">
@@ -89,18 +107,18 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
   let lastClickIdx = -1;
 
   function applyThemeVisual(theme) {
-    const isMT = theme !== "closure";
-    const pack = THEME_SPRITES[isMT ? "masses-travels" : "closure"];
+    const key = theme in THEME_SPRITES ? theme : "death-stranding";
+    const pack = THEME_SPRITES[key];
     if (idleImg && idleImg.getAttribute("src") !== pack.idle) idleImg.src = pack.idle;
     if (idleImg) idleImg.alt = pack.alt;
     if (hoverImg && hoverImg.getAttribute("src") !== pack.hover) hoverImg.src = pack.hover;
     if (waveImg && waveImg.getAttribute("src") !== pack.wave) waveImg.src = pack.wave;
     if (runImg && runImg.getAttribute("src") !== pack.run) runImg.src = pack.run;
-    if (themeZh) themeZh.textContent = isMT ? "原版书桌" : "众生行记";
-    if (themeEn) themeEn.textContent = isMT ? "CLOSURE" : "ACT.42";
+    if (themeZh) themeZh.textContent = pack.nextZh;
+    if (themeEn) themeEn.textContent = pack.nextEn;
     if (themeBtn) {
-      themeBtn.title = isMT ? "切换为原版可露希尔书桌主题" : "切换为众生行记圣堂观测主题";
-      themeBtn.setAttribute("aria-label", themeBtn.title);
+      themeBtn.title = pack.nextTitle;
+      themeBtn.setAttribute("aria-label", pack.nextTitle);
     }
   }
   applyThemeVisual(initialTheme);
@@ -172,6 +190,13 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, initia
     pinned = !pinned;
     setMenuOpen(pinned || hovered);
     triggerRandomAction();
+    if (document.documentElement.dataset.theme === "death-stranding") {
+      const rect = avatarBtn.getBoundingClientRect();
+      avatarBtn.classList.remove("is-scanning");
+      void avatarBtn.offsetWidth;
+      avatarBtn.classList.add("is-scanning");
+      onOdradekScan?.(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+    }
   });
 
   document.addEventListener("pointerdown", (event) => {

@@ -2,8 +2,26 @@ import closureRunLeft from "../assets/closure/closure-run-left.webp";
 import closureRunRight from "../assets/closure/closure-run-right.webp";
 import exusiaiRunLeft from "../assets/exusiai/exusiai-run-left.webp";
 import exusiaiRunRight from "../assets/exusiai/exusiai-run-right.webp";
+import dsBridgesEmblem from "../assets/death-stranding/ds-bridges-emblem.webp";
 
 const THEME_CONFIG = {
+  "death-stranding": {
+    runLeft: dsBridgesEmblem,
+    runRight: dsBridgesEmblem,
+    marquee: "BRIDGES // UNITED CITIES OF AMERICA · CHIRAL NETWORK LINK // Q-PID AUTHENTICATED · NEW STRAND ESTABLISHED",
+    stickers: [
+      { text: "Q-PID // SYNC", kind: "air" },
+      { text: "CHIRAL LINK", kind: "fm" },
+      { text: "UCA // NODE", kind: "caution" },
+      { text: "BB-28 // OK", kind: "sdpl" },
+    ],
+    titles: {
+      friends: "UCA // STRAND CONTRACTS",
+      desk: "BRIDGES // DELIVERY TERMINAL",
+      articles: "DATA ARCHIVE // INTERVIEWS",
+      projects: "FABRICATE // EQUIPMENT",
+    },
+  },
   "masses-travels": {
     runLeft: exusiaiRunLeft,
     runRight: exusiaiRunRight,
@@ -43,11 +61,11 @@ const THEME_CONFIG = {
 const SPARK_SVG = `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 L15.4 12.6 L26 14 L15.4 15.4 L14 26 L12.6 15.4 L2 14 L12.6 12.6 Z"/></svg>`;
 
 /** 双版主题拉幕转场：众生行记圣堂切幕与原版可露希尔拉幕随 data-theme 自动同步。 */
-export function createSpaceTransition(overlay, { onStart, onEnd, initialTheme = "masses-travels" } = {}) {
+export function createSpaceTransition(overlay, { onStart, onEnd, initialTheme = "death-stranding" } = {}) {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let busy = false;
   let queued = null;
-  let activeTheme = initialTheme === "closure" ? "closure" : "masses-travels";
+  let activeTheme = initialTheme in THEME_CONFIG ? initialTheme : "death-stranding";
 
   overlay.innerHTML = `<div class="run-curtain" id="run-curtain" aria-hidden="true">
       <div class="run-curtain-fill">
@@ -82,7 +100,7 @@ export function createSpaceTransition(overlay, { onStart, onEnd, initialTheme = 
   const runRightImg = overlay.querySelector(".run-sprite.is-right");
 
   function setTheme(theme) {
-    activeTheme = theme === "closure" ? "closure" : "masses-travels";
+    activeTheme = theme in THEME_CONFIG ? theme : "death-stranding";
     const cfg = THEME_CONFIG[activeTheme];
     if (marqueeEl) marqueeEl.textContent = cfg.marquee;
     if (runLeftImg && runLeftImg.getAttribute("src") !== cfg.runLeft) runLeftImg.src = cfg.runLeft;

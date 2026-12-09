@@ -1,18 +1,19 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="light" data-theme="masses-travels" data-accent="amiya">
+<html lang="zh-CN" data-mode="light" data-theme="death-stranding" data-accent="amiya">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eef1f5">
+  <meta name="theme-color" content="#dfe6ec">
   <meta name="description" content="冻鱼的小站 · 个人书桌与技术博客">
   <meta name="site-root" content="%BASE_URL%">
   <title>冻鱼的小站 · 书桌</title>
   <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg">
   <script>
-    (function(){var r=document.documentElement;r.dataset.js="1";var th="masses-travels";try{var savedTh=JSON.parse(localStorage.getItem("niri-desktop:site-theme")||"null");if(savedTh==="closure"||savedTh==="masses-travels")th=savedTh}catch(e){}r.dataset.theme=th;try{var m=JSON.parse(localStorage.getItem("niri-desktop:color-mode")||"null");if(m==="dark"||m==="light"){r.dataset.mode=m;var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",m==="dark"?(th==="closure"?"#121526":"#08090c"):(th==="closure"?"#f5f7ff":"#eef1f5"))}}catch(e){}try{var b=new URL((document.querySelector('meta[name="site-root"]')||{}).content||"./",location.href).pathname;var p=location.pathname.startsWith(b)?location.pathname.slice(b.length).replace(/(^|\/)index\.html$/,"").replace(/\/$/,""):"";var s=p==="friends"?"friends":p==="projects"?"projects":p==="articles"||p.startsWith("articles/")?"articles":"desk";if(s!=="desk")r.dataset.bootSpace=s}catch(e){}})();
+    (function(){var r=document.documentElement;r.dataset.js="1";var th="death-stranding";try{var savedTh=JSON.parse(localStorage.getItem("niri-desktop:site-theme")||"null");if(savedTh==="closure"||savedTh==="masses-travels"||savedTh==="death-stranding")th=savedTh}catch(e){}r.dataset.theme=th;try{var m=JSON.parse(localStorage.getItem("niri-desktop:color-mode")||"null");if(m==="dark"||m==="light"){r.dataset.mode=m;var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",m==="dark"?(th==="closure"?"#121526":th==="death-stranding"?"#060b12":"#08090c"):(th==="closure"?"#f5f7ff":th==="death-stranding"?"#dfe6ec":"#eef1f5"))}}catch(e){}try{var b=new URL((document.querySelector('meta[name="site-root"]')||{}).content||"./",location.href).pathname;var p=location.pathname.startsWith(b)?location.pathname.slice(b.length).replace(/(^|\/)index\.html$/,"").replace(/\/$/,""):"";var s=p==="friends"?"friends":p==="projects"?"projects":p==="articles"||p.startsWith("articles/")?"articles":"desk";if(s!=="desk")r.dataset.bootSpace=s}catch(e){}})();
   </script>
   <link rel="stylesheet" href="./src/style.css">
   <link rel="stylesheet" href="./src/masses-travels.css">
+  <link rel="stylesheet" href="./src/death-stranding.css">
   <script type="module" src="./src/main.js"></script>
 </head>
 <body>
@@ -179,6 +180,26 @@
           <span class="sanctuary-hg is-pocket-halos"></span>
           <span class="sanctuary-hg is-pocket-main"></span>
           <span class="sanctuary-hg is-pocket-ascii"></span>
+        </div>
+        <div class="ds-ambient-stage" aria-hidden="true">
+          <div class="ds-backdrop-photo"></div>
+          <div class="ds-topo-grid"></div>
+          <div class="ds-horizon-bar">
+            <span class="ds-calib-check">B-Handcuffs Auto Calibration Check OK. READY.</span>
+            <span class="ds-horizon-rule"></span>
+            <span class="ds-link-state"><i></i>CHIRAL NETWORK // ONLINE</span>
+          </div>
+          <span class="ds-corner-dash is-tl"></span>
+          <span class="ds-corner-dash is-tr"></span>
+          <span class="ds-corner-dash is-bl"></span>
+          <span class="ds-corner-dash is-br"></span>
+          <div class="ds-cuff-hud">
+            <span class="ds-cuff-meter is-blood" title="Vitality"><i></i></span>
+            <span class="ds-cuff-meter is-stamina" title="Chiral Link"><i></i><i></i><i></i><i></i></span>
+            <span class="ds-cuff-meter is-bb" title="BB-28 Sync"><i></i></span>
+            <span class="ds-cuff-meter is-cargo" title="Container Integrity"><i></i></span>
+            <span class="ds-cuff-readout">Q-PID // UCA-01 · 120.0 kg</span>
+          </div>
         </div>
         <canvas class="desk-canvas" id="desk-canvas" aria-hidden="true"></canvas>
         <div class="desk-mat-marks" aria-hidden="true">

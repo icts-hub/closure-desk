@@ -140,7 +140,8 @@ export function mountProjectsSpace(root, { postHref, loadProjects, loadTimeline,
 
   function renderProjects({ animate = false } = {}) {
     expandedId = "";
-    if (countPillEl) countPillEl.textContent = `ZOOT // ${String(currentProjects.length).padStart(2, "0")}`;
+    const isDS = document.documentElement.dataset.theme === "death-stranding";
+    if (countPillEl) countPillEl.textContent = `${isDS ? "BRIDGES" : "ZOOT"} // ${String(currentProjects.length).padStart(2, "0")}`;
     if (allChip && allCount > 0) allChip.textContent = `全部 ${allCount}`;
     const fallbackRepo = getFallbackRepoUrl?.() || "";
     lastFallbackRepo = fallbackRepo;

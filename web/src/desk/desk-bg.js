@@ -51,7 +51,180 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
   function draw(t) {
     ctx.clearRect(0, 0, width, height);
     const dark = document.documentElement.dataset.mode === "dark";
-    const isClosure = document.documentElement.dataset.theme === "closure";
+    const theme = document.documentElement.dataset.theme;
+    const isClosure = theme === "closure";
+    const isDS = theme === "death-stranding";
+
+    if (isDS) {
+      // === 死亡搁浅：开罗尔网络拓扑 × 时间雨丝 × 顶部黑色/青色垂落股线 × Odradek 地形扫描波 ===
+      const primary = dark ? "24, 181, 240" : "0, 134, 196";
+      const amber = dark ? "240, 116, 40" : "217, 95, 24";
+      const strandInk = dark ? "24, 181, 240" : "13, 24, 36";
+
+      // 1. 顶部垂落开罗尔丝线（克制置于留白上沿，致敬主菜单垂丝视觉语法）
+      const strandCount = 11;
+      for (let i = 0; i < strandCount; i++) {
+        const sx = width * (0.06 + (i / (strandCount - 1)) * 0.88) + Math.sin(t * 0.00045 + i * 1.7) * 5;
+        const len = (54 + ((i * 37) % 92)) * (0.85 + 0.15 * Math.sin(t * 0.0007 + i));
+        const g = ctx.createLinearGradient(sx, 0, sx, len);
+        g.addColorStop(0, `rgba(${strandInk}, ${dark ? 0.24 : 0.16})`);
+        g.addColorStop(1, `rgba(${strandInk}, 0)`);
+        ctx.strokeStyle = g;
+        ctx.lineWidth = i % 3 === 0 ? 1.15 : 0.7;
+        ctx.beginPath();
+        ctx.moveTo(sx, 0);
+        ctx.quadraticCurveTo(sx + Math.sin(t * 0.0006 + i) * 3, len * 0.5, sx, len);
+        ctx.stroke();
+      }
+
+      // 2. 极轻斜向时间雨丝 + 漂浮开罗尔微粒 + 拓扑十字点
+      ctx.font = '600 8.5px "JetBrains Mono", Consolas, monospace';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (const n of nodes) {
+        n.x += n.vx * 0.45 - (dark ? 0.00018 : 0.00011);
+        n.y += Math.abs(n.vy) * 1.85 + (dark ? 0.00055 : 0.00032);
+        if (n.x < -0.04) n.x = 1.04;
+        if (n.x > 1.04) n.x = -0.04;
+        if (n.y > 1.04) { n.y = -0.04; n.x = Math.random(); }
+
+        const px = n.x * width;
+        const py = n.y * height;
+        const pulse = 0.45 + 0.55 * Math.sin(t * 0.0014 + n.phase);
+
+        if (pointer.active) {
+          const dist = Math.hypot(pointer.x - px, pointer.y - py);
+          if (dist < 175 && dist > 1) {
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = `rgba(${primary}, ${(1 - dist / 175) * (dark ? 0.28 : 0.18)})`;
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+          }
+        }
+
+        if (n.kind === "box") {
+          // 斜向时间雨细丝
+          const dropLen = 10 + n.r * 3.8;
+          ctx.strokeStyle = `rgba(${primary}, ${(dark ? 0.22 : 0.15) * pulse})`;
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px - dropLen * 0.22, py + dropLen);
+          ctx.stroke();
+        } else if (n.kind === "diamond") {
+          // 开罗尔金/青微晶点
+          const s = n.r * 1.5;
+          ctx.fillStyle = `rgba(${n.tone === 0 ? amber : primary}, ${(dark ? 0.44 : 0.34) * pulse})`;
+          ctx.beginPath();
+          ctx.moveTo(px, py - s);
+          ctx.lineTo(px + s * 0.65, py);
+          ctx.lineTo(px, py + s);
+          ctx.lineTo(px - s * 0.65, py);
+          ctx.closePath();
+          ctx.fill();
+        } else if (n.kind === "crosshair") {
+          const s = 3.5;
+          ctx.strokeStyle = `rgba(${primary}, ${(dark ? 0.32 : 0.24) * pulse})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(px - s, py); ctx.lineTo(px + s, py);
+          ctx.moveTo(px, py - s); ctx.lineTo(px, py + s);
+          ctx.stroke();
+        }
+      }
+
+      // 3. Odradek 光标海拔与开罗尔浓度读数（极克制细线）
+      if (pointer.active) {
+        const px = Math.round(pointer.x) + 0.5;
+        const py = Math.round(pointer.y) + 0.5;
+        ctx.save();
+        ctx.strokeStyle = `rgba(${primary}, ${dark ? 0.14 : 0.08})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(px - 36, py); ctx.lineTo(px - 10, py);
+        ctx.moveTo(px + 10, py); ctx.lineTo(px + 36, py);
+        ctx.moveTo(px, py - 24); ctx.lineTo(px, py - 10);
+        ctx.moveTo(px, py + 10); ctx.lineTo(px, py + 24);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(${primary}, ${dark ? 0.65 : 0.48})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 7.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = `rgba(${amber}, 0.9)`;
+        ctx.fillRect(pointer.x - 1.5, pointer.y - 1.5, 3, 3);
+
+        const elev = Math.round(120 + ((height - pointer.y) / Math.max(1, height)) * 260);
+        ctx.font = '600 8.5px "JetBrains Mono", Consolas, monospace';
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = dark ? "rgba(180, 228, 250, 0.55)" : "rgba(15, 35, 56, 0.48)";
+        ctx.fillText(`ELEV +${elev}m // STRAND OK`, pointer.x + 14, pointer.y + 8);
+        ctx.restore();
+      }
+
+      // 4. Odradek 地形扫描扩散波（点击空白或点击右下角 Odradek 触发）
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i];
+        const maxDur = r.wide ? 1280 : 940;
+        const age = (t - r.born) / maxDur;
+        if (age >= 1) { ripples.splice(i, 1); continue; }
+        const ease = 1 - Math.pow(1 - age, 3);
+        const maxRad = r.wide ? Math.hypot(width, height) * 0.72 : 168;
+        const radius = 16 + ease * maxRad;
+        const fade = 1 - age;
+
+        // 主扫描青环
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${primary}, ${fade * (dark ? 0.84 : 0.66)})`;
+        ctx.lineWidth = r.wide ? 2 : 1.5;
+        ctx.stroke();
+
+        // 内层虚线地形等高环
+        ctx.save();
+        ctx.setLineDash([6, 8]);
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, radius * 0.74, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${primary}, ${fade * 0.42})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+
+        // 橙色 BB 辅助定位象限弧
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, radius * 0.88, -0.45 + ease * 1.4, 0.35 + ease * 1.4);
+        ctx.strokeStyle = `rgba(${amber}, ${fade * 0.75})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // 6 顶点六边形地形测绘节点
+        const hexR = radius * 0.52;
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const ang = (k * Math.PI) / 3 + ease * 0.25;
+          const hx = r.x + Math.cos(ang) * hexR;
+          const hy = r.y + Math.sin(ang) * hexR;
+          if (k === 0) ctx.moveTo(hx, hy);
+          else ctx.lineTo(hx, hy);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = `rgba(${primary}, ${fade * 0.28})`;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+      }
+
+      if (!reduceMotion.matches && !document.hidden && isActiveSpace()) {
+        raf = requestAnimationFrame(draw);
+      } else {
+        raf = 0;
+      }
+      return;
+    }
 
     if (isClosure) {
       // === 原版可露希尔主题：柔和蓝紫/青/粉科技微粒与细连线 ===
@@ -434,4 +607,15 @@ export function mountDeskCanvas(canvas, surface, { count = 42, speed = 1 } = {})
   reduceMotion.addEventListener("change", start);
   resize();
   start();
+
+  return {
+    triggerScan(clientX, clientY, { wide = true } = {}) {
+      if (reduceMotion.matches) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = Number.isFinite(clientX) ? clientX - rect.left : width * 0.5;
+      const y = Number.isFinite(clientY) ? clientY - rect.top : height * 0.5;
+      ripples.push({ x, y, born: performance.now(), wide });
+      if (!raf) start();
+    },
+  };
 }

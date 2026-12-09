@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -86,6 +87,14 @@ func loadConfig() (config, error) {
 		if err != nil {
 			return config{}, fmt.Errorf("解析 DESK_SHELL_HTML 失败：%w", err)
 		}
+		assetsDir := os.Getenv("DESK_ASSETS_DIR")
+		if assetsDir == "" {
+			candidate := filepath.Join(filepath.Dir(shellPath), "assets")
+			if info, statErr := os.Stat(candidate); statErr == nil && info.IsDir() {
+				assetsDir = candidate
+			}
+		}
+		shell.AssetsDir = assetsDir
 	}
 	return config{
 		Listen:        setting("LISTEN_ADDR", "127.0.0.1:8081"),

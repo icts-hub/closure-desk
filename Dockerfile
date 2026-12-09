@@ -34,6 +34,7 @@ RUN apk add --no-cache ca-certificates tzdata && \
 WORKDIR /srv/desk
 COPY --from=go-build /out/desk /usr/local/bin/desk
 COPY --from=web-build /src/web/dist/shell.html /srv/desk/shell/shell.html
+COPY --from=web-build /src/web/dist/assets /srv/desk/shell/assets
 
 ENV LISTEN_ADDR=0.0.0.0:8081 \
     DESK_SHELL_HTML=/srv/desk/shell/shell.html \

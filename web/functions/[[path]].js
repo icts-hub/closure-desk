@@ -6,9 +6,13 @@ export async function onRequest(context) {
     return new Response("Missing BACKEND_ORIGIN environment variable", { status: 500 });
   }
 
-  // 1. 静态资源由 Cloudflare Pages 直接提供
+  // 1. 静态资源优先由 Cloudflare Pages 边缘提供；若边缘构建落后或失败导致缺失（404 或回退 text/html），自动回源后端取同次构建资源
   if (url.pathname.startsWith("/assets/")) {
-    return context.next();
+    const assetRes = await context.next();
+    const ct = (assetRes.headers.get("content-type") || "").toLowerCase();
+    if (assetRes.status !== 404 && !ct.includes("text/html")) {
+      return assetRes;
+    }
   }
 
   // 2. /admin 308 规范化跳转到 /admin/

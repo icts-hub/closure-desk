@@ -17,7 +17,8 @@ var (
 
 // Shell 持有经过校验的 Vite 构建页面壳，用于按请求动态注入页面元数据与无脚本首屏内容。
 type Shell struct {
-	raw string
+	raw       string
+	AssetsDir string
 }
 
 // ParseShell 检查 Vite 产出的 index.html 是否包含注入所需的标记。

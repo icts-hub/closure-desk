@@ -14,6 +14,10 @@ import (
 	"log/slog"
 	"net/http"
 	"net/url"
+	"os"
+	"path"
+	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/frozenf1sh/closure-desk/server/internal/friends"
@@ -117,6 +121,25 @@ func Mount(mux *http.ServeMux, deps Dependencies) {
 	mux.HandleFunc("GET /projects/{$}", p.projectsPage)
 	mux.HandleFunc("GET /rss.xml", p.rss)
 	mux.HandleFunc("GET /interests.json", p.interests)
+	if deps.Shell != nil && deps.Shell.AssetsDir != "" {
+		assetsRoot := filepath.Clean(deps.Shell.AssetsDir)
+		fsHandler := http.StripPrefix("/assets/", http.FileServer(http.Dir(assetsRoot)))
+		mux.HandleFunc("GET /assets/{path...}", func(w http.ResponseWriter, r *http.Request) {
+			rel := strings.TrimPrefix(path.Clean("/"+r.PathValue("path")), "/")
+			if rel == "" || strings.Contains(rel, "..") {
+				http.NotFound(w, r)
+				return
+			}
+			full := filepath.Join(assetsRoot, filepath.FromSlash(rel))
+			info, err := os.Stat(full)
+			if err != nil || info.IsDir() {
+				http.NotFound(w, r)
+				return
+			}
+			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+			fsHandler.ServeHTTP(w, r)
+		})
+	}
 }
 
 // home 返回含站名、简介与最新文章列表的书桌直达页。

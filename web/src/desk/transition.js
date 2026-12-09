@@ -2,24 +2,18 @@ import closureRunLeft from "../assets/closure/closure-run-left.webp";
 import closureRunRight from "../assets/closure/closure-run-right.webp";
 import exusiaiRunLeft from "../assets/exusiai/exusiai-run-left.webp";
 import exusiaiRunRight from "../assets/exusiai/exusiai-run-right.webp";
-import dsBridgesEmblem from "../assets/death-stranding/ds-bridges-emblem.webp";
 
 const THEME_CONFIG = {
   "death-stranding": {
-    runLeft: dsBridgesEmblem,
-    runRight: dsBridgesEmblem,
-    marquee: "BRIDGES // UNITED CITIES OF AMERICA · CHIRAL NETWORK LINK // Q-PID AUTHENTICATED · NEW STRAND ESTABLISHED",
-    stickers: [
-      { text: "Q-PID // SYNC", kind: "air" },
-      { text: "CHIRAL LINK", kind: "fm" },
-      { text: "UCA // NODE", kind: "caution" },
-      { text: "BB-28 // OK", kind: "sdpl" },
-    ],
+    runLeft: closureRunLeft,
+    runRight: closureRunRight,
+    marquee: "STRAND ARCHIVE · PERSONAL JOURNAL · MINIMALIST EDITORIAL",
+    stickers: [],
     titles: {
-      friends: "UCA // STRAND CONTRACTS",
-      desk: "BRIDGES // DELIVERY TERMINAL",
-      articles: "DATA ARCHIVE // INTERVIEWS",
-      projects: "FABRICATE // EQUIPMENT",
+      friends: "FRIENDS",
+      desk: "DESK",
+      articles: "ARCHIVE",
+      projects: "WORKS",
     },
   },
   "masses-travels": {

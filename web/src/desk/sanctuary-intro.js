@@ -18,14 +18,6 @@ import hgExMosaic from "../assets/masses-travels/hg-ex-mosaic.webp";
 import hgLogoLaterano from "../assets/masses-travels/hg-logo-laterano.webp";
 import hgTag333 from "../assets/masses-travels/hg-tag-333.webp";
 import hgTagHash from "../assets/masses-travels/hg-tag-hash.webp";
-import dsBridgesEmblem from "../assets/death-stranding/ds-bridges-emblem.webp";
-import dsBridgesWordmarkDark from "../assets/death-stranding/ds-bridges-wordmark-dark.webp";
-import dsBridgesWordmarkWhite from "../assets/death-stranding/ds-bridges-wordmark-white.webp";
-import dsValleyMist from "../assets/death-stranding/ds-valley-mist.webp";
-import dsValleyVista from "../assets/death-stranding/ds-valley-vista.webp";
-import dsKjpBlack from "../assets/death-stranding/ds-kjp-black.webp";
-import dsKjpWhite from "../assets/death-stranding/ds-kjp-white.webp";
-import dsUcaSeal from "../assets/death-stranding/ds-uca-seal.webp";
 
 const SESSION_KEY = "mt-sanctuary:entered";
 const IGNORED_KEYS = new Set([
@@ -215,7 +207,7 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
   function themeLabel() {
     const dark = document.documentElement.dataset.mode === "dark";
     if (isDeathStranding()) {
-      return dark ? "CUFF LINKS 暗色终端 · 切冰岛晨雾" : "CHIRAL MIST 冰岛晨雾 · 切暗色终端";
+      return dark ? "黑曜 · 切雾白" : "雾白 · 切黑曜";
     }
     return dark ? "EX 黑曜解剖 · 切圣白几何" : "圣白几何构成 · 切 EX 解剖";
   }
@@ -227,10 +219,8 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
         <div class="si-door is-left" aria-hidden="true"></div>
         <div class="si-door is-right" aria-hidden="true"></div>
         <div class="ds-intro-stage" aria-hidden="true">
-          <img class="ds-intro-bg is-light-only" src="${dsValleyMist}" alt="" decoding="async" draggable="false">
-          <img class="ds-intro-bg is-dark-only" src="${dsValleyVista}" alt="" decoding="async" draggable="false">
+          <div class="ds-intro-grain"></div>
           <div class="ds-intro-vignette"></div>
-          <div class="ds-intro-scanlines"></div>
           <span class="ds-intro-dash is-tl"></span>
           <span class="ds-intro-dash is-tr"></span>
           <span class="ds-intro-dash is-bl"></span>
@@ -240,39 +230,34 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
 
         <div class="si-hud ds-intro-hud">
           <div class="si-hud-row">
-            <span class="si-hud-tag"><i class="si-hud-dot"></i>B-Handcuffs Auto Calibration Check OK. READY.</span>
+            <span class="ds-intro-index">PERSONAL ARCHIVE · EDITION 01</span>
             <div class="si-hud-right-group">
               ${onToggleTheme ? `<button class="si-theme-switch" type="button" id="si-theme-switch" data-si-ignore>${escapeHtml(themeLabel())}</button>` : ""}
-              <span class="ds-intro-online"><i></i>ONLINE</span>
-              <span id="si-clock">${escapeHtml(formatClockText())}</span>
+              <span class="ds-intro-clock" id="si-clock">${escapeHtml(formatClockText())}</span>
             </div>
           </div>
           <div class="si-hud-row ds-intro-foot">
-            <span class="ds-intro-studio">
-              <img class="is-light-only" src="${dsKjpBlack}" alt="" decoding="async" draggable="false">
-              <img class="is-dark-only" src="${dsKjpWhite}" alt="" decoding="async" draggable="false">
-              <span>UNITED CITIES OF AMERICA · CHIRAL NETWORK TERMINAL</span>
-            </span>
-            <span class="ds-intro-telemetry">Q-PID AUTH // UCA-01 · 120.0 kg · STRAND READY</span>
+            <span class="ds-intro-colophon">WRITING · TERMINAL · AUDIO · WORKS</span>
+            <span class="ds-intro-colophon">PRESS ANY KEY OR CLICK TO ENTER</span>
           </div>
         </div>
 
         <div class="si-center ds-intro-center">
-          <img class="ds-intro-emblem" src="${dsUcaSeal}" alt="" decoding="async" draggable="false" aria-hidden="true">
-          <div class="ds-intro-wordmark-wrap" aria-hidden="true">
-            <img class="ds-intro-wordmark is-light-only" src="${dsBridgesWordmarkDark}" alt="" decoding="async" draggable="false">
-            <img class="ds-intro-wordmark is-dark-only" src="${dsBridgesWordmarkWhite}" alt="" decoding="async" draggable="false">
+          <svg class="ds-intro-mark" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.38"/>
+            <line x1="18" y1="2" x2="18" y2="34" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.32"/>
+            <line x1="2" y1="18" x2="34" y2="18" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.32"/>
+            <circle cx="18" cy="18" r="2.2" fill="var(--ds-cyan)"/>
+          </svg>
+          <div class="ds-intro-title-mask">
+            <h1 class="ds-intro-title" id="si-site-title">${escapeHtml(currentSiteName())}</h1>
           </div>
-          <h1 class="ds-intro-title" id="si-site-title">${escapeHtml(currentSiteName())}</h1>
-          <p class="ds-intro-sub">DELIVERY TERMINAL // PERSONAL CHIRAL ARCHIVE</p>
-          <div class="ds-intro-pillars" aria-label="博客终端节点">
-            <span>书桌终端</span><i></i><span>档案阅览</span><i></i><span>装备制造</span><i></i><span>契约友链</span>
-          </div>
+          <span class="ds-intro-rule" aria-hidden="true"></span>
+          <p class="ds-intro-sub">书桌 · 文章 · 作品 · 友链</p>
           <button class="ds-intro-cta" type="button" id="si-enter-btn">
             <span class="ds-cta-flare" aria-hidden="true"></span>
-            <span class="ds-cta-text">ESTABLISH CHIRAL LINK</span>
+            <span class="ds-cta-text">进入空间</span>
           </button>
-          <p class="ds-intro-hint">按任意键或点击屏幕接入开罗尔网络</p>
         </div>
       `;
       const switchBtn = el.querySelector("#si-theme-switch");
@@ -435,66 +420,93 @@ export function mountSanctuaryIntro(el, { getSiteName, initialSpace = "desk", on
       ctx.clearRect(0, 0, width, height);
       const dark = document.documentElement.dataset.mode === "dark";
       if (isDeathStranding()) {
-        // 死亡搁浅序幕画布：主标题区垂直垂落黑/青开罗尔丝线 + 斜向微细时间雨 + 点击 Odradek 雷达脉冲
-        const cyan = dark ? "24, 181, 240" : "0, 134, 196";
-        const amber = dark ? "240, 116, 40" : "217, 95, 24";
-        const strandCol = dark ? "152, 224, 255" : "14, 22, 32";
+        // 原创海报级生成画布：数学等高地形山脊 × 标题基线垂直垂丝 × 稀疏细雨 × 进入同心波（纯算法渲染，零截图）
+        const cyan = dark ? "56, 189, 248" : "0, 115, 173";
+        const amber = dark ? "232, 132, 60" : "196, 88, 24";
+        const ink = dark ? "226, 236, 244" : "17, 22, 26";
         const pxOff = (pointer.x - 0.5) * 14;
 
-        // 12 根从标题区向下垂落至地平线的死亡搁浅标志性垂丝（致敬官方主菜单界面）
-        const strandAnchors = [0.24, 0.29, 0.35, 0.40, 0.45, 0.49, 0.54, 0.59, 0.65, 0.71, 0.76];
-        const topY = height * 0.43;
+        // 1. 底部缓慢流动的 11 层数学地形等高线（致敬冰岛地貌海报留白层次）
+        for (let c = 0; c < 11; c++) {
+          const baseY = height * (0.64 + c * 0.036);
+          const phase = t * 0.00022 + c * 0.55;
+          ctx.beginPath();
+          const segs = 36;
+          for (let s = 0; s <= segs; s++) {
+            const frac = s / segs;
+            const x = frac * width;
+            const ridge =
+              Math.sin(frac * Math.PI * 1.85 + phase * 0.65 + pxOff * 0.008) * (26 + c * 3.2) +
+              Math.cos(frac * Math.PI * 3.9 - c * 0.8) * (9 + c * 1.4);
+            const y = baseY + ridge;
+            if (s === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = `rgba(${ink}, ${dark ? 0.075 - c * 0.005 : 0.085 - c * 0.006})`;
+          ctx.lineWidth = c === 0 ? 1.1 : 0.75;
+          ctx.stroke();
+        }
+
+        // 2. 9 根从标题水平轴垂直悬坠的 Kyle Cooper 风格海报垂丝
+        const strandAnchors = [0.28, 0.34, 0.40, 0.45, 0.50, 0.55, 0.60, 0.66, 0.72];
+        const topY = height * 0.48;
         for (let i = 0; i < strandAnchors.length; i++) {
-          const sx = width * strandAnchors[i] + pxOff * (0.4 + (i % 3) * 0.25);
-          const sway = Math.sin(t * 0.00075 + i * 1.4) * (4 + (i % 3) * 2);
-          const endY = height * (0.76 + ((i * 19) % 22) / 100);
+          const sx = width * strandAnchors[i] + pxOff * (0.25 + (i % 3) * 0.14);
+          const sway = Math.sin(t * 0.0006 + i * 1.5) * (2.6 + (i % 3) * 1.4);
+          const endY = height * (0.78 + ((i * 17) % 18) / 100);
           const g = ctx.createLinearGradient(sx, topY, sx, endY);
-          g.addColorStop(0, `rgba(${strandCol}, ${dark ? 0.38 : 0.48})`);
-          g.addColorStop(0.55, `rgba(${strandCol}, ${dark ? 0.16 : 0.22})`);
-          g.addColorStop(1, `rgba(${strandCol}, 0)`);
+          g.addColorStop(0, `rgba(${ink}, ${dark ? 0.28 : 0.34})`);
+          g.addColorStop(0.55, `rgba(${ink}, ${dark ? 0.11 : 0.14})`);
+          g.addColorStop(1, `rgba(${ink}, 0)`);
           ctx.strokeStyle = g;
-          ctx.lineWidth = i % 2 === 0 ? 1.35 : 0.85;
+          ctx.lineWidth = i === 4 ? 1.2 : 0.8;
           ctx.beginPath();
           ctx.moveTo(sx, topY);
-          ctx.bezierCurveTo(sx + sway, topY + (endY - topY) * 0.35, sx - sway * 0.6, topY + (endY - topY) * 0.7, sx + sway * 0.4, endY);
+          ctx.bezierCurveTo(
+            sx + sway, topY + (endY - topY) * 0.36,
+            sx - sway * 0.5, topY + (endY - topY) * 0.72,
+            sx + sway * 0.3, endY,
+          );
           ctx.stroke();
         }
 
-        // 斜向细微时间雨丝
-        for (const p of particles) {
-          p.x -= 0.00038;
-          p.y += 0.0022 + (p.size * 0.00015);
-          if (p.x < -0.05) p.x = 1.05;
-          if (p.y > 1.06) { p.y = -0.06; p.x = Math.random(); }
+        // 3. 稀疏冷雨微丝
+        for (let idx = 0; idx < particles.length; idx++) {
+          if (idx % 2 !== 0) continue;
+          const p = particles[idx];
+          p.x -= 0.00018;
+          p.y += 0.0014 + p.size * 0.0001;
+          if (p.x < -0.04) p.x = 1.04;
+          if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
           const rx = p.x * width;
           const ry = p.y * height;
-          const len = 14 + p.size * 2.2;
-          const alpha = 0.16 + 0.18 * Math.sin(t * 0.0018 + p.phase);
-          ctx.strokeStyle = `rgba(${cyan}, ${dark ? alpha * 1.25 : alpha * 0.85})`;
-          ctx.lineWidth = 0.85;
+          const len = 14 + p.size * 1.8;
+          const alpha = 0.10 + 0.12 * Math.sin(t * 0.0016 + p.phase);
+          ctx.strokeStyle = `rgba(${cyan}, ${dark ? alpha * 1.2 : alpha * 0.8})`;
+          ctx.lineWidth = 0.75;
           ctx.beginPath();
           ctx.moveTo(rx, ry);
-          ctx.lineTo(rx - len * 0.2, ry + len);
+          ctx.lineTo(rx - len * 0.16, ry + len);
           ctx.stroke();
         }
 
-        // 点击/按键进入时触发 Odradek 全屏青色扫描扩散波
+        // 4. 点击/按键进入时触发极简同心波纹
         for (let i = burstRings.length - 1; i >= 0; i--) {
           const b = burstRings[i];
-          const age = (t - b.born) / 760;
+          const age = (t - b.born) / 720;
           if (age >= 1) { burstRings.splice(i, 1); continue; }
           const ease = 1 - Math.pow(1 - age, 3);
-          const r = 20 + ease * Math.hypot(width, height) * 0.65;
+          const r = 18 + ease * Math.hypot(width, height) * 0.62;
           const fade = 1 - age;
           ctx.beginPath();
           ctx.arc(b.x, b.y, r, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(${cyan}, ${fade * 0.9})`;
-          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = `rgba(${cyan}, ${fade * 0.78})`;
+          ctx.lineWidth = 1.6;
           ctx.stroke();
           ctx.beginPath();
-          ctx.arc(b.x, b.y, r * 0.76, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(${amber}, ${fade * 0.65})`;
-          ctx.lineWidth = 1.2;
+          ctx.arc(b.x, b.y, r * 0.78, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${amber}, ${fade * 0.5})`;
+          ctx.lineWidth = 1;
           ctx.stroke();
         }
 

@@ -6,16 +6,15 @@ import exusiaiIdle from "../assets/exusiai/exusiai-idle.webp";
 import exusiaiHover from "../assets/exusiai/exusiai-hover.webp";
 import exusiaiWave from "../assets/exusiai/exusiai-wave.webp";
 import exusiaiRunPose from "../assets/exusiai/exusiai-run-pose.webp";
-import dsPatchBb from "../assets/death-stranding/ds-patch-bb.webp";
 
-// 三主题动态向导精灵槽位：死亡搁浅（BB Pod + Odradek 扫描环）、众生行记（新约能天使）、原版（可露希尔）
+// 三主题动态向导槽位：极简搁浅美学（纯原创几何五轴罗盘 SVG）、众生行记（新约能天使）、原版（可露希尔）
 const THEME_SPRITES = {
   "death-stranding": {
-    idle: dsPatchBb,
-    hover: dsPatchBb,
-    wave: dsPatchBb,
-    run: dsPatchBb,
-    alt: "BB-28 · Odradek 扫描仪",
+    idle: closureIdle,
+    hover: closureHover,
+    wave: closureWave,
+    run: closureRun,
+    alt: "空间导航罗盘",
     nextZh: "众生行记",
     nextEn: "ACT.42",
     nextTitle: "切换为众生行记圣堂观测主题",
@@ -36,9 +35,9 @@ const THEME_SPRITES = {
     wave: closureWave,
     run: closureRun,
     alt: "可露希尔",
-    nextZh: "死亡搁浅",
-    nextEn: "BRIDGES",
-    nextTitle: "切换为死亡搁浅 Bridges 终端主题",
+    nextZh: "极简搁浅",
+    nextEn: "STRAND",
+    nextTitle: "切换为原创极简搁浅美学主题",
   },
 };
 
@@ -82,8 +81,19 @@ export function mountClosureGuide(root, { onNavigateSpace, onToggleTheme, onOdra
         <span class="cg-en" data-theme-en>CLOSURE</span>
       </button>
     </nav>
-    <button class="closure-avatar-btn" type="button" data-pose="idle" aria-label="页面导航与扫描仪" aria-expanded="false">
-      <span class="ds-odradek-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <button class="closure-avatar-btn" type="button" data-pose="idle" aria-label="空间导航与主题切换" aria-expanded="false">
+      <svg class="ds-compass-svg" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="ds-compass-outer" cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5"/>
+        <circle cx="22" cy="22" r="10.5" fill="none" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55"/>
+        <g class="ds-compass-arms" stroke="currentColor" stroke-width="1.15" stroke-linecap="square">
+          <line x1="22" y1="5" x2="22" y2="11.5"/>
+          <line x1="38.2" y1="16.7" x2="32" y2="18.8"/>
+          <line x1="32" y1="35.8" x2="28.2" y2="30.5"/>
+          <line x1="12" y1="35.8" x2="15.8" y2="30.5"/>
+          <line x1="5.8" y1="16.7" x2="12" y2="18.8"/>
+        </g>
+        <circle class="ds-compass-core" cx="22" cy="22" r="2.6"/>
+      </svg>
       <img class="closure-sprite is-idle" id="closure-sprite" src="${closureIdle}" alt="可露希尔" draggable="false" decoding="async">
       <img class="closure-sprite is-hover" src="${closureHover}" alt="" aria-hidden="true" draggable="false" decoding="async">
       <img class="closure-sprite is-wave" src="${closureWave}" alt="" aria-hidden="true" draggable="false" decoding="async">

@@ -1,7 +1,6 @@
 import "katex/dist/katex.min.css";
 import closureIcon from "./assets/closure/closure-icon.webp";
 import exusiaiIcon from "./assets/exusiai/exusiai-icon.webp";
-import dsChiralIcon from "./assets/death-stranding/ds-chiral-icon.webp";
 import {
   fetchAllPosts,
   fetchArtworks,
@@ -183,7 +182,7 @@ function applyColorMode(next) {
   modeBtn.title = siteTheme === "closure"
     ? (colorMode === "dark" ? "切换为浅雾白书桌" : "切换为夜墨书桌")
     : siteTheme === "death-stranding"
-      ? (colorMode === "dark" ? "切换为 CHIRAL MIST 冰岛晨雾浅色" : "切换为 CUFF LINKS 暗色终端")
+      ? (colorMode === "dark" ? "切换为雾白浅色" : "切换为黑曜暗色")
       : (colorMode === "dark" ? "切换为圣堂浅色构成" : "切换为 EX 暗色解剖");
   modeBtn.setAttribute("aria-label", modeBtn.title);
   return colorMode;
@@ -256,10 +255,10 @@ function renderNotesCard(items, total, { emptyText = "暂无已发布文章" } =
   const isDS = siteTheme === "death-stranding";
   const isMT = siteTheme === "masses-travels";
   const denom = Math.max(1, latest.length);
-  const promoTag = isDS ? "ORDERS" : isMT ? "OPERATION" : "HOT";
-  const badgePrefix = isDS ? "UCA" : isMT ? "MT" : "NEW";
+  const promoTag = isDS ? "INDEX" : isMT ? "OPERATION" : "HOT";
+  const badgePrefix = isDS ? "ARCHIVE" : isMT ? "MT" : "NEW";
   const footLeft = isDS
-    ? `BRIDGES DISPATCH${lastDate ? ` · LAST SYNC ${escapeHtml(lastDate)}` : ""}`
+    ? `ARCHIVE${lastDate ? ` · UPDATED ${escapeHtml(lastDate)}` : ""}`
     : `DESK ARCHIVE${lastDate ? ` · UPDATED ${escapeHtml(lastDate)}` : ""}`;
   $("#desk-notes-slot").innerHTML = `<div class="notes-clip" aria-hidden="true"></div>
     <div class="notes-top-rail" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -715,33 +714,33 @@ function syncThemeChrome() {
   const shopBadge = $("#space-projects .shop-promo-badge");
   const shopHeading = $("#space-projects .shop-heading");
   const shopCount = $("#space-projects #shop-count-pill");
-  if (deskBrand) deskBrand.textContent = isDS ? "BRIDGES // Q-PID" : isMT ? "CODEX" : "CLOSURE";
-  if (modalBrand) modalBrand.textContent = isDS ? "BRIDGES // Q-PID" : isMT ? "CODEX" : "CLOSURE";
-  if (deskFreq) deskFreq.textContent = isDS ? "CHIRAL LINK // ⌘K" : isMT ? "SANCTUARY // ⌘K" : "PRTS // ⌘K";
-  if (tagTl) tagTl.textContent = isDS ? "UCA // TERMINAL-01" : isMT ? "OPERATION · MT-S-1" : "PRTS // TERMINAL";
-  if (stampBr) stampBr.textContent = isDS ? "BRIDGES // UCA" : isMT ? "MT // CODEX" : "CLOSURE";
-  if (sleepTitle) sleepTitle.textContent = isDS ? "Q-PID TERMINAL STANDBY" : isMT ? "SANCTUARY TERMINAL" : "CLOSURE TERMINAL";
-  if (matTl) matTl.textContent = isDS ? "BRIDGES // CHIRAL NETWORK DELIVERY TERMINAL" : isMT ? "THE MASSES' TRAVELS // GEOMETRY & THEOLOGY" : "CLOSURE DESK // WORKSPACE";
-  if (matBl) matBl.textContent = isDS ? "UNITED CITIES OF AMERICA · STRAND SYNC" : isMT ? "OPERATION · PERSONAL BLOG · N.1" : "RHODES ISLAND · PERSONAL DESK";
-  if (bcAir) bcAir.innerHTML = isDS ? "<i></i>ONLINE" : isMT ? "<i></i>N.1" : "<i></i>ON AIR";
-  if (bcFm) bcFm.textContent = isDS ? "CHIRAL // 01" : isMT ? "A1 · -333 ↵" : "FM 104.2";
-  if (cautionMark) cautionMark.textContent = isDS ? "◈" : isMT ? "†" : "!";
-  if (cautionTxt) cautionTxt.textContent = isDS ? "BRIDGES" : isMT ? "SANCTUARY" : "PRTS";
-  if (introBtn) introBtn.title = isDS ? "重播 Bridges 开罗尔入场序幕" : "重播圣堂入场序幕";
-  if (shopBadge) shopBadge.textContent = isDS ? "FABRICATE" : "★ SHOP";
-  if (shopHeading) shopHeading.textContent = isDS ? "装备制造与项目" : "可露希尔采购部";
+  if (deskBrand) deskBrand.textContent = isDS ? "CONSOLE" : isMT ? "CODEX" : "CLOSURE";
+  if (modalBrand) modalBrand.textContent = isDS ? "CONSOLE" : isMT ? "CODEX" : "CLOSURE";
+  if (deskFreq) deskFreq.textContent = isDS ? "⌘K" : isMT ? "SANCTUARY // ⌘K" : "PRTS // ⌘K";
+  if (tagTl) tagTl.textContent = isDS ? "CONSOLE" : isMT ? "OPERATION · MT-S-1" : "PRTS // TERMINAL";
+  if (stampBr) stampBr.textContent = isDS ? "CONSOLE" : isMT ? "MT // CODEX" : "CLOSURE";
+  if (sleepTitle) sleepTitle.textContent = isDS ? "终端待机" : isMT ? "SANCTUARY TERMINAL" : "CLOSURE TERMINAL";
+  if (matTl) matTl.textContent = isDS ? "PERSONAL ARCHIVE" : isMT ? "THE MASSES' TRAVELS // GEOMETRY & THEOLOGY" : "CLOSURE DESK // WORKSPACE";
+  if (matBl) matBl.textContent = isDS ? "STRAND EDITION" : isMT ? "OPERATION · PERSONAL BLOG · N.1" : "RHODES ISLAND · PERSONAL DESK";
+  if (bcAir) bcAir.innerHTML = isDS ? "<i></i>READY" : isMT ? "<i></i>N.1" : "<i></i>ON AIR";
+  if (bcFm) bcFm.textContent = isDS ? "01" : isMT ? "A1 · -333 ↵" : "FM 104.2";
+  if (cautionMark) cautionMark.textContent = isDS ? "+" : isMT ? "†" : "!";
+  if (cautionTxt) cautionTxt.textContent = isDS ? "STRAND" : isMT ? "SANCTUARY" : "PRTS";
+  if (introBtn) introBtn.title = isDS ? "重播海报入场序幕" : "重播圣堂入场序幕";
+  if (shopBadge) shopBadge.textContent = isDS ? "WORKS" : "★ SHOP";
+  if (shopHeading) shopHeading.textContent = isDS ? "作品与实验" : "可露希尔采购部";
   if (shopCount) {
     const countMatch = shopCount.textContent?.match(/(\d+)\s*$/);
     const num = countMatch ? countMatch[1] : "00";
-    shopCount.textContent = `${isDS ? "BRIDGES" : "ZOOT"} // ${num}`;
+    shopCount.textContent = `${isDS ? "INDEX" : "ZOOT"} // ${num}`;
   }
-  const activeWinIcon = isDS ? dsChiralIcon : isMT ? exusiaiIcon : closureIcon;
+  const activeWinIcon = isMT ? exusiaiIcon : closureIcon;
   for (const img of document.querySelectorAll(".closure-win-icon")) {
     if (img.getAttribute("src") !== activeWinIcon) img.src = activeWinIcon;
   }
   syncThemeColorMeta();
   modeBtn.title = isDS
-    ? (colorMode === "dark" ? "切换为 CHIRAL MIST 冰岛晨雾浅色" : "切换为 CUFF LINKS 暗色终端")
+    ? (colorMode === "dark" ? "切换为雾白浅色" : "切换为黑曜暗色")
     : isMT
       ? (colorMode === "dark" ? "切换为圣堂浅色构成" : "切换为 EX 暗色解剖")
       : (colorMode === "dark" ? "切换为浅雾白书桌" : "切换为夜墨书桌");
